@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/icon.png" width="96" alt="KM-Cord" />
+
 # KM-Cord
 
 **A KM Studio mod for Discord Phoenix.**
