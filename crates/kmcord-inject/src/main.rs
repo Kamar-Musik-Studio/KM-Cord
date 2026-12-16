@@ -283,10 +283,7 @@ fn app_dir() -> Result<std::path::PathBuf, SetupError> {
             let name = entry.file_name().to_string_lossy().to_string();
             if name.starts_with("phoenix-")
                 && entry.path().join("Discord.exe").is_file()
-                && best
-                    .as_ref()
-                    .map(|(b, _)| name.as_str() > b.as_str())
-                    .unwrap_or(true)
+                && best.as_ref().map(|(b, _)| name.as_str() > b.as_str()).unwrap_or(true)
             {
                 best = Some((name, entry.path()));
             }
