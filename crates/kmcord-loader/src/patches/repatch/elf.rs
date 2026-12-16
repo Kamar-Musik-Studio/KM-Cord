@@ -1,4 +1,4 @@
-﻿use std::fs::{File, Permissions};
+use std::fs::{File, Permissions};
 use std::os::unix::fs::{FileExt, PermissionsExt};
 use std::path::Path;
 
