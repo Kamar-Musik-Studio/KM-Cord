@@ -19,6 +19,9 @@ jobs:
         name: Test (${{ matrix.os }})
         runs-on: ${{ matrix.os }}
         timeout-minutes: 30
+        # macOS is not a KM Studio target yet: keep the check informative
+        # without failing the whole workflow.
+        continue-on-error: ${{ matrix.os == 'macos-latest' }}
         strategy:
             fail-fast: false
             matrix:
