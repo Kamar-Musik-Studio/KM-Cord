@@ -4086,7 +4086,7 @@ fn gateway_enrichment_batch3_latency_tidal_magnet_highlighter_universal_mention_
             .ends_with('\u{200b}')
     );
 
-    let gh = json!({ "content": "see https://github.com/KM-Cord/KM-Cord-2" }).to_string();
+    let gh = json!({ "content": "see https://github.com/Kamar-Musik-Studio/KM-Cord" }).to_string();
     let Some(Verdict::Replace(out)) = rig.before("MESSAGE_CREATE", &gh) else {
         panic!("expected UrlHighlighter badge");
     };

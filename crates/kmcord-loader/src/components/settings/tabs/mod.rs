@@ -31,7 +31,7 @@ mod tests {
 
     #[test]
     fn the_repository_url_is_the_kmcord_2_repository() {
-        assert_eq!(super::REPO_URL, "https://github.com/KM-Cord/KM-Cord-2");
+        assert_eq!(super::REPO_URL, "https://github.com/Kamar-Musik-Studio/KM-Cord");
     }
 
     #[test]

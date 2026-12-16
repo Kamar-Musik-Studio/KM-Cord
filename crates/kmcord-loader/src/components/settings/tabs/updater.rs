@@ -19,9 +19,9 @@ use crate::log;
 use crate::patches::relaunch;
 use crate::plugin_api::notifications;
 
-const REPO: &str = "KM-Cord/KM-Cord-2";
+const REPO: &str = "Kamar-Musik-Studio/KM-Cord";
 const HASH: &str = env!("KMCORD_GIT_HASH");
-const BUILD_URL: &str = concat!("https://github.com/KM-Cord/KM-Cord-2/commit/", env!("KMCORD_GIT_HASH"));
+const BUILD_URL: &str = concat!("https://github.com/Kamar-Musik-Studio/KM-Cord/commit/", env!("KMCORD_GIT_HASH"));
 const SOURCE: &str = env!("KMCORD_SOURCE_DIR");
 #[cfg(windows)]
 const ASSET: &str = "kmcord.dll";

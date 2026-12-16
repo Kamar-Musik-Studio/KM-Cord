@@ -96,7 +96,7 @@ build, so four builds fill the repository's 10 GB cache, and the CDN download
 is about 1 GB per build.
 
 The address comes from the repository secret `KMCORD_IMAGES_MANIFEST_URL`.
-Without it the run fails on KM-Cord/KM-Cord-2 and skips with a line that says
+Without it the run fails on Kamar-Musik-Studio/KM-Cord and skips with a line that says
 so anywhere else. Under GitHub Actions the tool registers the manifest and
 package addresses as secrets before it requests them, and the loader tests it
 starts do not get the address. A failed run is the alert.

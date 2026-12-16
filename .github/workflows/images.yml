@@ -34,7 +34,7 @@ jobs:
               run: |
                   if [ -n "$KMCORD_IMAGES_MANIFEST_URL" ]; then
                       echo "present=true" >> "$GITHUB_OUTPUT"
-                  elif [ "$REPOSITORY" = "KM-Cord/KM-Cord-2" ]; then
+                  elif [ "$REPOSITORY" = "Kamar-Musik-Studio/KM-Cord" ]; then
                       echo "::error::The KMCORD_IMAGES_MANIFEST_URL secret is missing, so the newest images cannot be checked."
                       exit 1
                   else
