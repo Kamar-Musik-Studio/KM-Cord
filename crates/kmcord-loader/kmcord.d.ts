@@ -1,4 +1,4 @@
-declare namespace KM-Cord {
+﻿declare namespace KMCord {
     interface Manifest {
         name: string;
         description: string;

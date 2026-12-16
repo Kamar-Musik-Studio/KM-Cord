@@ -149,9 +149,7 @@ mod tests {
 
     #[test]
     fn missing_file_names_the_file_and_what_goes_in_it() {
-        let file = PathBuf::from("tools")
-            .join("kmcord-images")
-            .join("manifest-url.local");
+        let file = PathBuf::from("tools").join("kmcord-images").join("manifest-url.local");
         let err = ManifestTemplate::load(&file, None).unwrap_err();
         assert_eq!(err, TemplateError::Missing { file: file.clone() });
         assert_eq!(

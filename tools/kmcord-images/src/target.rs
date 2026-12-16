@@ -161,10 +161,7 @@ mod tests {
         let labels: Vec<String> = DEFAULT_TARGETS.iter().map(Target::to_string).collect();
         assert_eq!(labels, ["win-x64", "linux-x64", "osx-arm64"]);
         let variables: Vec<&str> = DEFAULT_TARGETS.iter().map(|target| target.os.test_variable()).collect();
-        assert_eq!(
-            variables,
-            ["KMCORD_TEST_PE", "KMCORD_TEST_ELF", "KMCORD_TEST_MACHO"]
-        );
+        assert_eq!(variables, ["KMCORD_TEST_PE", "KMCORD_TEST_ELF", "KMCORD_TEST_MACHO"]);
     }
 
     #[test]
