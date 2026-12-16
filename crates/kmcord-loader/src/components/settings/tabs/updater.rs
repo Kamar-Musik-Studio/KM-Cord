@@ -354,8 +354,17 @@ fn check() {
                         match (json["ahead_by"].as_u64(), download) {
                             (Some(0), _) => State::UpToDate,
                             (None, _) => State::Failed("GitHub returned incomplete comparison data.".into()),
-                            (_, None) => State::Failed(format!("The latest release has no {ASSET}.").into()),
-                            (_, download) => outdated(list, download),
+                            // No binary asset: still report the update and let the
+                            // button open the release page (size 0 = page link).
+                            (_, download) => outdated(
+                                list,
+                                download.or_else(|| {
+                                    Some((
+                                        format!("https://github.com/{REPO}/releases/latest"),
+                                        0,
+                                    ))
+                                }),
+                            ),
                         }
                     }
                     Err(_) => State::Failed("GitHub returned unreadable comparison data.".into()),
@@ -424,6 +433,12 @@ fn update() {
         return;
     };
     let download = download.clone();
+    // A zero size marks a plain release-page link: open the browser instead of
+    // downloading a binary.
+    if let Some((url, 0)) = &download {
+        super::kmcord::open(std::ffi::OsStr::new(url));
+        return;
+    }
     *state = State::Updating("Updating...");
     drop(state);
     let Some((url, size)) = download else {
