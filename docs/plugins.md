@@ -75,7 +75,7 @@ Import the API like KM-Cord does. The `@api/*` and `@utils/*` modules are in `pl
 | Show a message only you see, change a message in this client, or feed Phoenix an event | `sendBotMessage` from `@api/Commands`, `updateMessage` from `@api/MessageUpdater`, `dispatchGatewayEvent` from `@api/Gateway` | `plugins/betterPollDetails` |
 | Fetch an https URL without the token | `fetch` | `plugins/clearURLs` |
 | Keep data between starts | `Storage` from `@api/Storage`, or `DataStore` from `@api/DataStore` for larger data | `plugins/relationshipNotifier` |
-| Offer settings | `definePluginSettings` from `@api/Settings` | `plugins/noTypingIndicators` |
+| Offer settings | `definePluginSettings` from `@api/Settings` | `plugins/silentTyping` |
 | Show a modal, an alert or a confirmation | `openModal`, `showAlert` and `confirmAction` from `@utils/modal` | `plugins/betterBlockedUsers` |
 | Show a toast | `showToast` from `@utils/native` | |
 | Restart Phoenix | `relaunch` from `@utils/native` | `plugins/idleAutoRestart` |

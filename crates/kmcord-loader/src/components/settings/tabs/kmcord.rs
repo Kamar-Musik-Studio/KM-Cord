@@ -103,7 +103,7 @@ fn invite() {
 }
 
 fn contributors() {
-    open(OsStr::new("https://github.com/KM-Cord/KM-Cord/graphs/contributors"));
+    open(OsStr::new("https://github.com/Kamar-Musik-Studio/KM-Cord/graphs/contributors"));
 }
 
 fn dismiss_top_notice(_: &'static str) {

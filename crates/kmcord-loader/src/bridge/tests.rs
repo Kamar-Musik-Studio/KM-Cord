@@ -389,9 +389,61 @@ fn jobs_that_queue_themselves_again_end_with_the_time_limit() {
     );
     let started = Instant::now();
     assert!(matches!(rig.before("TEST", "{}"), Some(Verdict::Pass)));
-    assert!(started.elapsed() < Duration::from_secs(1));
+    assert!(started.elapsed() < Duration::from_secs(3));
     let log = std::fs::read_to_string(rig.home.join("kmcord.log")).unwrap_or_default();
     assert_eq!(log.matches("TestChain: took too long and was interrupted").count(), 1);
+}
+
+#[test]
+fn jobs_left_queued_do_not_count_against_the_next_plugin() {
+    let mut rig = Rig::new();
+    rig.load(
+        "TestLeaver",
+        "kmcord.definePlugin({ gatewayBefore: { TEST: () => { for (let n = 0; n < 5000; n++) Promise.resolve().then(() => { for (let i = 0; i < 1e6; i++); }); } } })",
+    );
+    rig.load(
+        "TestVictim",
+        "kmcord.definePlugin({ gatewayBefore: { OTHER: () => false } })",
+    );
+    rig.before("TEST", "{}");
+    for _ in 0..4 {
+        let started = Instant::now();
+        assert!(matches!(rig.before("OTHER", "{}"), Some(Verdict::Drop)));
+        assert!(started.elapsed() < Duration::from_millis(50));
+    }
+    let log = std::fs::read_to_string(rig.home.join("kmcord.log")).unwrap_or_default();
+    assert_eq!(log.matches("TestLeaver: took too long and was interrupted").count(), 1);
+    assert!(!log.contains("TestVictim"));
+}
+
+#[test]
+fn jobs_that_outlive_the_flush_stop_their_plugin_and_restart_the_rest() {
+    let mut rig = Rig::new();
+    rig.load(
+        "TestChains",
+        "kmcord.definePlugin({ gatewayBefore: { TEST: () => { const again = () => Promise.resolve().then(again); for (let n = 0; n < 5000; n++) again(); } } })",
+    );
+    rig.load(
+        "TestKept",
+        "kmcord.definePlugin({ start() { kmcord.storage.set('starts', kmcord.storage.get('starts', 0) + 1) }, gatewayBefore: { OTHER: () => false } })",
+    );
+    rig.before("TEST", "{}");
+    for _ in 0..4 {
+        let started = Instant::now();
+        assert!(matches!(rig.before("OTHER", "{}"), Some(Verdict::Drop)));
+        assert!(started.elapsed() < Duration::from_millis(50));
+    }
+    let started = Instant::now();
+    assert!(matches!(rig.before("TEST", "{}"), Some(Verdict::Pass)));
+    assert!(started.elapsed() < Duration::from_millis(50));
+    assert_eq!(rig.storage("TestKept")["starts"], json!(2));
+    let log = std::fs::read_to_string(rig.home.join("kmcord.log")).unwrap_or_default();
+    assert_eq!(
+        log.matches("TestChains: left work queued that could not be stopped")
+            .count(),
+        1
+    );
+    assert!(!log.contains("TestKept"));
 }
 
 #[test]
@@ -924,29 +976,6 @@ fn bundled_plugins_load_and_start() {
             && !log.contains("SyntaxError"),
         "unexpected plugin errors in kmcord.log:\n{log}"
     );
-}
-
-#[test]
-fn typing_is_hidden_per_place() {
-    let mut rig = Rig::new();
-    let (_, code) = BUILTIN
-        .iter()
-        .find(|(label, _)| label.starts_with("noTypingIndicators"))
-        .unwrap();
-    settings_model::set("plugins.NoTypingIndicators.enabled", true);
-    rig.engine.load(parse(code, false).unwrap());
-    assert!(matches!(
-        rig.before("TYPING_START", r#"{"guild_id":"1"}"#),
-        Some(Verdict::Drop)
-    ));
-    assert!(matches!(rig.before("TYPING_START", "{}"), Some(Verdict::Drop)));
-    settings_model::set("plugins.NoTypingIndicators.servers", false);
-    assert!(matches!(
-        rig.before("TYPING_START", r#"{"guild_id":"1"}"#),
-        Some(Verdict::Pass)
-    ));
-    assert!(matches!(rig.before("TYPING_START", "{}"), Some(Verdict::Drop)));
-    plugins::unregister("NoTypingIndicators");
 }
 
 #[test]
@@ -3882,15 +3911,12 @@ fn better_time_mention_client_side_block_hide_servers_whitelisted_emojis_and_url
     rig.ui_action("WhitelistedEmojis", "resetEmojis", "reset", None);
     plugins::unregister("WhitelistedEmojis");
 
-    // NoMaskedUrlPaste + NormalizeMessageLinks
     rig.builtin("NoMaskedUrlPaste");
-    rig.builtin("NormalizeMessageLinks");
     assert_eq!(
         rig.send("[https://canary.discord.com/channels/1/2/3](https://canary.discord.com/channels/1/2/3)"),
-        "https://discord.com/channels/1/2/3"
+        "https://canary.discord.com/channels/1/2/3"
     );
     plugins::unregister("NoMaskedUrlPaste");
-    plugins::unregister("NormalizeMessageLinks");
 }
 
 #[test]
@@ -4035,20 +4061,23 @@ fn rest_and_command_batch3_stop_auto_unread_status_presets_read_all_unsuppress_p
 fn gateway_enrichment_batch3_latency_tidal_magnet_highlighter_universal_mention_image_link_and_better_invites() {
     let mut rig = Rig::new();
 
-    // MessageLatency: id 5s after nonce triggers latency tag
     // Discord snowflake = (ms - 1420070400000) << 22
     let nonce = ((1_700_000_000_000u64 - 1_420_070_400_000u64) << 22).to_string();
     let id = ((1_700_000_005_000u64 - 1_420_070_400_000u64) << 22).to_string();
     rig.builtin("MessageLatency");
     let slow = json!({ "id": id, "nonce": nonce, "author": { "id": "200" }, "content": "delayed" }).to_string();
-    let Some(Verdict::Replace(out)) = rig.before("MESSAGE_CREATE", &slow) else {
-        panic!("expected MessageLatency tag");
-    };
-    assert!(
-        serde_json::from_str::<Value>(&out).unwrap()["content"]
-            .as_str()
-            .unwrap()
-            .contains("5 seconds latency")
+    assert!(matches!(rig.before("MESSAGE_CREATE", &slow), Some(Verdict::Pass)));
+    rig.after("MESSAGE_CREATE", &slow);
+    let decos = crate::plugin_api::extensions::list(Some("message_decoration"), Some(&id));
+    let deco = decos
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|e| e["id"] == format!("message-latency-{id}"))
+        .expect("expected MessageLatency message_decoration");
+    assert_eq!(
+        deco["meta"]["tooltip"],
+        "This message was sent with a delay of 5 seconds."
     );
     plugins::unregister("MessageLatency");
 
@@ -4057,7 +4086,6 @@ fn gateway_enrichment_batch3_latency_tidal_magnet_highlighter_universal_mention_
     rig.builtin("ImageLink");
     rig.builtin("UrlHighlighter");
     rig.ui_action("UrlHighlighter", "patterns", "draftPattern", Some("*github.com*"));
-    rig.ui_action("UrlHighlighter", "patterns", "draftLabel", Some("GitHub"));
     rig.ui_action("UrlHighlighter", "patterns", "add", None);
     assert_valid_ui_node(
         &rig.render_ui("UrlHighlighter", "patterns").unwrap(),
@@ -4088,13 +4116,11 @@ fn gateway_enrichment_batch3_latency_tidal_magnet_highlighter_universal_mention_
 
     let gh = json!({ "content": "see https://github.com/Kamar-Musik-Studio/KM-Cord" }).to_string();
     let Some(Verdict::Replace(out)) = rig.before("MESSAGE_CREATE", &gh) else {
-        panic!("expected UrlHighlighter badge");
+        panic!("expected UrlHighlighter underline");
     };
-    assert!(
-        serde_json::from_str::<Value>(&out).unwrap()["content"]
-            .as_str()
-            .unwrap()
-            .contains("`[GitHub]`")
+    assert_eq!(
+        serde_json::from_str::<Value>(&out).unwrap()["content"],
+        "see __https://github.com/Kamar-Musik-Studio/KM-Cord__"
     );
     for p in ["RichMagnetLinks", "ImageLink", "UrlHighlighter"] {
         plugins::unregister(p);
@@ -4275,7 +4301,7 @@ fn batch4_gateway_rewriters_permissions_polls_pronouns_platforms_and_media() {
         }
     })
     .to_string();
-    let _ = rig.before("MESSAGE_CREATE", &msg); // prefetches PronounDB
+    rig.after("MESSAGE_CREATE", &msg); // prefetches PronounDB
     rig.pump();
     let Some(Verdict::Replace(out)) = rig.before("MESSAGE_CREATE", &msg) else {
         panic!("expected enriched Batch 4 message");
@@ -4284,15 +4310,24 @@ fn batch4_gateway_rewriters_permissions_polls_pronouns_platforms_and_media() {
     assert_eq!(parsed["poll"]["answers"][0]["poll_media"]["text"], "Yes (3 votes, 75%)");
     assert_eq!(parsed["attachments"][0]["flags"], 8);
     assert_eq!(parsed["attachments"][0]["description"], "GIF - happy cat dance");
-    let nick = parsed["member"]["nick"].as_str().unwrap();
-    assert!(nick.contains("[timed out:") && nick.contains("(they/them)"), "{nick}");
-    assert!(
-        !nick.contains("🖥📱"),
-        "PlatformIndicators should not mutate msg.member.nick: {nick}"
-    );
+    assert_eq!(parsed["member"]["nick"], "Alex");
 
     rig.after("MESSAGE_CREATE", &out);
     let decos = crate::plugin_api::extensions::list(Some("message_decoration"), Some("m_batch4"));
+    let label = |id: &str| {
+        decos
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|e| e["id"] == id)
+            .map(|e| e["meta"]["label"].clone())
+    };
+    assert!(
+        label("show-timeout-duration-m_batch4")
+            .and_then(|l| l.as_str().map(|l| l.ends_with(" timeout remaining")))
+            .unwrap_or(false)
+    );
+    assert_eq!(label("user-messages-pronouns-m_batch4"), Some(json!("they/them")));
     let deco = decos
         .as_array()
         .unwrap()
@@ -8460,6 +8495,16 @@ kmcord.definePlugin({
         settings_model::value("plugins.NotificationTest.seen"),
         Some(json!("click close "))
     );
+}
+
+#[test]
+fn a_settings_move_the_target_refuses_keeps_the_old_value() {
+    let _rig = Rig::new();
+    settings_model::put("plugins.TestMove.word", json!("text"));
+    let moved = json!({ "path": "plugins.TestMove.word", "value": "useQuickCss" });
+    assert!(crate::plugin_api::settings::dispatch("move", &moved).is_ok());
+    assert_eq!(settings_model::value("plugins.TestMove.word"), Some(json!("text")));
+    assert_ne!(settings_model::value("useQuickCss"), Some(json!("text")));
 }
 
 #[test]

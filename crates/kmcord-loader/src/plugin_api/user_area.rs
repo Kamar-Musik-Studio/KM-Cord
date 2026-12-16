@@ -568,10 +568,6 @@ fn locate_tooltips(image: &Image, inline: Inline) -> Result<(usize, usize), Stri
     Ok((settings, tooltip))
 }
 
-// ---------------------------------------------------------------------------
-// Native bridge API for JS plugins (MusicControls)
-// ---------------------------------------------------------------------------
-
 pub fn spotify_state_json() -> Value {
     ensure_spotify_poller();
     let guard = SPOTIFY_STATE.lock().unwrap_or_else(|e| e.into_inner());
@@ -690,10 +686,6 @@ pub fn set_external_music_state(val: &Value) {
     drop(guard);
     request_main_thread_redraw();
 }
-
-// ---------------------------------------------------------------------------
-// macOS Spotify Desktop AppleScript poller + album art loader
-// ---------------------------------------------------------------------------
 
 #[cfg(target_os = "macos")]
 static SPOTIFY_ERR_LOGGED: AtomicBool = AtomicBool::new(false);
@@ -1041,10 +1033,6 @@ fn on_music_action_with_app(action: &'static str, app: *mut c_void) {
     crate::bridge::dispatch_event("kmcord:music-action", json!({ "action": cmd }));
     Gpui::notify_current_view(app);
 }
-
-// ---------------------------------------------------------------------------
-// 1:1 MusicControls player card
-// ---------------------------------------------------------------------------
 
 fn render_music_control_btn(
     g: &Gpui,

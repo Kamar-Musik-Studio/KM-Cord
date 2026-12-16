@@ -10,6 +10,7 @@ use std::cell::Cell;
 use std::collections::{BTreeSet, HashMap};
 use std::ffi::c_void;
 use std::hash::{DefaultHasher, Hash, Hasher};
+use std::ops::ControlFlow;
 use std::sync::atomic::{AtomicPtr, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Mutex, OnceLock};
 
@@ -20,8 +21,10 @@ use crate::components::gpui::{self, Gpui};
 use crate::plugin_api::notifications::card;
 #[cfg(target_arch = "aarch64")]
 use crate::utils::arm64;
+use crate::utils::flow::{self, Value};
 use crate::utils::hook::Hook;
 use crate::utils::image::{Callees, Follow, Image, Own, X86Jumps, X86Rule};
+use crate::utils::ops::{Op, Reg};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ThemeLayout {
@@ -459,16 +462,23 @@ fn extract_palette_size(
             })
             .max();
     }
-    decode_x86(image, (ms, me))
-        .into_iter()
-        .filter(|ins| {
-            ins.mnemonic() == Mnemonic::Mov
-                && ins.op0_kind() == OpKind::Memory
-                && !matches!(ins.memory_base(), Register::RSP | Register::RBP)
-        })
-        .map(|ins| ins.memory_displacement64() as usize + 4)
-        .filter(|&sz| fits(sz))
-        .max()
+    let mut palette_size = None;
+    flow::walk_with_output::<()>(image, ms, me, |insn, state| {
+        if let Op::Store {
+            pair: None,
+            mem,
+            size: 4,
+            ..
+        } = insn.op
+            && mem.base.is_some_and(|base| state.value(base) == Value::Output)
+            && mem.offset > 0
+            && fits(mem.offset as usize + 4)
+        {
+            palette_size = palette_size.max(Some(mem.offset as usize + 4));
+        }
+        ControlFlow::Continue(())
+    });
+    palette_size
 }
 
 pub fn locate_palette_mix(image: &Image) -> Result<(usize, usize, ThemeLayout), String> {
@@ -554,8 +564,7 @@ pub fn locate_token_names(image: &Image, count: usize) -> Result<Vec<String>, St
         while token(last + 16) > token(last) {
             last += 16;
         }
-        // macOS has one more word after its colours than there are names.
-        if count.checked_sub((last - first) / 16 + 1).is_some_and(|rest| rest <= 1) {
+        if (last - first) / 16 + 1 == count {
             return Ok((first..=last)
                 .step_by(16)
                 .filter_map(token)

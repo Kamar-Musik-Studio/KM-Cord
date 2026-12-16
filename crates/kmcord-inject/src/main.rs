@@ -273,27 +273,46 @@ impl std::fmt::Display for Uninstalled {
 
 #[cfg(windows)]
 fn app_dir() -> Result<std::path::PathBuf, SetupError> {
-    let local = std::env::var_os("LOCALAPPDATA").ok_or(SetupError::NoLocalAppData)?;
-    let local = std::path::PathBuf::from(local);
-    // Discord Phoenix 2.0 layout: %LocalAppData%\Discord\phoenix-<version>\Discord.exe
-    let discord = local.join("Discord");
-    if let Ok(rd) = std::fs::read_dir(&discord) {
-        let mut best: Option<(String, std::path::PathBuf)> = None;
-        for entry in rd.flatten() {
-            let name = entry.file_name().to_string_lossy().to_string();
-            if name.starts_with("phoenix-")
-                && entry.path().join("Discord.exe").is_file()
-                && best.as_ref().map(|(b, _)| name.as_str() > b.as_str()).unwrap_or(true)
-            {
-                best = Some((name, entry.path()));
-            }
-        }
-        if let Some((_, dir)) = best {
-            return Ok(dir);
-        }
+    let local = std::path::PathBuf::from(std::env::var_os("LOCALAPPDATA").ok_or(SetupError::NoLocalAppData)?);
+    let standalone = local.join("DiscordPhoenix").join("app");
+    if standalone.is_dir() {
+        return Ok(standalone);
     }
-    // Legacy layout fallback.
-    Ok(local.join("DiscordPhoenix").join("app"))
+    let launcher = ["Discord", "DiscordPTB", "DiscordCanary", "DiscordDevelopment"]
+        .iter()
+        .find_map(|name| {
+            let root = local.join(name);
+            let settings = std::fs::read_to_string(root.join("launcher_settings.toml")).unwrap_or_default();
+            if !root.join("install-state").join("phoenix.toml").is_file()
+                && !settings.lines().any(|line| {
+                    line.trim_start()
+                        .strip_prefix("distribution")
+                        .and_then(|rest| rest.trim_start().strip_prefix('='))
+                        .is_some_and(|value| value.trim_start().starts_with("\"phoenix\""))
+                })
+            {
+                return None;
+            }
+            std::fs::read_dir(&root)
+                .ok()?
+                .flatten()
+                .filter_map(|entry| {
+                    let name = entry.file_name().into_string().ok()?;
+                    let version = name
+                        .strip_prefix("phoenix-")?
+                        .split('.')
+                        .map(str::parse::<u32>)
+                        .collect::<Result<Vec<_>, _>>()
+                        .ok()?;
+                    let dir = entry.path();
+                    packaging::runtime_executable(&dir)
+                        .is_ok_and(|exe| exe.is_file())
+                        .then_some((version, dir))
+                })
+                .max_by(|a, b| a.0.cmp(&b.0))
+                .map(|(_, dir)| dir)
+        });
+    Ok(launcher.unwrap_or(standalone))
 }
 
 #[cfg(windows)]

@@ -2,6 +2,7 @@ use core::ffi::c_void;
 use core::mem::transmute;
 use std::borrow::Cow;
 use std::collections::BTreeMap;
+use std::ops::ControlFlow;
 use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Mutex, OnceLock};
 
@@ -15,6 +16,9 @@ use crate::utils::arm64;
 use crate::utils::arm64::{Addressing, Ins};
 use crate::utils::fnv::{FNV1A_64_OFFSET, fnv1a_64};
 use crate::utils::image::{Image, Survivors, choose};
+use crate::utils::ops::{self, Op, Operand};
+use crate::utils::flow::{self, Holder, Value};
+use crate::utils::arguments;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct EntityLookup {
@@ -2502,13 +2506,13 @@ fn profile_slot_arm64(image: &Image, api: usize, wrapper: usize) -> Result<(usiz
 // Discord sets a tooltip on the devtools "Already subscribed" button with
 // tooltip_text then tooltip; their stores give the field offsets.
 fn prepare_tooltip(image: &Image) -> Result<(usize, usize), String> {
-    if image.arm64 {
-        let site = anchor(image, b"DESKTOP_DEVTOOLS_PAYMENT_FLOW_ALREADY_SUBSCRIBED")?;
-        let calls = direct_calls(image, site, 0x70, false)?;
-        let [_, text_fn, position_fn, ..] = calls.as_slice() else {
-            return Err("tooltip setters missing".to_owned());
-        };
-        let text = decode_arm64(image, *text_fn, 0x40)?
+    let site = anchor(image, b"DESKTOP_DEVTOOLS_PAYMENT_FLOW_ALREADY_SUBSCRIBED")?;
+    let calls = direct_calls(image, site, 0x70, false)?;
+    let [_, text, position, ..] = calls.as_slice() else {
+        return Err("tooltip setters missing".to_owned());
+    };
+    let text = if image.arm64 {
+        decode_arm64(image, *text, 0x40)?
             .into_iter()
             .find_map(|(_, ins)| match ins {
                 Ins::Add {
@@ -2518,45 +2522,33 @@ fn prepare_tooltip(image: &Image) -> Result<(usize, usize), String> {
                     ..
                 } if imm > 0 => Some(imm as usize),
                 _ => None,
-            });
-        let position = decode_arm64(image, *position_fn, 0x60)?
-            .into_iter()
-            .find_map(|(_, ins)| match ins {
-                Ins::Store {
-                    rt: 31,
-                    rn,
-                    offset,
-                    size: 1,
-                    mode: Addressing::Offset,
-                    simd: false,
-                } if rn < 29 && offset > 0 => Some(offset as usize),
-                _ => None,
-            });
-        return match (text, position) {
-            (Some(text), Some(position)) => Ok((text, position)),
-            _ => Err("tooltip fields missing".to_owned()),
-        };
-    }
-    let (args, _) = abi(image);
-    let site = anchor(image, b"DESKTOP_DEVTOOLS_PAYMENT_FLOW_ALREADY_SUBSCRIBED")?;
-    let calls = direct_calls(image, site, 0x70, false)?;
-    let [_, text, position, ..] = calls.as_slice() else {
-        return Err("tooltip setters missing".to_owned());
+            })
+    } else {
+        let (args, _) = abi(image);
+        code(image, *text, 0x40)?
+            .iter()
+            .find(|ins| ins.mnemonic() == Mnemonic::Lea && ins.memory_base() == args[1])
+            .map(|ins| ins.memory_displacement64() as usize)
     };
-    let text = code(image, *text, 0x40)?
-        .iter()
-        .find(|ins| ins.mnemonic() == Mnemonic::Lea && ins.memory_base() == args[1])
-        .map(|ins| ins.memory_displacement64() as usize);
-    let position = code(image, *position, 0x60)?
-        .iter()
-        .find(|ins| {
-            ins.mnemonic() == Mnemonic::Mov
-                && ins.op0_kind() == OpKind::Memory
-                && !matches!(ins.memory_base(), Register::RSP | Register::RBP)
-                && ins.op1_kind() == OpKind::Immediate8
-                && ins.immediate8() == 0
-        })
-        .map(|ins| ins.memory_displacement64() as usize);
+    let position = flow::walk(image, *position, *position + 0x60, |insn, state| match insn.op {
+        Op::Store {
+            src,
+            pair: None,
+            mem:
+                ops::Mem {
+                    base: Some(base),
+                    offset,
+                    mode: Addressing::Offset,
+                },
+            size: 1,
+        } if offset > 0
+            && state.operand(src) == Value::Constant(0)
+            && !matches!(state.value(base), Value::Stack(_)) =>
+        {
+            ControlFlow::Break(offset as usize)
+        }
+        _ => ControlFlow::Continue(()),
+    });
     match (text, position) {
         (Some(text), Some(position)) => Ok((text, position)),
         _ => Err("tooltip fields missing".to_owned()),
@@ -3930,88 +3922,32 @@ fn locate_modal_size_offset(image: &Image, modal_size: usize) -> Option<usize> {
             _ => None,
         };
     }
-    let (args, _) = abi(image);
-    let insns = code(image, render_once, 0x500).ok()?;
-    // Windows probes large frames with a call followed by `sub rsp, rax`.
-    let prologue: Vec<&Instruction> = insns
-        .iter()
-        .enumerate()
-        .take_while(|&(at, ins)| {
-            ins.mnemonic() != Mnemonic::Call
-                || insns.get(at + 1).is_some_and(|next| {
-                    next.mnemonic() == Mnemonic::Sub
-                        && next.op0_register() == Register::RSP
-                        && next.op1_register() == Register::RAX
-                })
-        })
-        .map(|(_, ins)| ins)
-        .collect();
-    let spills: Vec<(Register, u64)> = prologue
-        .iter()
-        .filter(|ins| {
-            ins.mnemonic() == Mnemonic::Mov
-                && ins.op0_kind() == OpKind::Memory
-                && ins.op1_kind() == OpKind::Register
-                && (ins.op1_register() == args[0] || ins.op1_register() == args[1])
-                && matches!(ins.memory_base(), Register::RSP | Register::RBP)
-                && ins.memory_index() == Register::None
-        })
-        .map(|ins| (ins.memory_base(), ins.memory_displacement64()))
-        .collect();
-    let mut self_regs: Vec<Register> = prologue
-        .iter()
-        .filter(|ins| {
-            ins.mnemonic() == Mnemonic::Mov
-                && ins.op0_kind() == OpKind::Register
-                && ins.op1_kind() == OpKind::Register
-                && (ins.op1_register() == args[0] || ins.op1_register() == args[1])
-        })
-        .map(|ins| ins.op0_register())
-        .collect();
-    self_regs.extend(
-        insns
-            .iter()
-            .filter(|ins| {
-                ins.mnemonic() == Mnemonic::Mov
-                    && ins.op0_kind() == OpKind::Register
-                    && ins.op1_kind() == OpKind::Memory
-                    && ins.memory_size() == MemorySize::UInt64
-                    && ins.memory_index() == Register::None
-                    && spills.contains(&(ins.memory_base(), ins.memory_displacement64()))
-            })
-            .map(|ins| ins.op0_register()),
-    );
     let mut hits: Vec<usize> = Vec::new();
-    for (idx, ins) in insns.iter().enumerate() {
-        if ins.mnemonic() == Mnemonic::Cmp
-            && ins.op0_kind() == OpKind::Memory
-            && ins.memory_size() == MemorySize::UInt8
-            && self_regs.contains(&ins.memory_base())
-            && ins.memory_index() == Register::None
-            && ins.immediate8() == 0xff
+    flow::walk_with_output::<()>(image, render_once, render_once + 0x500, |insn, state| {
+        let Op::Compare {
+            lhs,
+            rhs: Operand::Imm(imm),
+        } = insn.op
+        else {
+            return ControlFlow::Continue(());
+        };
+        let field = match lhs {
+            Operand::Mem(mem) => state.load(mem, 0, 1),
+            lhs => state.operand(lhs),
+        };
+        if imm & 0xff == 0xff
+            && let Value::Loaded {
+                from: Holder::Argument(0),
+                offset,
+                size: 1,
+            } = field
+            && offset >= 0
+            && (offset as usize) < modal_size
         {
-            let disp = ins.memory_displacement64() as usize;
-            if disp < modal_size {
-                hits.push(disp);
-            }
-        } else if (ins.mnemonic() == Mnemonic::Movzx || ins.mnemonic() == Mnemonic::Mov)
-            && ins.op0_kind() == OpKind::Register
-            && ins.op1_kind() == OpKind::Memory
-            && ins.memory_size() == MemorySize::UInt8
-            && self_regs.contains(&ins.memory_base())
-            && ins.memory_index() == Register::None
-            && let Some(next) = insns[idx + 1..].iter().find(|next| next.op0_kind() != OpKind::Memory)
-            && next.mnemonic() == Mnemonic::Cmp
-            && next.op0_kind() == OpKind::Register
-            && next.op0_register().full_register() == ins.op0_register().full_register()
-            && (next.immediate32() & 0xff) == 0xff
-        {
-            let disp = ins.memory_displacement64() as usize;
-            if disp < modal_size {
-                hits.push(disp);
-            }
+            hits.push(offset as usize);
         }
-    }
+        ControlFlow::Continue(())
+    });
     hits.sort_unstable();
     hits.dedup();
     match hits[..] {

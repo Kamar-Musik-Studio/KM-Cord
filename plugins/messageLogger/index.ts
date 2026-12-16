@@ -387,10 +387,6 @@ function buildViewSegments(diffParts: DiffPart[], view: "original" | "updated"):
     return segments;
 }
 
-// ---------------------------------------------------------------------------
-// State & Settings
-// ---------------------------------------------------------------------------
-
 interface EditEntry {
     content: string;
     timestamp: number;

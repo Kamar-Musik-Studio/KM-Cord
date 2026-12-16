@@ -834,12 +834,27 @@ pub(crate) fn locate_local_delete(image: &Image, _send_bytes: usize) -> Result<u
         if cs != callee || !(0x80..=0x240).contains(&(ce - cs)) {
             continue;
         }
-        let insns = decoded_arm64(image, cs, ce);
-        let has_0xb = insns
-            .iter()
-            .any(|&(_, _, ins)| matches!(ins, Ins::Mov { imm: 0xb, .. }));
-        let has_9 = insns.iter().any(|&(_, _, ins)| matches!(ins, Ins::Mov { imm: 9, .. }));
-        if has_0xb && has_9 && image.calls_in(cs, ce).len() >= 4 {
+        if image.arm64 {
+            let insns = decoded_arm64(image, cs, ce);
+            let has_0xb = insns
+                .iter()
+                .any(|&(_, _, ins)| matches!(ins, Ins::Mov { imm: 0xb, .. }));
+            let has_9 = insns.iter().any(|&(_, _, ins)| matches!(ins, Ins::Mov { imm: 9, .. }));
+            if has_0xb && has_9 && image.calls_in(cs, ce).len() >= 4 {
+                candidates.push(callee);
+            }
+            continue;
+        }
+        let mut stored = Vec::new();
+        flow::walk::<()>(image, cs, ce, |insn, state| {
+            if let Op::Store { src, .. } = insn.op
+                && let flow::Value::Constant(value) = state.operand(src)
+            {
+                stored.push(value);
+            }
+            ControlFlow::Continue(())
+        });
+        if stored.contains(&0xb) && stored.contains(&9) && image.calls_in(cs, ce).len() >= 4 {
             candidates.push(callee);
         }
     }

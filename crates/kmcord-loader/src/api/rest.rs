@@ -524,6 +524,7 @@ mod macos_http {
 mod native {
     use std::collections::BTreeMap;
     use std::ffi::c_void;
+    use std::ops::ControlFlow;
     use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::{Arc, OnceLock};
 
@@ -537,8 +538,10 @@ mod native {
     use crate::log;
     use crate::utils::arguments;
     use crate::utils::arm64::{self, Addressing, Ins};
+    use crate::utils::flow;
     use crate::utils::hook::Hook;
     use crate::utils::image::{Arm64Rule, Arm64Thunks, Callees, Image, Slots, Survivors, choose};
+    use crate::utils::ops::{self, Mem, Op, Operand, Reg, Target};
 
     const OPTIONS_LIMIT: usize = 0x1000;
     const SPAWN_ARGUMENTS: usize = 6;
@@ -1306,30 +1309,37 @@ mod native {
             }
             return None;
         }
-        let code = decoded(image, start, end.min(start + 0x80));
-        let (compare, _) = code
-            .windows(2)
-            .map(|pair| (&pair[0], &pair[1]))
-            .find(|(compare, set)| {
-                matches!(compare.code(), Code::Cmp_rm8_imm8 | Code::Cmp_AL_imm8)
-                    && compare.immediate8() == 0xff
-                    && set.mnemonic() == Mnemonic::Setne
-            })?;
-        let field = if compare.op0_kind() == OpKind::Register {
-            code.iter().find(|ins| {
-                ins.code() == Code::Mov_r8_rm8
-                    && ins.op0_register() == compare.op0_register()
-                    && ins.op1_kind() == OpKind::Memory
-            })?
-        } else {
-            compare
-        };
-        (field.memory_index() == Register::None && !field.is_ip_rel_memory_operand())
-            .then(|| field.memory_displacement64() as usize)
+        let code = ops::code(image, start, end.min(start + 0x80));
+        flow::walk(image, start, end.min(start + 0x80), |insn, state| {
+            let Op::Compare {
+                lhs,
+                rhs: Operand::Imm(0xff),
+            } = insn.op
+            else {
+                return ControlFlow::Continue(());
+            };
+            let sets = code
+                .iter()
+                .find(|set| set.at == insn.next())
+                .is_some_and(|set| set.op == Op::Other && set.reads == 0 && set.writes & (Reg::SP.bit() - 1) != 0);
+            if !sets {
+                return ControlFlow::Continue(());
+            }
+            let field = match lhs {
+                Operand::Mem(mem) => state.load(mem, 0, 1),
+                lhs => state.operand(lhs),
+            };
+            match field {
+                flow::Value::Loaded { offset, size: 1, .. } if offset >= 0 => ControlFlow::Break(offset as usize),
+                _ => ControlFlow::Continue(()),
+            }
+        })
     }
 
     // ASM: the fingerprint op asks has_token before it spawns: `lea reg, [core+client]`, `mov rcx, reg`, call.
     pub(super) fn token_field(image: &Image) -> Result<TokenField, String> {
+        let abi = arguments::abi(image).map_err(|refusal| refusal.describe("client token field"))?;
+        let first = flow::argument_registers(abi)[0];
         let mut found = Vec::new();
         for site in image
             .locations_at_column(b"ops/fingerprint.rs", 14)
@@ -1339,74 +1349,31 @@ mod native {
             let Some((start, end)) = image.function_bounds(site) else {
                 continue;
             };
-            if image.arm64 {
-                let insns = decoded_arm64(image, start, end);
-                for (at, &(_, _, ins)) in insns.iter().enumerate() {
-                    let Ins::Bl(target) = ins else { continue };
-                    let Some(no_token) = no_token_check(image, target) else {
-                        continue;
-                    };
-                    let window = &insns[at.saturating_sub(6)..at];
-                    let arg = window
-                        .iter()
-                        .rev()
-                        .find_map(|&(_, _, ins)| match ins {
-                            Ins::MovReg { rd: 0, rm } => Some(rm),
-                            _ => None,
-                        })
-                        .unwrap_or(0);
-                    let client = window.iter().rev().find_map(|&(_, _, ins)| match ins {
-                        Ins::Add {
-                            rd,
-                            rn,
-                            imm,
-                            flags: false,
-                        } if rd == arg && rn != 31 && imm > 0 => Some(imm as usize),
-                        _ => None,
-                    });
-                    if let Some(client) = client {
-                        found.push(TokenField { client, no_token });
-                    }
-                }
-                continue;
-            }
-            let code = decoded(image, start, end);
-            let first_arg = if matches!(arguments::abi(image), Ok(arguments::Abi::SysV)) {
-                Register::RDI
-            } else {
-                Register::RCX
-            };
-            for (at, ins) in code.iter().enumerate() {
-                if ins.mnemonic() != Mnemonic::Call {
-                    continue;
-                }
-                let Some(no_token) = image
-                    .branch_target(ins, Slots::InImage)
-                    .and_then(|target| no_token_check(image, target))
-                else {
+            let code = ops::code(image, start, end);
+            for (at, insn) in code.iter().enumerate() {
+                let callee = match insn.op {
+                    Op::Call(Target::Direct(target)) => Some(target),
+                    Op::Call(Target::Slot(slot)) => image.slot(slot, Slots::InImage),
+                    _ => continue,
+                };
+                let Some(no_token) = callee.and_then(|target| no_token_check(image, target)) else {
                     continue;
                 };
                 let window = &code[at.saturating_sub(6)..at];
                 let argument = window
                     .iter()
                     .rev()
-                    .find(|ins| {
-                        matches!(ins.code(), Code::Mov_r64_rm64 | Code::Mov_rm64_r64)
-                            && ins.op0_register() == first_arg
-                            && ins.op1_kind() == OpKind::Register
+                    .find_map(|insn| match insn.op {
+                        Op::Move { dst, src } if dst == first => Some(src),
+                        _ => None,
                     })
-                    .map_or(first_arg, |ins| ins.op1_register());
-                let client = window.iter().rev().find(|ins| {
-                    ins.code() == Code::Lea_r64_m
-                        && ins.op0_register() == argument
-                        && !ins.is_ip_rel_memory_operand()
-                        && ins.memory_index() == Register::None
+                    .unwrap_or(first);
+                let client = window.iter().rev().find_map(|insn| match insn.op {
+                    Op::Add { dst, src, imm } if dst == argument && src != Reg::SP && imm > 0 => Some(imm as usize),
+                    _ => None,
                 });
                 if let Some(client) = client {
-                    found.push(TokenField {
-                        client: client.memory_displacement64() as usize,
-                        no_token,
-                    });
+                    found.push(TokenField { client, no_token });
                 }
             }
         }
