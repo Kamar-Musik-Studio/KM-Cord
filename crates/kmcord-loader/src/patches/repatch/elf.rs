@@ -1,4 +1,4 @@
-use std::fs::{File, Permissions};
+﻿use std::fs::{File, Permissions};
 use std::os::unix::fs::{FileExt, PermissionsExt};
 use std::path::Path;
 
@@ -237,8 +237,8 @@ mod tests {
         for region in regions {
             assert_eq!(region.as_object().unwrap().len(), 3);
             let offset = region["off"].as_u64().unwrap() as usize;
-            let len = if region["patched"] == "JE9SSUdJTi9saWJlcXVpY29yZC5zbwA=" {
-                23
+            let len = if region["patched"] == "JE9SSUdJTi9saWJrbWNvcmQuc28A" {
+                21
             } else {
                 16
             };
@@ -249,7 +249,7 @@ mod tests {
         assert!(
             regions
                 .iter()
-                .any(|region| region["patched"] == "JE9SSUdJTi9saWJlcXVpY29yZC5zbwA=")
+                .any(|region| region["patched"] == "JE9SSUdJTi9saWJrbWNvcmQuc28A")
         );
         let _ = std::fs::remove_dir_all(&dir);
     }
