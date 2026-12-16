@@ -1255,10 +1255,17 @@ impl Engine {
         cache_dirty: &mut bool,
     ) {
         let name = source.name.clone();
-        if let Err(err) = self.try_load(source, Some(meta_cache), Some(cache_dirty)) {
-            self.release(&name);
-            plugins::unregister(&name);
-            log(&format!("{name}: failed to load: {err}"));
+        let enabled = source.enabled();
+        match self.try_load(source, Some(meta_cache), Some(cache_dirty)) {
+            Ok(()) => log(&format!(
+                "plugin {name}: loaded{}",
+                if enabled { " (enabled)" } else { "" }
+            )),
+            Err(err) => {
+                self.release(&name);
+                plugins::unregister(&name);
+                log(&format!("{name}: failed to load: {err}"));
+            }
         }
     }
 
