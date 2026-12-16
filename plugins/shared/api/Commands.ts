@@ -1,0 +1,11 @@
+export const registerCommand = kmcord.commands.register.bind(kmcord.commands);
+export const unregisterCommand = kmcord.commands.unregister.bind(kmcord.commands);
+export const listCommands = kmcord.commands.list.bind(kmcord.commands);
+export const sendBotMessage = kmcord.commands.sendBotMessage.bind(kmcord.commands);
+export const findOption = kmcord.commands.findOption.bind(kmcord.commands);
+export const generateId = kmcord.commands.generateId.bind(kmcord.commands);
+export const ApplicationCommandType = kmcord.commands.ApplicationCommandType;
+export const ApplicationCommandInputType = kmcord.commands.ApplicationCommandInputType;
+export const ApplicationCommandOptionType = kmcord.commands.ApplicationCommandOptionType;
+export const OptionalMessageOption = kmcord.commands.OptionalMessageOption;
+export const RequiredMessageOption = kmcord.commands.RequiredMessageOption;

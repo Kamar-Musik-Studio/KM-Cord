@@ -1,0 +1,12 @@
+export const get = kmcord.dataStore.get.bind(kmcord.dataStore);
+export const set = kmcord.dataStore.set.bind(kmcord.dataStore);
+export const getMany = kmcord.dataStore.getMany.bind(kmcord.dataStore);
+export const setMany = kmcord.dataStore.setMany.bind(kmcord.dataStore);
+export const update = kmcord.dataStore.update.bind(kmcord.dataStore);
+export const del = kmcord.dataStore.del.bind(kmcord.dataStore);
+export const delMany = kmcord.dataStore.delMany.bind(kmcord.dataStore);
+export const clear = kmcord.dataStore.clear.bind(kmcord.dataStore);
+export const keys = kmcord.dataStore.keys.bind(kmcord.dataStore);
+export const values = kmcord.dataStore.values.bind(kmcord.dataStore);
+export const entries = kmcord.dataStore.entries.bind(kmcord.dataStore);
+export const createStore = kmcord.dataStore.createStore.bind(kmcord.dataStore);

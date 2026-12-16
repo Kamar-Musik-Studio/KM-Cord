@@ -1,0 +1,17 @@
+export const setSilentTyping = kmcord.native.setSilentTyping?.bind(kmcord.native);
+export const openChannel = kmcord.native.openChannel?.bind(kmcord.native);
+export const anonymisedUploads = kmcord.native.anonymisedUploads?.bind(kmcord.native);
+export const showToast = kmcord.native.showToast?.bind(kmcord.native);
+export const speak = kmcord.native.speak?.bind(kmcord.native);
+export const openExternal = kmcord.native.openExternal?.bind(kmcord.native);
+export const spawnMpv = kmcord.native.spawnMpv?.bind(kmcord.native);
+export const downloadToDownloads = kmcord.native.downloadToDownloads?.bind(kmcord.native);
+export const showItemInFolder = kmcord.native.showItemInFolder?.bind(kmcord.native);
+export const toggleDevTools = kmcord.native.toggleDevTools?.bind(kmcord.native);
+export const resolveTimeZone = kmcord.native.resolveTimeZone?.bind(kmcord.native);
+export const getSpotifyState = kmcord.native.getSpotifyState?.bind(kmcord.native);
+export const setMusicLyrics = kmcord.native.setMusicLyrics?.bind(kmcord.native);
+export const setExternalMusicState = kmcord.native.setExternalMusicState?.bind(kmcord.native);
+export const setMicLoopback = kmcord.native.setMicLoopback?.bind(kmcord.native);
+export const getDebugInfo = kmcord.native.getDebugInfo?.bind(kmcord.native);
+export const relaunch = kmcord.native.relaunch?.bind(kmcord.native);

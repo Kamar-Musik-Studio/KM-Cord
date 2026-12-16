@@ -1,0 +1,11 @@
+export const getQuickCss = kmcord.styles.getQuickCss.bind(kmcord.styles);
+export const setQuickCss = kmcord.styles.setQuickCss.bind(kmcord.styles);
+export const listThemes = kmcord.styles.listThemes.bind(kmcord.styles);
+export const readTheme = kmcord.styles.readTheme.bind(kmcord.styles);
+export const writeTheme = kmcord.styles.writeTheme.bind(kmcord.styles);
+export const deleteTheme = kmcord.styles.deleteTheme.bind(kmcord.styles);
+export const registerStyle = kmcord.styles.register.bind(kmcord.styles);
+export const setStyleEnabled = kmcord.styles.setEnabled.bind(kmcord.styles);
+export const unregisterStyle = kmcord.styles.unregister.bind(kmcord.styles);
+export const listStyles = kmcord.styles.list.bind(kmcord.styles);
+export const onThemeChange = kmcord.styles.onThemeChange.bind(kmcord.styles);
