@@ -281,10 +281,14 @@ fn app_dir() -> Result<std::path::PathBuf, SetupError> {
         let mut best: Option<(String, std::path::PathBuf)> = None;
         for entry in rd.flatten() {
             let name = entry.file_name().to_string_lossy().to_string();
-            if name.starts_with("phoenix-") && entry.path().join("Discord.exe").is_file() {
-                if best.as_ref().map(|(b, _)| name > *b).unwrap_or(true) {
-                    best = Some((name, entry.path()));
-                }
+            if name.starts_with("phoenix-")
+                && entry.path().join("Discord.exe").is_file()
+                && best
+                    .as_ref()
+                    .map(|(b, _)| name.as_str() > b.as_str())
+                    .unwrap_or(true)
+            {
+                best = Some((name, entry.path()));
             }
         }
         if let Some((_, dir)) = best {
