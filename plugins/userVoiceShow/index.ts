@@ -1,6 +1,6 @@
 import { sendGatewayPayload } from "@api/Gateway";
 import { refreshMemberListDecorators } from "@api/MemberListDecorators";
-import { addMessageDecoration } from "@api/MessageDecorations";
+import { addNicknameIcon } from "@api/NicknameIcons";
 import { addProfileSection } from "@api/ProfileSections";
 import { definePluginSettings, Settings } from "@api/Settings";
 import { ChannelStore, GuildStore, PermissionStore, UserStore, VoiceStateStore } from "@api/Stores";
@@ -143,7 +143,7 @@ function syncUserVoice(userId: string, channelId: string | null | undefined): vo
 
     const disposers: (() => void)[] = [];
     if (settings.store.showInMessages) {
-        disposers.push(addMessageDecoration(`user-voice-show-msg-${userId}`, meta, userId));
+        disposers.push(addNicknameIcon(`user-voice-show-msg-${userId}`, meta, userId));
     }
     if (settings.store.showInUserProfileModal) {
         disposers.push(
