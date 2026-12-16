@@ -1489,18 +1489,42 @@ fn eq_message_row_post(out: *mut [u64; 4], row_self: *const u8, native_accessory
             && decorations
                 .iter()
                 .all(|d| d.owner == "PinIcon" || d.meta["align"].as_str() == Some("right"));
-        let mut strip = g.style(g.flex(g.div()), |style| {
-            style.width(1.0);
-            style.put(style.layout.flex_wrap, 1u8);
-            style.px::<2>(style.layout.gap, 4.0);
-            if right_aligned {
-                style.px::<1>(style.layout.padding + 8, 12.0);
-                style.put(style.layout.justify_content, 3u8); // FlexEnd (top-right, matching Stable PinIcon)
-            } else {
-                style.px::<1>(style.layout.padding + 24, 72.0); // align with message body column
-            }
-            style.put(style.layout.align_items, 4u8);
-        });
+        // Icon-only badges (voice, platform, ...) belong on the header line next to the
+        // author name, not on a line of their own above the message. They are drawn as a
+        // zero-height overlay in the avatar gutter (or the top-right corner for PinIcon),
+        // so the message layout stays untouched.
+        let icon_only = |entry: &ExtensionEntry| {
+            let has_label = entry.meta["label"]
+                .as_str()
+                .or_else(|| entry.meta["text"].as_str())
+                .is_some_and(|s| !s.trim().is_empty());
+            entry.meta["iconOnly"].as_bool().unwrap_or(!has_label)
+                && entry.meta["showLabel"].as_bool() != Some(true)
+                && entry.meta.get("node").is_none_or(|node| !node.is_object())
+        };
+        let compact = decorations.iter().all(icon_only) && nickname_icons.iter().all(icon_only);
+        let mut strip = if compact {
+            g.style(g.flex(g.div()), |style| {
+                style.put(style.layout.position, 1u8); // Absolute
+                style.px::<1>(style.layout.inset, 3.0); // top
+                style.px::<1>(style.layout.inset + 8, 12.0); // right
+                style.px::<2>(style.layout.gap, 4.0);
+                style.put(style.layout.align_items, 4u8); // Center
+            })
+        } else {
+            g.style(g.flex(g.div()), |style| {
+                style.width(1.0);
+                style.put(style.layout.flex_wrap, 1u8);
+                style.px::<2>(style.layout.gap, 4.0);
+                if right_aligned {
+                    style.px::<1>(style.layout.padding + 8, 12.0);
+                    style.put(style.layout.justify_content, 3u8); // FlexEnd (top-right, matching Stable PinIcon)
+                } else {
+                    style.px::<1>(style.layout.padding + 24, 72.0); // align with message body column
+                }
+                style.put(style.layout.align_items, 4u8);
+            })
+        };
         for (index, entry) in nickname_icons.iter().take(RowKind::NicknameIcon.most()).enumerate() {
             if entry.meta.get("node").is_some_and(serde_json::Value::is_object) {
                 let (owner, id) = (entry.owner.as_str(), entry.id.as_str());

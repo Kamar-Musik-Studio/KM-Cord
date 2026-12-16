@@ -1,6 +1,6 @@
 import { sendGatewayPayload } from "@api/Gateway";
 import { refreshMemberListDecorators } from "@api/MemberListDecorators";
-import { addNicknameIcon } from "@api/NicknameIcons";
+import { addMessageDecoration } from "@api/MessageDecorations";
 import { addProfileSection } from "@api/ProfileSections";
 import { definePluginSettings, Settings } from "@api/Settings";
 import { ChannelStore, GuildStore, PermissionStore, UserStore, VoiceStateStore } from "@api/Stores";
@@ -98,6 +98,13 @@ async function handleVoiceIndicatorClick(event: KMCord.UiClickEvent): Promise<vo
 
 const MAX_TRACKED_USERS = 200;
 
+const lastMemberLog = new Map<string, string>();
+function memberLog(userId: string, reason: string): void {
+    if (lastMemberLog.get(userId) === reason) return;
+    lastMemberLog.set(userId, reason);
+    console.log(`UserVoiceShow: member list user=${userId} -> ${reason}`);
+}
+
 let running = false;
 const userDisposers = new Map<string, (() => void)[]>();
 
@@ -117,8 +124,12 @@ function clearAllUserVoice(): void {
 
 function syncUserVoice(userId: string, channelId: string | null | undefined): void {
     clearUserVoice(userId);
+    console.log(`UserVoiceShow: sync user=${userId} channel=${channelId ?? "none"} running=${running}`);
     if (!running || !userId || !channelId) return;
-    if (!settings.store.showInMessages && !settings.store.showInUserProfileModal) return;
+    if (!settings.store.showInMessages && !settings.store.showInUserProfileModal) {
+        console.log("UserVoiceShow: both message/profile settings are off, nothing to register");
+        return;
+    }
 
     while (userDisposers.size >= MAX_TRACKED_USERS) {
         const oldest = userDisposers.keys().next().value;
@@ -127,7 +138,10 @@ function syncUserVoice(userId: string, channelId: string | null | undefined): vo
     }
 
     const ch = ChannelStore.getChannel(channelId);
-    if (ch && ch.type !== 1 && ch.type !== 3 && !PermissionStore.can(PermissionsBits.VIEW_CHANNEL, ch) && !Settings.plugins.ShowHiddenChannels?.enabled) return;
+    if (ch && ch.type !== 1 && ch.type !== 3 && !PermissionStore.can(PermissionsBits.VIEW_CHANNEL, ch) && !Settings.plugins.ShowHiddenChannels?.enabled) {
+        console.log(`UserVoiceShow: cannot view channel ${channelId}, skipping`);
+        return;
+    }
     const chName = ch?.name ? `#${ch.name}` : "a voice channel";
     const meta: KMCord.UiSlotMeta = {
         icon: "icons/VoiceNormal.svg",
@@ -143,7 +157,7 @@ function syncUserVoice(userId: string, channelId: string | null | undefined): vo
 
     const disposers: (() => void)[] = [];
     if (settings.store.showInMessages) {
-        disposers.push(addNicknameIcon(`user-voice-show-msg-${userId}`, meta, userId));
+        disposers.push(addMessageDecoration(`user-voice-show-msg-${userId}`, meta, userId));
     }
     if (settings.store.showInUserProfileModal) {
         disposers.push(
@@ -161,13 +175,14 @@ function syncUserVoice(userId: string, channelId: string | null | undefined): vo
     if (disposers.length) {
         userDisposers.set(userId, disposers);
     }
+    console.log(`UserVoiceShow: registered ${disposers.length} indicator(s) for user=${userId}`);
 }
 
 function hydrateGuildVoiceStates(guild: Record<string, any> | undefined): void {
     if (!running || !guild || !Array.isArray(guild.voice_states)) return;
     for (const vs of guild.voice_states) {
-        if (typeof vs?.user_id === "string" && typeof vs?.channel_id === "string" && vs.channel_id) {
-            syncUserVoice(vs.user_id, vs.channel_id);
+        if (vs?.user_id != null && vs?.channel_id != null && String(vs.channel_id)) {
+            syncUserVoice(String(vs.user_id), String(vs.channel_id));
         }
     }
 }
@@ -178,8 +193,8 @@ function hydrateAllVoiceStates(clearFirst = true): void {
     const allVoiceStates = (VoiceStateStore as { voiceStates?: () => Record<string, any>[] }).voiceStates?.();
     if (Array.isArray(allVoiceStates)) {
         for (const vs of allVoiceStates) {
-            if (typeof vs?.user_id === "string" && typeof vs?.channel_id === "string" && vs.channel_id) {
-                syncUserVoice(vs.user_id, vs.channel_id);
+            if (vs?.user_id != null && vs?.channel_id != null && String(vs.channel_id)) {
+                syncUserVoice(String(vs.user_id), String(vs.channel_id));
             }
         }
     }
@@ -210,6 +225,7 @@ definePlugin({
     start() {
         running = true;
         hydrateAllVoiceStates();
+        console.log(`UserVoiceShow: started, tracking ${userDisposers.size} user(s) in voice`);
     },
 
     stop() {
@@ -221,7 +237,11 @@ definePlugin({
         if (!settings.store.showInMemberList || !user) return null;
         const vs = VoiceStateStore.getVoiceStateForUser(user.id);
         const channel = vs?.channel_id ? ChannelStore.getChannel(vs.channel_id) : undefined;
-        if (!vs || !channel) return null;
+        if (!vs || !channel) {
+            memberLog(user.id, vs ? `channel ${vs.channel_id} not found` : "no voice state");
+            return null;
+        }
+        memberLog(user.id, `in voice ${vs.channel_id}`);
         if (channel.type !== 1 && channel.type !== 3 && !PermissionStore.can(PermissionsBits.VIEW_CHANNEL, channel) && !Settings.plugins.ShowHiddenChannels?.enabled) return null;
         return {
             icon: vs.deaf || vs.self_deaf ? "icons/HeadphonesSlash.svg" : vs.mute || vs.self_mute ? "icons/MicrophoneSlash.svg" : "icons/VoiceNormal.svg",
@@ -247,10 +267,12 @@ definePlugin({
         GUILD_CREATE(guild: Record<string, any>) {
             hydrateGuildVoiceStates(guild);
         },
-        VOICE_STATE_UPDATE(vs: { user_id?: string; channel_id?: string | null }) {
-            if (typeof vs?.user_id !== "string") return;
-            syncUserVoice(vs.user_id, typeof vs.channel_id === "string" ? vs.channel_id : null);
-            refreshMemberListDecorators(vs.user_id);
+        VOICE_STATE_UPDATE(vs: { user_id?: string | number; channel_id?: string | number | null }) {
+            const uid = vs?.user_id != null ? String(vs.user_id) : "";
+            console.log(`UserVoiceShow: VOICE_STATE_UPDATE uid=${uid} channel=${vs?.channel_id ?? "none"} (raw user_id type ${typeof vs?.user_id})`);
+            if (!uid) return;
+            syncUserVoice(uid, vs.channel_id != null ? String(vs.channel_id) : null);
+            refreshMemberListDecorators(uid);
         },
     },
 });
