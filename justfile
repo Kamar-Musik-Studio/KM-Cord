@@ -1,4 +1,4 @@
-# Task runner: https://just.systems
+﻿# Task runner: https://just.systems
 # `just` lists the recipes.
 
 set windows-shell := ["cmd.exe", "/c"]
@@ -22,6 +22,10 @@ check-plugins:
 # Bundle the plugins, then build the injector and the loader in release mode
 build: bundle
     cargo build --release
+
+# Bundle the plugins, then build with the fast profile (quick local builds)
+build-fast: bundle
+    cargo build --profile fast
 
 # Bundle the plugins, then build the injector and the loader in debug mode
 build-dev: bundle
