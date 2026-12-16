@@ -1,11 +1,11 @@
 import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { getDebugInfo, showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
 const FMT_KEY = "format";
-const DEFAULT_FMT = "{equicordIcon} Equicord {equicordVersion} ({equicordHash})";
+const DEFAULT_FMT = "{kmcordIcon} KM-Cord {kmcordVersion} ({kmcordHash})";
 
 let formatError: string | null = null;
 
@@ -15,19 +15,19 @@ function formatBanner(template: string): string {
     return template
         .replace(/\{discordIcon\}/g, "◈")
         .replace(/\{devbannerIcon\}/g, "⚙")
-        .replace(/\{equicordIcon\}/g, "◆")
+        .replace(/\{kmcordIcon\}/g, "◆")
         .replace(/\{clientIcon\}/g, "▣")
         .replace(/\{electronIcon\}/g, "⚛")
         .replace(/\{chromiumIcon\}/g, "◎")
         .replace(/\{buildChannel\}/g, "Phoenix")
-        .replace(/\{buildNumber\}/g, info?.equicordVersion || "dev")
+        .replace(/\{buildNumber\}/g, info?.kmcordVersion || "dev")
         .replace(/\{buildHash\}/g, shortHash)
-        .replace(/\{equicordName\}/g, "Equicord")
-        .replace(/\{equicordVersion\}/g, info?.equicordVersion || "dev")
-        .replace(/\{equicordHash\}/g, shortHash)
-        .replace(/\{equicordPlatform\}/g, info ? `${info.os}/${info.arch}` : "Phoenix")
+        .replace(/\{kmcordName\}/g, "KM-Cord")
+        .replace(/\{kmcordVersion\}/g, info?.kmcordVersion || "dev")
+        .replace(/\{kmcordHash\}/g, shortHash)
+        .replace(/\{kmcordPlatform\}/g, info ? `${info.os}/${info.arch}` : "Phoenix")
         .replace(/\{clientName\}/g, "Discord Phoenix")
-        .replace(/\{clientVersion\}/g, info?.equicordVersion || "dev")
+        .replace(/\{clientVersion\}/g, info?.kmcordVersion || "dev")
         .replace(/\{equibopHash\}/g, "Not Supported")
         .replace(/\{equibopPlatform\}/g, "Phoenix")
         .replace(/\{electronVersion\}/g, "N/A (GPUI)")
@@ -42,7 +42,7 @@ const settings = definePluginSettings({
         type: OptionType.COMPONENT,
         description: "Developer banner format template",
         restartNeeded: true,
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const current = Storage.get<string>(FMT_KEY, DEFAULT_FMT);
             return {
                 type: "stack",
@@ -75,7 +75,7 @@ const settings = definePluginSettings({
                         : []),
                     {
                         type: "text",
-                        text: "Variables: {discordIcon} {devbannerIcon} {buildChannel} {buildNumber} {buildHash} {equicordIcon} {equicordName} {equicordVersion} {equicordHash} {equicordPlatform} {equibopHash} {equibopPlatform} {clientIcon} {clientName} {clientVersion} {electronIcon} {electronVersion} {chromiumIcon} {chromiumVersion} {os} {arch} {newline}",
+                        text: "Variables: {discordIcon} {devbannerIcon} {buildChannel} {buildNumber} {buildHash} {kmcordIcon} {kmcordName} {kmcordVersion} {kmcordHash} {kmcordPlatform} {equibopHash} {equibopPlatform} {clientIcon} {clientName} {clientVersion} {electronIcon} {electronVersion} {chromiumIcon} {chromiumVersion} {os} {arch} {newline}",
                         color: "muted",
                     },
                 ],
@@ -100,7 +100,7 @@ definePlugin({
     name: "DiscordDevBanner",
     description: "Enables the Discord developer banner, in which displays the build-ID",
     tags: ["Appearance", "Console", "Developers"],
-    authors: [EquicordDevs.KrystalSkull, Devs.thororen],
+    authors: [KMCordDevs.KrystalSkull, Devs.thororen],
     settings,
 
     stop() {

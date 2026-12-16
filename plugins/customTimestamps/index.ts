@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { getDebugInfo } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -66,7 +66,7 @@ function getFormats(): TimestampFormats {
 }
 
 function saveFormats(next: TimestampFormats): void {
-    Storage.set(FORMATS_KEY, next as unknown as Equicord.Json);
+    Storage.set(FORMATS_KEY, next as unknown as KMCord.Json);
     Storage.set(LEGACY_FORMAT_KEY, next.cozyFormat);
 }
 
@@ -223,11 +223,11 @@ const settings = definePluginSettings({
     formats: {
         type: OptionType.COMPONENT,
         description: "Customize the timestamp formats",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const fmts = getFormats();
             const now = Date.now();
             const mode: "cozy" | "compact" = previewCompact ? "compact" : "cozy";
-            const children: Equicord.UiNode[] = [
+            const children: KMCord.UiNode[] = [
                 {
                     type: "card",
                     gap: 4,
@@ -307,7 +307,7 @@ definePlugin({
     name: "CustomTimestamps",
     description: "Custom timestamps on messages and tooltips",
     tags: ["Appearance", "Customisation"],
-    authors: [Devs.Rini, EquicordDevs.nvhhr, EquicordDevs.Suffocate, Devs.Obsidian],
+    authors: [Devs.Rini, KMCordDevs.nvhhr, KMCordDevs.Suffocate, Devs.Obsidian],
     settings,
 
     stop() {

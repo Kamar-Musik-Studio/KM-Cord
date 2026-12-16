@@ -8,7 +8,7 @@ import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
 import { ChannelStore, GuildStore, MessageStore, SelectedChannelStore, UserStore } from "@api/Stores";
 import { copyToClipboard } from "@utils/clipboard";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { confirmAction, openModal } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -135,7 +135,7 @@ function saveLogs(logs: LoggedEntry[]): void {
     if (limit > 0 && next.length > limit) {
         next = next.slice(-limit);
     }
-    Storage.set(LOGS_KEY, next as unknown as Equicord.Json);
+    Storage.set(LOGS_KEY, next as unknown as KMCord.Json);
 }
 
 function filterAllowedAttachments(attachments: LoggedAttachment[]): LoggedAttachment[] {
@@ -417,7 +417,7 @@ function openLogsModal(filterOrQuery?: string | { channelId?: string; userId?: s
 
     const buildView = () => {
         const { allCount, totalMatching, statusTotal, visible } = getVisibleForState();
-        const listChildren: Equicord.UiNode[] = [];
+        const listChildren: KMCord.UiNode[] = [];
 
         if (allCount === 0 || (totalMatching === 0 && !query.trim())) {
             listChildren.push({
@@ -453,7 +453,7 @@ function openLogsModal(filterOrQuery?: string | { channelId?: string; userId?: s
                 const groupStart = isGroupStart(entry, visible[i - 1]);
                 const where = settings.store.ShowWhereMessageIsFrom ? formatWhereFrom(entry) : "";
                 const isDeleted = entry.kind === "deleted" || Boolean(entry.ghostPing);
-                const contentNodes: Equicord.UiNode[] = [];
+                const contentNodes: KMCord.UiNode[] = [];
 
                 if (entry.kind === "edited" && entry.content.includes(" -> ")) {
                     const idx = entry.content.indexOf(" -> ");
@@ -545,7 +545,7 @@ function openLogsModal(filterOrQuery?: string | { channelId?: string; userId?: s
             }
         }
 
-        const body: Equicord.UiNode = {
+        const body: KMCord.UiNode = {
             type: "stack",
             gap: 12,
             children: [
@@ -577,7 +577,7 @@ function openLogsModal(filterOrQuery?: string | { channelId?: string; userId?: s
             ],
         };
 
-        const footer: Equicord.CustomModalFooterButton[] = [
+        const footer: KMCord.CustomModalFooterButton[] = [
             {
                 id: "mle-sort",
                 label: `Sort ${sortNewest ? "Oldest First" : "Newest First"}`,
@@ -873,21 +873,21 @@ const settings = definePluginSettings({
     imageCacheDir: {
         type: OptionType.COMPONENT,
         description: "Select saved images directory",
-        render(): Equicord.UiNode {
-            return { type: "text", text: "Image cache stored in Equicord data directory.", size: 12, color: "muted" };
+        render(): KMCord.UiNode {
+            return { type: "text", text: "Image cache stored in KM-Cord data directory.", size: 12, color: "muted" };
         },
     },
     logsDir: {
         type: OptionType.COMPONENT,
         description: "Select logs directory",
-        render(): Equicord.UiNode {
-            return { type: "text", text: "Message logs stored in Equicord plugin storage.", size: 12, color: "muted" };
+        render(): KMCord.UiNode {
+            return { type: "text", text: "Message logs stored in KM-Cord plugin storage.", size: 12, color: "muted" };
         },
     },
     importLogs: {
         type: OptionType.COMPONENT,
         description: "Import Logs From File",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return { type: "button", id: "mle-import", label: "Import Logs", icon: "icons/Upload.svg", variant: "secondary", action: "import" };
         },
         onAction(action: string) {
@@ -897,7 +897,7 @@ const settings = definePluginSettings({
     exportLogs: {
         type: OptionType.COMPONENT,
         description: "Export Logs From IndexedDB",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return { type: "button", id: "mle-export", label: "Export Logs", icon: "icons/Download.svg", variant: "secondary", action: "export" };
         },
         onAction(action: string) {
@@ -913,7 +913,7 @@ const settings = definePluginSettings({
     openLogs: {
         type: OptionType.COMPONENT,
         description: "Open Logs",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return { type: "button", id: "mle-open", label: `Open Logs (${getLogs().length})`, icon: "icons/PaperClock.svg", variant: "primary", action: "open" };
         },
         onAction(action: string) {
@@ -923,17 +923,17 @@ const settings = definePluginSettings({
     openImageCacheFolder: {
         type: OptionType.COMPONENT,
         description: "Opens the image cache directory",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return { type: "button", id: "mle-img-dir", label: "Open Image Cache Folder", icon: "icons/Folder.svg", variant: "secondary", action: "open-img-dir" };
         },
         onAction(action: string) {
-            if (action === "open-img-dir") showToast?.("Image cache is managed in the Equicord data directory.", "info");
+            if (action === "open-img-dir") showToast?.("Image cache is managed in the KM-Cord data directory.", "info");
         },
     },
     clearLogs: {
         type: OptionType.COMPONENT,
         description: "Clear Logs",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return { type: "button", id: "mle-clear", label: "Clear Logs", icon: "icons/Trash.svg", variant: "danger", action: "clear" };
         },
         onAction(action: string) {
@@ -992,8 +992,8 @@ function handleDeleteId(id: string, channelId?: string): void {
     }
 }
 
-function buildSubmenu(scopes: readonly ("server" | "channel" | "user")[], includeMessageActions = false, context?: Equicord.ContextMenuContext): Equicord.ContextMenuChildItem[] {
-    const items: Equicord.ContextMenuChildItem[] = [
+function buildSubmenu(scopes: readonly ("server" | "channel" | "user")[], includeMessageActions = false, context?: KMCord.ContextMenuContext): KMCord.ContextMenuChildItem[] {
+    const items: KMCord.ContextMenuChildItem[] = [
         {
             id: "mle-open-logs",
             label: "Open Logs",
@@ -1125,8 +1125,8 @@ function buildSubmenu(scopes: readonly ("server" | "channel" | "user")[], includ
                     loggedDeletedIds.delete(mid);
                     if (cid) {
                         updateMessage(cid, mid, {
-                            __equicordHidden: true,
-                            __equicordClearMessageLogger: true,
+                            __kmcordHidden: true,
+                            __kmcordClearMessageLogger: true,
                         });
                     }
                     showToast?.(
@@ -1177,7 +1177,7 @@ definePlugin({
     name: "MessageLoggerEnhanced",
     description: "Improves MessageLogger with edited message history, ghost ping detection and more",
     tags: ["Chat", "Servers"],
-    authors: [Devs.Aria, EquicordDevs.keircn],
+    authors: [Devs.Aria, KMCordDevs.keircn],
     settings,
 
     start() {
@@ -1275,7 +1275,7 @@ definePlugin({
             if (id) handleDeleteId(id, channelId);
             // Never drop here; base MessageLogger owns drop vs pass.
         },
-        "equicord:local-message-delete"(data: { id?: string; channelId?: string }) {
+        "kmcord:local-message-delete"(data: { id?: string; channelId?: string }) {
             if (typeof data?.id === "string") {
                 handleDeleteId(data.id, data.channelId);
             }

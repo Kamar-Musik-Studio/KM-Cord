@@ -2,7 +2,7 @@ import { showNotification } from "@api/Notifications";
 import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
 import { ChannelStore, MessageStore, UserStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { openExternal } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -91,7 +91,7 @@ function loadEntries(): KeywordEntry[] {
 }
 
 function saveEntries(entries: KeywordEntry[]): void {
-    Storage.set(ENTRIES_KEY, entries as unknown as Equicord.Json);
+    Storage.set(ENTRIES_KEY, entries as unknown as KMCord.Json);
 }
 
 function loadLog(): LoggedMessage[] {
@@ -100,7 +100,7 @@ function loadLog(): LoggedMessage[] {
 }
 
 function saveLog(entries: LoggedMessage[]): void {
-    Storage.set(LOG_KEY, entries as unknown as Equicord.Json);
+    Storage.set(LOG_KEY, entries as unknown as KMCord.Json);
 }
 
 function safeMatchesRegex(str: unknown, regex: string, flags: string): boolean {
@@ -215,17 +215,17 @@ function processIncomingMessage(data: Record<string, any>) {
     return data;
 }
 
-function renderKeywordsUi(): Equicord.UiNode {
+function renderKeywordsUi(): KMCord.UiNode {
     const entries = loadEntries();
     const logs = loadLog();
-    const children: Equicord.UiNode[] = [
+    const children: KMCord.UiNode[] = [
         { type: "heading", title: "Keyword Entries", description: "Configure regex/keyword filters and channel/user/server allowlists or blocklists." },
     ];
 
     entries.forEach((entry, index) => {
         const isOpen = expanded.has(entry.id);
         const title = entry.regex ? `Keyword ${index + 1}: ${entry.regex}` : `Keyword Entry ${index + 1}`;
-        const cardChildren: Equicord.UiNode[] = [
+        const cardChildren: KMCord.UiNode[] = [
             {
                 type: "row",
                 gap: 8,
@@ -522,7 +522,7 @@ const settings = definePluginSettings({
 definePlugin({
     name: "KeywordNotify",
     description: "Sends a notification if a given message matches certain keywords or regexes",
-    authors: [EquicordDevs.camila314, EquicordDevs.x3rt, EquicordDevs.benjas333],
+    authors: [KMCordDevs.camila314, KMCordDevs.x3rt, KMCordDevs.benjas333],
     tags: ["Chat", "Notifications"],
     settings,
 

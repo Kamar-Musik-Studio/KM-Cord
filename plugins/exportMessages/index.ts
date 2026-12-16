@@ -5,7 +5,7 @@ import { showNotification } from "@api/Notifications";
 import { definePluginSettings } from "@api/Settings";
 import { RelationshipStore, UserStore } from "@api/Stores";
 import { copyToClipboard } from "@utils/clipboard";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 import { getContextMessage } from "../viewRaw/messageContext";
@@ -157,7 +157,7 @@ const settings = definePluginSettings({
 definePlugin({
     name: "ExportMessages",
     description: "Allows you to export any message to a file",
-    authors: [EquicordDevs.veygax, EquicordDevs.dat_insanity],
+    authors: [KMCordDevs.veygax, KMCordDevs.dat_insanity],
     tags: ["Chat", "Utility"],
     settings,
 

@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { openChannel } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -46,7 +46,7 @@ definePlugin({
     name: "AutoJumpToMessage",
     description: "Automatically opens the channel from new messages.",
     tags: ["Chat", "Utility"],
-    authors: [EquicordDevs.k304],
+    authors: [KMCordDevs.k304],
     settings,
 
     stop() {
@@ -66,7 +66,7 @@ definePlugin({
         USER_GUILD_SETTINGS_UPDATE(entry: Record<string, any>) {
             ingestGuildSettings(entry);
         },
-        "equicord:notification"({ channelId, focused }: Equicord.MessageNotification) {
+        "kmcord:notification"({ channelId, focused }: KMCord.MessageNotification) {
             if (settings.store.onlyWhenUnfocused && focused) return;
             const channel = ChannelStore.getChannel(channelId);
             const guildId = channel?.guild_id ? String(channel.guild_id) : undefined;

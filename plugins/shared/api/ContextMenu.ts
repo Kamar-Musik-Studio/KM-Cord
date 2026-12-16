@@ -1,4 +1,4 @@
-export const addContextMenuItem = equicord.ui.contextMenus.add.bind(equicord.ui.contextMenus);
-export const updateContextMenuItem = equicord.ui.contextMenus.update.bind(equicord.ui.contextMenus);
-export const removeContextMenuItem = equicord.ui.contextMenus.remove.bind(equicord.ui.contextMenus);
-export const listContextMenuItems = equicord.ui.contextMenus.list.bind(equicord.ui.contextMenus);
+export const addContextMenuItem = kmcord.ui.contextMenus.add.bind(kmcord.ui.contextMenus);
+export const updateContextMenuItem = kmcord.ui.contextMenus.update.bind(kmcord.ui.contextMenus);
+export const removeContextMenuItem = kmcord.ui.contextMenus.remove.bind(kmcord.ui.contextMenus);
+export const listContextMenuItems = kmcord.ui.contextMenus.list.bind(kmcord.ui.contextMenus);

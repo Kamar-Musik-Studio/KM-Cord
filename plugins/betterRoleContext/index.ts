@@ -29,7 +29,7 @@ interface RoleTarget {
 }
 
 function withRoleTarget(
-    event: Equicord.UiClickEvent,
+    event: KMCord.UiClickEvent,
     actionTitle: string,
     onRole: (target: RoleTarget) => void | Promise<void>,
 ): void {
@@ -71,7 +71,7 @@ function withRoleTarget(
         };
     });
     let selectedRoleId = options[0].value;
-    const renderBody = (): Equicord.UiNode => ({
+    const renderBody = (): KMCord.UiNode => ({
         type: "stack",
         gap: 8,
         children: [

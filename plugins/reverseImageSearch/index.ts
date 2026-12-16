@@ -65,7 +65,7 @@ function searchAllEngines(src: string) {
     }
 }
 
-async function resolveContextImage(event: Equicord.UiClickEvent): Promise<string | null> {
+async function resolveContextImage(event: KMCord.UiClickEvent): Promise<string | null> {
     const msg = await getContextMessage(event);
     const fromMsg = extractImageUrl(msg);
     if (fromMsg) return fromMsg;

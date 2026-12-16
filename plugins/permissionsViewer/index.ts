@@ -157,7 +157,7 @@ function sortPermissionOverwrites(overwrites: Overwrite[], roles: Role[]): Overw
 function openRolesAndUsersPermissionsModal(entries: PermissionEntry[], header: string): void {
     let selectedIndex = 0;
 
-    const buildBody = (): Equicord.UiNode => {
+    const buildBody = (): KMCord.UiNode => {
         const selected = entries[selectedIndex];
         if (!selected) {
             return {
@@ -170,9 +170,9 @@ function openRolesAndUsersPermissionsModal(entries: PermissionEntry[], header: s
             };
         }
 
-        const sidebarItems: Equicord.UiNode[] = entries.map((entry, idx) => {
+        const sidebarItems: KMCord.UiNode[] = entries.map((entry, idx) => {
             const isActive = idx === selectedIndex;
-            const rowChildren: Equicord.UiNode[] = [];
+            const rowChildren: KMCord.UiNode[] = [];
             if (entry.kind === "role" || entry.kind === "owner") {
                 rowChildren.push({ type: "dot", color: entry.colorHex, size: 12 });
                 if (entry.unicodeEmoji) {
@@ -204,7 +204,7 @@ function openRolesAndUsersPermissionsModal(entries: PermissionEntry[], header: s
             };
         });
 
-        const permRows: Equicord.UiNode[] = [];
+        const permRows: KMCord.UiNode[] = [];
         for (const bitIdx of PERMISSION_BITS) {
             const bit = 1n << BigInt(bitIdx);
             const spec = PERMISSION_SPECS[bitIdx];
@@ -292,7 +292,7 @@ function openRolesAndUsersPermissionsModal(entries: PermissionEntry[], header: s
     });
 }
 
-async function showPermissions(event: Equicord.UiClickEvent, scope: "guild" | "channel" | "user") {
+async function showPermissions(event: KMCord.UiClickEvent, scope: "guild" | "channel" | "user") {
     const channel = event.channelId
         ? ChannelStore.getChannel(event.channelId) ?? await RestAPI.get(`/channels/${event.channelId}`).then(res => res.body).catch(() => undefined)
         : undefined;

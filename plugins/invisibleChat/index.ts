@@ -130,7 +130,7 @@ function openEncryptModal(channelId: string): void {
     let cover = "";
     let password = settings.store.savedPasswords.split(",")[0]?.trim() || "password";
     let noCover = false;
-    const buildBody = (): Equicord.UiNode => ({
+    const buildBody = (): KMCord.UiNode => ({
         type: "stack",
         gap: 8,
         children: [
@@ -139,7 +139,7 @@ function openEncryptModal(channelId: string): void {
             ...(noCover ? [] : [
                 { type: "text", text: "Cover (2 or more Words!!)" },
                 { type: "input", id: "ic-cover", value: cover, action: "cover" },
-            ] as Equicord.UiNode[]),
+            ] as KMCord.UiNode[]),
             { type: "text", text: "Password" },
             { type: "input", id: "ic-password", value: password, action: "password" },
             { type: "switch", id: "ic-no-cover", label: "Don't use a Cover", value: noCover, action: "no-cover" },

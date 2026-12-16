@@ -2,7 +2,7 @@ import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
 import { ChannelStore, GuildStore, MessageStore, UserStore } from "@api/Stores";
 import { copyToClipboard } from "@utils/clipboard";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -48,7 +48,7 @@ function flush(): void {
     dirty = false;
     const obj: Record<string, RememberedUser> = {};
     for (const [id, entry] of usersMap) obj[id] = entry;
-    Storage.set(STORAGE_KEY, obj as unknown as Equicord.Json);
+    Storage.set(STORAGE_KEY, obj as unknown as KMCord.Json);
 }
 
 function remember(user: any, guildId?: string, isOwner?: boolean): void {
@@ -115,14 +115,14 @@ const settings = definePluginSettings({
     rememberedUsers: {
         type: OptionType.COMPONENT,
         description: "Browse, search, and export users saved by IRememberYou",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const list = filteredUsers(filterQuery);
             const shown = list.slice(0, 25);
-            const rows: Equicord.UiNode[] = shown.length === 0
+            const rows: KMCord.UiNode[] = shown.length === 0
                 ? [{ type: "text", text: usersMap.size === 0 ? "It's empty right now." : "No matching remembered users.", color: "muted" }]
                 : shown.map(u => {
                     const seen = formatSeen(u.lastSeen);
-                    const rowButtons: Equicord.UiNode[] = [
+                    const rowButtons: KMCord.UiNode[] = [
                         {
                             type: "button" as const,
                             id: `copy-${u.id}`,
@@ -231,7 +231,7 @@ const settings = definePluginSettings({
 definePlugin({
     name: "IRememberYou",
     description: "Locally saves everyone you've been communicating with (including servers), in case of lose",
-    authors: [EquicordDevs.zoodogood, EquicordDevs.keircn, EquicordDevs.tt],
+    authors: [KMCordDevs.zoodogood, KMCordDevs.keircn, KMCordDevs.tt],
     tags: ["Chat", "Servers"],
     settings,
 

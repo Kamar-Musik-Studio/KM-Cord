@@ -5,7 +5,7 @@ import { Devs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 let clickCount = 0;
-let croissant: Equicord.AudioPlayer | null = null;
+let croissant: KMCord.AudioPlayer | null = null;
 let removeProvider: (() => void) | undefined;
 
 const settings = definePluginSettings({
@@ -24,7 +24,7 @@ definePlugin({
     settings,
 
     start() {
-        croissant = createAudioPlayer("https://github.com/Equicord/Equibored/raw/main/sounds/equissant/croissant.mp3", { persistent: true });
+        croissant = createAudioPlayer("https://github.com/KM-Cord/Equibored/raw/main/sounds/equissant/croissant.mp3", { persistent: true });
         removeProvider = addSurfacePropsProvider("base", () => ({
             onMouseDownCapture: event => {
                 if (event.button !== 0) return;

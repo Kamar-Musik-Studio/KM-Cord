@@ -1,5 +1,5 @@
 import { definePluginSettings } from "@api/Settings";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const VALID_KEYCODES = new Set([
@@ -40,6 +40,6 @@ definePlugin({
     name: "ToggleVideoBind",
     description: "Adds a customizable bind to toggle webcam.",
     tags: ["Utility", "Voice"],
-    authors: [EquicordDevs.mochienya],
+    authors: [KMCordDevs.mochienya],
     settings,
 });

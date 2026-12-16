@@ -75,7 +75,7 @@ function getProfiles(): RpcProfile[] {
 }
 
 function saveProfiles(list: RpcProfile[]): void {
-    Storage.set("profiles", list as unknown as Equicord.Json);
+    Storage.set("profiles", list as unknown as KMCord.Json);
 }
 
 function getSelectedId(): string {
@@ -261,7 +261,7 @@ function buildActivity(profile: RpcProfile | undefined): Record<string, any> | n
 
 function isPreviousCustomActivity(a: any): boolean {
     if (!a || typeof a !== "object") return false;
-    if (a.id === "equicord-custom-rpc") return true;
+    if (a.id === "kmcord-custom-rpc") return true;
     if (!lastInjectedSignature) return false;
     return (
         a.name === lastInjectedSignature.name &&
@@ -355,10 +355,10 @@ const settings = definePluginSettings({
     config: {
         type: OptionType.COMPONENT,
         description: "Configure CustomRPC profiles",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const profiles = getProfiles();
             const prof = getActiveProfile();
-            const children: Equicord.UiNode[] = [];
+            const children: KMCord.UiNode[] = [];
 
             if (!settings.store.enablePresence) {
                 children.push(
@@ -435,7 +435,7 @@ const settings = definePluginSettings({
                 const actType = prof.type ?? ActivityType.PLAYING;
                 const tsMode = prof.timestampMode ?? TimestampMode.NONE;
                 const previewAct = buildActivity(prof);
-                const previewLines: Equicord.UiNode[] = previewAct
+                const previewLines: KMCord.UiNode[] = previewAct
                     ? [
                         { type: "text", text: `${ACTIVITY_TYPE_LABELS[actType] ?? "Playing"} ${previewAct.name}`, weight: 600 },
                         ...(previewAct.details ? [{ type: "text" as const, text: String(previewAct.details), color: "muted" as const }] : []),

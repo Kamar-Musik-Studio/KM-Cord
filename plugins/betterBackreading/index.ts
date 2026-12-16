@@ -3,7 +3,7 @@ import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
 import { UserStore } from "@api/Stores";
 import { registerStyle } from "@api/Styles";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -174,7 +174,7 @@ const settings = definePluginSettings({
     clearSavedHistory: {
         type: OptionType.COMPONENT,
         description: "Clears local backreading progress which is tracked to restore scroll position after reloads.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const count = Object.keys(readHistory()).length;
             return {
                 type: "row",
@@ -199,7 +199,7 @@ definePlugin({
     name: "BetterBackreading",
     description: "Improve backreading with earlier message loading and less rubberbanding.",
     tags: ["Chat", "Utility"],
-    authors: [EquicordDevs.Etorix],
+    authors: [KMCordDevs.Etorix],
     settings,
 
     start() {

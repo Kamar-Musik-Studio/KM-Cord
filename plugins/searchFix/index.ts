@@ -1,4 +1,4 @@
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin from "@utils/types";
 
@@ -8,7 +8,7 @@ definePlugin({
     name: "SearchFix",
     description: 'Fixes the annoying "We dropped the magnifying glass!" error.',
     tags: ["Utility"],
-    authors: [EquicordDevs.Jaxx],
+    authors: [KMCordDevs.Jaxx],
 
     stop() {
         guardedCount = 0;

@@ -1,5 +1,5 @@
 import { definePluginSettings } from "@api/Settings";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -37,6 +37,6 @@ definePlugin({
     name: "MiddleClickTweaks",
     description: "Various middle click tweaks, such as with pasting and link opening.",
     tags: ["Utility"],
-    authors: [EquicordDevs.Etorix, EquicordDevs.korzi],
+    authors: [KMCordDevs.Etorix, KMCordDevs.korzi],
     settings,
 });

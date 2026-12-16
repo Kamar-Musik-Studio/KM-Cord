@@ -74,13 +74,13 @@ function streamOwner(event: { userId?: string; channelId?: string; }): string | 
     return event.userId || (event.channelId ? findStreamInChannel(event.channelId)?.ownerId : undefined);
 }
 
-function handleContextClick(event: Equicord.UiClickEvent): void {
+function handleContextClick(event: KMCord.UiClickEvent): void {
     const userId = streamOwner(event);
     if (!userId) return;
     void openStreamPreview(userId);
 }
 
-function renderStreamItem(context: Equicord.ContextMenuContext) {
+function renderStreamItem(context: KMCord.ContextMenuContext) {
     const userId = streamOwner(context);
     return userId && findStreamForUser(userId) ? {} : null;
 }

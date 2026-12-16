@@ -2,7 +2,7 @@ import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { PresenceStore, UserStore, VoiceStateStore } from "@api/Stores";
 import { getUserSetting } from "@api/UserSettings";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -51,7 +51,7 @@ function syncVoiceStatus(nowInVoice: boolean): void {
 definePlugin({
     name: "StatusWhileActive",
     description: "Automatically updates your online status when in a voice channel.",
-    authors: [EquicordDevs.smuki],
+    authors: [KMCordDevs.smuki],
     tags: ["Activity", "Customisation", "Voice"],
     settings,
 

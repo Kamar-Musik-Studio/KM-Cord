@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import { registerStyle, unregisterStyle } from "@api/Styles";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const STYLE_ID = "wiggly-text-keyframes";
@@ -59,7 +59,7 @@ definePlugin({
     name: "WigglyText",
     description: "Adds a new markdown formatting that makes text wiggly.",
     tags: ["Appearance", "Customisation", "Fun"],
-    authors: [EquicordDevs.nexpid],
+    authors: [KMCordDevs.nexpid],
     settings,
 
     start() {

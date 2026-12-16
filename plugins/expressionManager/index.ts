@@ -37,7 +37,7 @@ function formatStickerURL(id: string, formatType = 1, size = 512): string {
     return `https://media.discordapp.net/stickers/${id}.${ext}?size=${size}&lossless=true&animated=true`;
 }
 
-async function collectExpressions(event: Equicord.UiClickEvent): Promise<FoundExpression[]> {
+async function collectExpressions(event: KMCord.UiClickEvent): Promise<FoundExpression[]> {
     const results: FoundExpression[] = [];
     const seen = new Set<string>();
     const add = (item: FoundExpression) => {
@@ -142,7 +142,7 @@ function clearMenus(): void {
 function registerMenus(): void {
     clearMenus();
 
-    const cloneHandler = async (event: Equicord.UiClickEvent) => {
+    const cloneHandler = async (event: KMCord.UiClickEvent) => {
         const items = (await collectExpressions(event)).filter(i => !(i.kind === "stickers" && i.formatType === 3));
         if (!items.length) {
             showToast?.("ExpressionManager: no cloneable emoji or sticker found in context", "warning");
@@ -169,7 +169,7 @@ function registerMenus(): void {
     }
 
     if (settings.store.stickerCopyAndOpen) {
-        const copyStickerLink = async (event: Equicord.UiClickEvent) => {
+        const copyStickerLink = async (event: KMCord.UiClickEvent) => {
             const stickers = (await collectExpressions(event)).filter(i => i.kind === "stickers" && i.formatType !== 3);
             if (!stickers.length) {
                 showToast?.("ExpressionManager: no sticker found in context", "warning");
@@ -181,7 +181,7 @@ function registerMenus(): void {
                 "success",
             );
         };
-        const openStickerLink = async (event: Equicord.UiClickEvent) => {
+        const openStickerLink = async (event: KMCord.UiClickEvent) => {
             const stickers = (await collectExpressions(event)).filter(i => i.kind === "stickers" && i.formatType !== 3);
             if (!stickers.length) {
                 showToast?.("ExpressionManager: no sticker found in context", "warning");

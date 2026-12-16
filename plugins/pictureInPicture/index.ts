@@ -41,7 +41,7 @@ function validateHttpUrl(raw: string): string | null {
     }
 }
 
-async function findVideoUrl(event: Equicord.UiClickEvent): Promise<string> {
+async function findVideoUrl(event: KMCord.UiClickEvent): Promise<string> {
     if (typeof event.value === "string" && validateHttpUrl(event.value) && VIDEO_EXTENSION.test(event.value)) {
         return event.value;
     }
@@ -64,7 +64,7 @@ async function findVideoUrl(event: Equicord.UiClickEvent): Promise<string> {
     return "";
 }
 
-async function openVideoPiP(event: Equicord.UiClickEvent): Promise<void> {
+async function openVideoPiP(event: KMCord.UiClickEvent): Promise<void> {
     const videoUrl = await findVideoUrl(event);
     if (!videoUrl) {
         showToast?.("This message has no video.", "info");

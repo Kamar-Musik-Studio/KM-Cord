@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const HOTKEY_KEY = "hotkey";
@@ -14,7 +14,7 @@ const settings = definePluginSettings({
     hotkey: {
         type: OptionType.COMPONENT,
         description: "Open palette hotkey",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const current = currentHotkey();
             return {
                 type: "stack",
@@ -49,6 +49,6 @@ definePlugin({
     name: "CommandPalette",
     description: "Raycast style command palette for running actions anywhere in Discord",
     tags: ["Customisation", "Commands", "Shortcuts"],
-    authors: [EquicordDevs.justjxke],
+    authors: [KMCordDevs.justjxke],
     settings,
 });

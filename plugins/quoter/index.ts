@@ -1,5 +1,5 @@
 import { definePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -17,7 +17,7 @@ const settings = definePluginSettings({
     watermark: {
         type: OptionType.STRING,
         description: "Custom watermark text (max 32 characters)",
-        default: "Made with Equicord",
+        default: "Made with KM-Cord",
     },
     grayscale: {
         type: OptionType.BOOLEAN,
@@ -43,6 +43,6 @@ definePlugin({
     name: "Quoter",
     description: "Adds the ability to create an inspirational quote image from a message.",
     tags: ["Chat"],
-    authors: [Devs.Samwich, Devs.thororen, EquicordDevs.neoarz, Devs.prism],
+    authors: [Devs.Samwich, Devs.thororen, KMCordDevs.neoarz, Devs.prism],
     settings,
 });

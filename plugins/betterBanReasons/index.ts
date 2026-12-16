@@ -1,6 +1,6 @@
 import * as DataStore from "@api/DataStore";
 import { definePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const REASONS_KEY = "BetterBanReasons_reasons";
@@ -49,13 +49,13 @@ const settings = definePluginSettings({
     reasons: {
         description: "Your custom reasons",
         type: OptionType.COMPONENT,
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "stack",
                 gap: 8,
                 children: [
                     { type: "heading", title: "Reasons" },
-                    ...customReasons.map((r, i): Equicord.UiNode => ({
+                    ...customReasons.map((r, i): KMCord.UiNode => ({
                         type: "card",
                         gap: 6,
                         padding: 8,
@@ -162,7 +162,7 @@ definePlugin({
     name: "BetterBanReasons",
     description: "Create custom reasons to use in the Discord ban modal, and/or show a text input by default instead of the options.",
     tags: ["Appearance", "Customisation"],
-    authors: [Devs.Inbestigator, EquicordDevs.yonn2222],
+    authors: [Devs.Inbestigator, KMCordDevs.yonn2222],
     settings,
 
     async start() {

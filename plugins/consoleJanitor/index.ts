@@ -94,7 +94,7 @@ const settings = definePluginSettings({
     allowLevel: {
         type: OptionType.COMPONENT,
         description: "Always allow loggers of these types",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const levels = loadAllowLevels();
             return {
                 type: "stack",
@@ -117,7 +117,7 @@ const settings = definePluginSettings({
                 if (!LEVEL_KEYS.includes(lvl)) return;
                 const levels = loadAllowLevels();
                 levels[lvl] = value === "true" ? true : value === "false" ? false : !levels[lvl];
-                Storage.set(LEVELS_KEY, levels as unknown as Equicord.Json);
+                Storage.set(LEVELS_KEY, levels as unknown as KMCord.Json);
             }
         },
     },

@@ -1,5 +1,5 @@
 import { definePluginSettings } from "@api/Settings";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -23,7 +23,7 @@ const settings = definePluginSettings({
 definePlugin({
     name: "MessageFetchTimer",
     description: "Shows how long it took to fetch messages for the current channel",
-    authors: [EquicordDevs.GroupXyz],
+    authors: [KMCordDevs.GroupXyz],
     tags: ["Chat", "Utility"],
     settings,
 });

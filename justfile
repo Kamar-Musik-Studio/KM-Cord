@@ -1,4 +1,4 @@
-# Task runner: https://just.systems
+﻿# Task runner: https://just.systems
 # `just` lists the recipes.
 
 set windows-shell := ["cmd.exe", "/c"]
@@ -23,68 +23,56 @@ check-plugins:
 build: bundle
     cargo build --release
 
+# Bundle the plugins, then build with the fast profile (quick local builds)
+build-fast: bundle
+    cargo build --profile fast
+
 # Bundle the plugins, then build the injector and the loader in debug mode
 build-dev: bundle
     cargo build
 
-# Start Discord Phoenix once with the loader from the last release build (Linux: pass the Discord binary. macOS: pass nothing, or the .app)
+# Build, then start Discord Phoenix once with the loader (Linux: pass the Discord binary. macOS: pass nothing, or the .app)
 [unix]
 [positional-arguments]
-launch *args:
-    target/release/equicord-inject "$@"
+launch *args: build
+    cargo run --release -p kmcord-inject -- "$@"
 
-# Start Discord Phoenix once with the loader from the last release build
+# Build, then start Discord Phoenix once with the loader
 [windows]
-launch:
-    target\release\equicord-inject.exe
+launch: build
+    cargo run --release -p kmcord-inject
 
-# Build, then launch
-[unix]
-[positional-arguments]
-build-launch *args: build
-    target/release/equicord-inject "$@"
-
-# Build, then launch
-[windows]
-build-launch: build
-    target\release\equicord-inject.exe
-
-# Same as build-launch, with a debug build
+# Same as launch, with a debug build
 [unix]
 [positional-arguments]
 dev *args: build-dev
-    cargo run -p equicord-inject -- "$@"
+    cargo run -p kmcord-inject -- "$@"
 
-# Same as build-launch, with a debug build
+# Same as launch, with a debug build
 [windows]
 dev: build-dev
-    cargo run -p equicord-inject
+    cargo run -p kmcord-inject
 
-# Install the loader from the last release build into Discord Phoenix (Windows)
+# Build, then install the loader into Discord Phoenix (Windows)
 [windows]
-inject:
-    target\release\equicord-inject.exe --install
-
-# Build, then inject (Windows)
-[windows]
-build-inject: build
-    target\release\equicord-inject.exe --install
+inject: build
+    cargo run --release -p kmcord-inject -- --install
 
 # Remove the installed loader (Windows)
 [windows]
 uninject:
-    cargo run --release -p equicord-inject -- --uninstall
+    cargo run --release -p kmcord-inject -- --uninstall
 
-# Run equicord-devkit, a separate workspace. Pass the Discord binary
+# Run kmcord-devkit, a separate workspace. Pass the Discord binary
 [unix]
 [positional-arguments]
 devkit binary:
-    cargo run --release --manifest-path tools/equicord-devkit/Cargo.toml -- "$1"
+    cargo run --release --manifest-path tools/kmcord-devkit/Cargo.toml -- "$1"
 
-# Run equicord-devkit, a separate workspace. Pass the Discord binary
+# Run kmcord-devkit, a separate workspace. Pass the Discord binary
 [windows]
 devkit binary:
-    cargo run --release --manifest-path tools/equicord-devkit/Cargo.toml -- "{{ binary }}"
+    cargo run --release --manifest-path tools/kmcord-devkit/Cargo.toml -- "{{ binary }}"
 
 # Run clippy
 lint: bundle

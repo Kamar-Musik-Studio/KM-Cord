@@ -5,7 +5,7 @@ import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
 import { ChannelStore, GuildStore, RelationshipStore, UserStore, VoiceStateStore } from "@api/Stores";
 import { setUiExtensionHidden } from "@api/UI";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { openModal } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -58,7 +58,7 @@ function getEntries(): VoiceLogEntry[] {
 function appendLog(entry: VoiceLogEntry): void {
     const list = getEntries().slice(-(MAX_ENTRIES - 1));
     list.push(entry);
-    Storage.set(STORAGE_KEY, list as unknown as Equicord.Json);
+    Storage.set(STORAGE_KEY, list as unknown as KMCord.Json);
 }
 
 function clearLogs(channelId?: string): void {
@@ -67,7 +67,7 @@ function clearLogs(channelId?: string): void {
         return;
     }
     const remaining = getEntries().filter(e => e.channelId !== channelId);
-    Storage.set(STORAGE_KEY, remaining as unknown as Equicord.Json);
+    Storage.set(STORAGE_KEY, remaining as unknown as KMCord.Json);
 }
 
 function isBlocked(userId: string): boolean {
@@ -121,7 +121,7 @@ function openVoiceChannelLogModal(channelId?: string): void {
         const all = getEntries();
         const filtered = targetChannelId ? all.filter(e => e.channelId === targetChannelId) : all;
         const recent = filtered.slice(-80).reverse();
-        const rows: Equicord.UiNode[] = [];
+        const rows: KMCord.UiNode[] = [];
 
         if (recent.length === 0) {
             rows.push({
@@ -187,7 +187,7 @@ function openVoiceChannelLogModal(channelId?: string): void {
                 gap: 4,
                 paddingY: 4,
                 children: rows,
-            } as Equicord.UiNode,
+            } as KMCord.UiNode,
             footer: [
                 {
                     id: "vclog-clear",
@@ -325,7 +325,7 @@ function recordGuild(g: Record<string, any>): void {
 definePlugin({
     name: "VoiceChannelLog",
     description: "Logs voice channel activity including joins, leaves, soundboard, mute, camera, screenshare, and more.",
-    authors: [Devs.Sqaaakoi, Devs.thororen, Devs.nyx, Devs.Moxxie, EquicordDevs.Fres, Devs.amy],
+    authors: [Devs.Sqaaakoi, Devs.thororen, Devs.nyx, Devs.Moxxie, KMCordDevs.Fres, Devs.amy],
     tags: ["Servers", "Utility", "Voice"],
     settings,
 

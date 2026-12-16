@@ -18,7 +18,7 @@ function report(message) {
 
 async function load() {
     const response = await fetch("state");
-    if (!response.ok) throw new Error("QuickCSS could not be loaded. Reopen it from Equicord.");
+    if (!response.ok) throw new Error("QuickCSS could not be loaded. Reopen it from KMCord.");
     const state = await response.json();
     document.documentElement.style.colorScheme = state.light ? "light" : "dark";
     let saved = state.css;
@@ -26,9 +26,9 @@ async function load() {
     let inFlight = false;
     let conflicted = false;
     let timer;
-    const disabledMessage = state.enabled ? "" : "QuickCSS is off in Equicord. Edits are still saved.";
+    const disabledMessage = state.enabled ? "" : "QuickCSS is off in KMCord. Edits are still saved.";
     const editor = monaco.editor.create(document.getElementById("editor"), {
-        model: monaco.editor.createModel(state.css, "css", monaco.Uri.parse("inmemory://equicord/quickCss.css")),
+        model: monaco.editor.createModel(state.css, "css", monaco.Uri.parse("inmemory://kmcord/quickCss.css")),
         theme: state.light ? "vs" : "vs-dark",
         automaticLayout: true,
         colorDecorators: true,
@@ -36,7 +36,7 @@ async function load() {
         lineNumbers: "on",
         scrollBeyondLastLine: false,
         tabSize: 4,
-        ariaLabel: "Equicord QuickCSS editor",
+        ariaLabel: "KM-Cord QuickCSS editor",
     });
 
     report(disabledMessage);

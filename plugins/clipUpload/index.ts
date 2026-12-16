@@ -1,7 +1,7 @@
 import { addContextMenuItem } from "@api/ContextMenu";
 import { RestAPI } from "@api/RestAPI";
 import { readClipboard } from "@utils/clipboard";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { confirmAction, showAlert } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin from "@utils/types";
@@ -41,7 +41,7 @@ definePlugin({
     name: "ClipUpload",
     description: "Adds a button to upload a local video file as a Discord clip.",
     tags: ["Media", "Utility"],
-    authors: [EquicordDevs.qdnx, EquicordDevs.BachLe2000, EquicordDevs.pandaptable, EquicordDevs.Nyro, EquicordDevs.Jahsohsani],
+    authors: [KMCordDevs.qdnx, KMCordDevs.BachLe2000, KMCordDevs.pandaptable, KMCordDevs.Nyro, KMCordDevs.Jahsohsani],
 
     start() {
         active = true;

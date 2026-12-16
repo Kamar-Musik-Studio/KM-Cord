@@ -2,7 +2,7 @@ import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, MessageStore } from "@api/Stores";
 import { registerStyle } from "@api/Styles";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const STYLE_CSS = `
@@ -109,7 +109,7 @@ function resolveOriginalMessage(channelId: string | undefined, messageId: string
 definePlugin({
     name: "BetterForwards",
     description: "Message forward utilities including NSFW bypass and UI improvements.",
-    authors: [Devs.thororen, Devs.sadan, Devs.nin0dev, EquicordDevs.VillainsRule, Devs.Davri],
+    authors: [Devs.thororen, Devs.sadan, Devs.nin0dev, KMCordDevs.VillainsRule, Devs.Davri],
     tags: ["Chat", "Utility"],
     settings,
 

@@ -1,5 +1,5 @@
-export const addGifPickerButton = equicord.ui.gifPicker.add.bind(equicord.ui.gifPicker);
-export const updateGifPickerButton = equicord.ui.gifPicker.update.bind(equicord.ui.gifPicker);
-export const removeGifPickerButton = equicord.ui.gifPicker.remove.bind(equicord.ui.gifPicker);
-export const listGifPickerButtons = equicord.ui.gifPicker.list.bind(equicord.ui.gifPicker);
-export const openGifPickerButtonMenu = equicord.ui.gifPicker.openMenu.bind(equicord.ui.gifPicker);
+export const addGifPickerButton = kmcord.ui.gifPicker.add.bind(kmcord.ui.gifPicker);
+export const updateGifPickerButton = kmcord.ui.gifPicker.update.bind(kmcord.ui.gifPicker);
+export const removeGifPickerButton = kmcord.ui.gifPicker.remove.bind(kmcord.ui.gifPicker);
+export const listGifPickerButtons = kmcord.ui.gifPicker.list.bind(kmcord.ui.gifPicker);
+export const openGifPickerButtonMenu = kmcord.ui.gifPicker.openMenu.bind(kmcord.ui.gifPicker);

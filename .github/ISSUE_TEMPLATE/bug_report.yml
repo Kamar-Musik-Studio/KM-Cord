@@ -1,14 +1,14 @@
 name: Bug report
-description: Something in Equicord for Discord Phoenix does not work the way it should.
+description: Something in KM-Cord for Discord Phoenix does not work the way it should.
 labels: [bug]
 
 body:
     - type: markdown
       attributes:
           value: |
-              Issues are for bugs in this repository. For help with installing or using Equicord, ask in the [Discord server](https://equicord.org/discord).
+              Issues are for bugs in this repository. For help with installing or using KM-Cord, ask in the [Discord server](https://discord.gg/CVN2e4H54A).
 
-              This is Equicord for Discord Phoenix, the native client. Bugs in Equicord for the normal Discord app belong in [Equicord/Equicord](https://github.com/Equicord/Equicord-2/issues).
+              This is KM-Cord for Discord Phoenix, the native client. Bugs in KM-Cord for the normal Discord app belong in [KM-Cord/KM-Cord](https://github.com/KM-Cord/KM-Cord/issues).
 
               If Discord crashes, freezes or does not start, use the crash report form instead.
 
@@ -43,9 +43,9 @@ body:
           required: true
 
     - type: input
-      id: equicord-commit
+      id: kmcord-commit
       attributes:
-          label: Equicord commit
+          label: KM-Cord commit
           description: The commit you built. `git rev-parse --short HEAD` in your checkout prints it.
           placeholder: 511991f
       validations:
@@ -55,7 +55,7 @@ body:
       id: what-happens
       attributes:
           label: What happens?
-          description: What you did and what Equicord or Discord did. Name the plugin if one is involved.
+          description: What you did and what KM-Cord or Discord did. Name the plugin if one is involved.
       validations:
           required: true
 
@@ -82,10 +82,10 @@ body:
       attributes:
           label: Log
           description: |
-              The lines of `equicord.log` from around the time it happened.
+              The lines of `kmcord.log` from around the time it happened.
 
-              Windows: `%LOCALAPPDATA%\Equicord\equicord.log`
-              Linux and macOS: `~/.local/share/equicord/equicord.log`
+              Windows: `%LOCALAPPDATA%\KM-Cord\kmcord.log`
+              Linux and macOS: `~/.local/share/kmcord/kmcord.log`
 
               Read it before you paste it and take out anything private.
           render: text

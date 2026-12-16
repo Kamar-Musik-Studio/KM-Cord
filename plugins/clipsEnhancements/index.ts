@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import { PresenceStore, UserStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -17,7 +17,7 @@ const settings = definePluginSettings({
     clipsLink: {
         type: OptionType.COMPONENT,
         description: "",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "button",
                 id: "clips-settings-link",
@@ -72,7 +72,7 @@ definePlugin({
     name: "ClipsEnhancements",
     description: "Add more Clip FPS and duration options, custom clip length, RPC tagging and more",
     tags: ["Activity", "Media", "Utility"],
-    authors: [Devs.niko, Devs.Joona, EquicordDevs.keircn],
+    authors: [Devs.niko, Devs.Joona, KMCordDevs.keircn],
     settings,
 
     onBeforeRestRequest(req) {

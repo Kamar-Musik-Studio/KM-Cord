@@ -1,6 +1,6 @@
 import { PermissionsBits } from "@utils/constants";
 
-const { stores } = equicord;
+const { stores } = kmcord;
 
 export const UserStore = Object.freeze({ getCurrentUser: stores.me, getUser: stores.user });
 export const GuildStore = Object.freeze({ getGuild: stores.guild, getGuilds: stores.guilds });

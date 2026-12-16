@@ -51,27 +51,19 @@ const named: Record<string, [key: string, code: string]> = {
 const modifierKeys = [["ctrl", "control"], ["alt", "alt"], ["shift", "shift"], ["meta", "platform"]] as const;
 
 const listeners = { keydown: new Map<KeyListener, boolean>(), keyup: new Map<KeyListener, boolean>() };
-let held: Equicord.Modifiers = { ctrl: false, alt: false, shift: false, meta: false };
-const pressed = new Map<string, [key: string, code: string]>();
+let held: KMCord.Modifiers = { ctrl: false, alt: false, shift: false, meta: false };
 let stopPreventing: (() => void) | undefined;
 let stopListening: (() => void)[] = [];
 
-function dispatch(type: KeyboardEvent["type"], data: Equicord.KeyEvent, passive: boolean | null): boolean {
+function dispatch(type: KeyboardEvent["type"], data: KMCord.KeyEvent, passive: boolean | null): boolean {
     held = { ctrl: data.ctrl, alt: data.alt, shift: data.shift, meta: data.meta };
     const [namedKey, namedCode] = named[data.key] ?? [];
     const fn = /^f\d+$/.test(data.key) ? data.key.toUpperCase() : undefined;
-    // Phoenix's key up carries no keyChar, so it reuses what the key went down as.
-    const [key, code] = type === "keyup" && pressed.get(data.key) || [
-        data.key.length > 1 ? namedKey ?? fn ?? data.key : data.keyChar && !/[\u0000-\u001f\u007f]/.test(data.keyChar) ? data.keyChar : data.key,
-        namedCode ?? fn ?? (/^[a-z]$/.test(data.key) ? `Key${data.key.toUpperCase()}` : /^\d$/.test(data.key) ? `Digit${data.key}` : ""),
-    ];
-    if (type === "keydown") pressed.set(data.key, [key, code]);
-    else pressed.delete(data.key);
     let prevented = false;
     const event: KeyboardEvent = {
         type,
-        key,
-        code,
+        key: data.key.length > 1 ? namedKey ?? fn ?? data.key : data.keyChar && !/[\u0000-\u001f\u007f]/.test(data.keyChar) ? data.keyChar : data.key,
+        code: namedCode ?? fn ?? (/^[a-z]$/.test(data.key) ? `Key${data.key.toUpperCase()}` : /^\d$/.test(data.key) ? `Digit${data.key}` : ""),
         ctrlKey: data.ctrl,
         altKey: data.alt,
         shiftKey: data.shift,
@@ -91,7 +83,7 @@ function dispatch(type: KeyboardEvent["type"], data: Equicord.KeyEvent, passive:
 }
 
 // Phoenix reports a modifier going down or up as a change of the held modifiers, not as a key.
-function modifiersChanged(next: Equicord.Modifiers): void {
+function modifiersChanged(next: KMCord.Modifiers): void {
     for (const [flag, key] of modifierKeys) {
         if (next[flag] === held[flag]) continue;
         dispatch(next[flag] ? "keydown" : "keyup", { ...held, [flag]: next[flag], key, keyChar: null }, null);
@@ -101,7 +93,7 @@ function modifiersChanged(next: Equicord.Modifiers): void {
 function sync(): void {
     const preventing = [...listeners.keydown.values()].some(passive => !passive);
     if (preventing && !stopPreventing) {
-        stopPreventing = addGatewayInterceptor("equicord:keydown", (data: Equicord.KeyEvent) => dispatch("keydown", data, false) ? false : undefined);
+        stopPreventing = addGatewayInterceptor("kmcord:keydown", (data: KMCord.KeyEvent) => dispatch("keydown", data, false) ? false : undefined);
     } else if (!preventing && stopPreventing) {
         stopPreventing();
         stopPreventing = undefined;
@@ -109,9 +101,9 @@ function sync(): void {
     const listening = listeners.keydown.size + listeners.keyup.size > 0;
     if (listening && !stopListening.length) {
         stopListening = [
-            addGatewayListener("equicord:keydown", (data: Equicord.KeyEvent) => void dispatch("keydown", data, true)),
-            addGatewayListener("equicord:keyup", (data: Equicord.KeyEvent) => void dispatch("keyup", data, null)),
-            addGatewayListener("equicord:modifiers", modifiersChanged),
+            addGatewayListener("kmcord:keydown", (data: KMCord.KeyEvent) => void dispatch("keydown", data, true)),
+            addGatewayListener("kmcord:keyup", (data: KMCord.KeyEvent) => void dispatch("keyup", data, null)),
+            addGatewayListener("kmcord:modifiers", modifiersChanged),
         ];
     } else if (!listening) {
         for (const stop of stopListening) stop();

@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import { GuildStore, UserStore, VoiceStateStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { log } from "@utils/Logger";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -297,7 +297,7 @@ function patchGuild(g: Record<string, any>, selfId?: string, mergedMembers?: any
 definePlugin({
     name: "ShowHiddenChannels",
     description: "Shows hidden channels. Discord heavily limited this functionality. More info in the plugin settings.",
-    authors: [Devs.BigDuck, Devs.AverageReactEnjoyer, Devs.D3SOX, Devs.Ven, Devs.Nuckyz, Devs.Nickyux, Devs.Rini, EquicordDevs.Oggetto],
+    authors: [Devs.BigDuck, Devs.AverageReactEnjoyer, Devs.D3SOX, Devs.Ven, Devs.Nuckyz, Devs.Nickyux, Devs.Rini, KMCordDevs.Oggetto],
     isVencord: true,
     isModified: true,
     tags: ["Servers", "Utility"],

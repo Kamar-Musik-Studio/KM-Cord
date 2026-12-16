@@ -1,6 +1,6 @@
 import { updateMessage } from "@api/MessageUpdater";
 import { MessageStore, UserStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
 const SUFFIX_RE = /\s*\(\d+ votes?, \d+%\)$/;
@@ -74,7 +74,7 @@ function handlePollVoteDelta(data: { channel_id?: string; message_id?: string; a
 definePlugin({
     name: "BetterPollDetails",
     description: "Shows poll percentages and vote counts before voting or expiration without disabling the ability to vote",
-    authors: [EquicordDevs.lethied],
+    authors: [KMCordDevs.lethied],
     tags: ["Chat", "Utility"],
 
     gatewayBefore: {

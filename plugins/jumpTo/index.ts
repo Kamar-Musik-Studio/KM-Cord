@@ -28,14 +28,14 @@ async function resolveGuildId(channelId: string, hint?: string | null): Promise<
     return undefined;
 }
 
-async function jumpToFirst(event: Equicord.UiClickEvent) {
+async function jumpToFirst(event: KMCord.UiClickEvent) {
     const channelId = event.channelId;
     if (!channelId) return;
     const guildId = await resolveGuildId(channelId, event.guildId);
     openMessage(guildId, channelId, "0");
 }
 
-async function jumpToLast(event: Equicord.UiClickEvent) {
+async function jumpToLast(event: KMCord.UiClickEvent) {
     const channelId = event.channelId;
     if (!channelId) return;
     try {
@@ -55,11 +55,11 @@ function channelHasRecipient(channel: Record<string, any> | undefined, userId: s
     return false;
 }
 
-function inDm({ userId, channelId, guildId }: Equicord.ContextMenuContext) {
+function inDm({ userId, channelId, guildId }: KMCord.ContextMenuContext) {
     return userId && channelId && !guildId ? {} : null;
 }
 
-function jumpToDm(event: Equicord.UiClickEvent, jump: (context: Equicord.UiClickEvent) => unknown) {
+function jumpToDm(event: KMCord.UiClickEvent, jump: (context: KMCord.UiClickEvent) => unknown) {
     let channel = event.channelId ? ChannelStore.getChannel(event.channelId) : undefined;
     if ((!channel || Number(channel.type) !== 1 || (event.userId && !channelHasRecipient(channel, event.userId))) && event.userId) {
         channel = ChannelStore.getChannels().find(ch => Number(ch?.type) === 1 && channelHasRecipient(ch, event.userId!));
@@ -68,7 +68,7 @@ function jumpToDm(event: Equicord.UiClickEvent, jump: (context: Equicord.UiClick
     return jump({ ...event, channelId: String(channel.id), guildId: undefined });
 }
 
-async function jumpToMessageAuthor(event: Equicord.UiClickEvent, first: boolean) {
+async function jumpToMessageAuthor(event: KMCord.UiClickEvent, first: boolean) {
     const { channelId, messageId } = event;
     if (!channelId) return;
     const guildId = await resolveGuildId(channelId, event.guildId);

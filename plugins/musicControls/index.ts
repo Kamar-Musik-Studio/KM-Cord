@@ -4,7 +4,7 @@ import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
 import { PresenceStore } from "@api/Stores";
 import { registerStyle, setStyleEnabled } from "@api/Styles";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { getSpotifyState, openExternal, setExternalMusicState, setMusicLyrics, showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -396,7 +396,7 @@ const settings = definePluginSettings({
     purgeLyricsCache: {
         description: "Purge the lyrics cache",
         type: OptionType.COMPONENT,
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "button",
                 id: "mc-purge",
@@ -418,7 +418,7 @@ const settings = definePluginSettings({
     spotifySectionTitle: {
         type: OptionType.COMPONENT,
         description: "Spotify section header",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return { type: "heading", title: "Spotify" };
         },
     },
@@ -446,14 +446,14 @@ const settings = definePluginSettings({
     tdalSectionTitle: {
         type: OptionType.COMPONENT,
         description: "Tidal section header",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return { type: "heading", title: "Tidal" };
         },
     },
     installTidalWithWS: {
         type: OptionType.COMPONENT,
         description: "Tidal WebSocket installation instructions",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "text",
                 text: "Install TidaLuna and enable @vmohammad/api in TidalLuna settings → Plugin stores to connect Tidal controls.",
@@ -733,7 +733,7 @@ definePlugin({
     name: "MusicControls",
     description: "Music Controls and Lyrics for multiple services ",
     tags: ["Media", "Activity"],
-    authors: [Devs.Ven, Devs.afn, Devs.KraXen72, Devs.Av32000, Devs.nin0dev, Devs.thororen, EquicordDevs.vmohammad, Devs.Joona],
+    authors: [Devs.Ven, Devs.afn, Devs.KraXen72, Devs.Av32000, Devs.nin0dev, Devs.thororen, KMCordDevs.vmohammad, Devs.Joona],
     settings,
 
     async start() {
@@ -770,7 +770,7 @@ definePlugin({
         READY() { syncExternalPlayerState(); },
         SESSIONS_REPLACE() { syncExternalPlayerState(); },
         PRESENCE_UPDATE() { syncExternalPlayerState(); },
-        "equicord:music-action"(payload: { action?: string }) {
+        "kmcord:music-action"(payload: { action?: string }) {
             const act = String(payload?.action || "");
             if (!act || !tidalConnected) return;
             if (act === "playpause") sendTidalAction({ action: "toggle" });

@@ -1,7 +1,7 @@
 import { showNotification } from "@api/Notifications";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, GuildStore, RelationshipStore, SelectedChannelStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { openChannel } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -23,7 +23,7 @@ const settings = definePluginSettings({
 definePlugin({
     name: "MessageNotifier",
     description: "Get toasts for when chosen users send a message",
-    authors: [EquicordDevs.cassie, EquicordDevs.mochienya],
+    authors: [KMCordDevs.cassie, KMCordDevs.mochienya],
     tags: ["Chat", "Notifications"],
     settings,
 

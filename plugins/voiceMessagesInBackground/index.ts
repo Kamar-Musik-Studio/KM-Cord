@@ -2,7 +2,7 @@ import { createAudioPlayer } from "@api/AudioPlayer";
 import { addHeaderBarButton, updateHeaderBarButton } from "@api/HeaderBar";
 import { addMessagePopoverButton } from "@api/MessagePopover";
 import { ChannelStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin from "@utils/types";
 import { getContextMessage } from "../viewRaw/messageContext";
@@ -23,7 +23,7 @@ interface ActiveBackgroundVoice {
     updatedAt: number;
     speed: number;
     paused: boolean;
-    player: Equicord.AudioPlayer;
+    player: KMCord.AudioPlayer;
 }
 
 let pluginRunning = false;
@@ -173,7 +173,7 @@ definePlugin({
     name: "VoiceMessagesInBackground",
     description: "Keeps voice messages playing across chats with a synchronized mini player.",
     tags: ["Voice", "Media", "Chat"],
-    authors: [EquicordDevs.ELJoOker],
+    authors: [KMCordDevs.ELJoOker],
 
     start() {
         pluginRunning = true;
@@ -189,7 +189,7 @@ definePlugin({
             },
         });
 
-        const onPlayMessage = async (event: Equicord.UiClickEvent) => {
+        const onPlayMessage = async (event: KMCord.UiClickEvent) => {
             const msg = await getContextMessage(event);
             if (!pluginRunning) return;
             const meta = findVoiceMeta(msg, event.channelId);

@@ -87,7 +87,7 @@ const settings = definePluginSettings({
     },
     testNotification: {
         type: OptionType.COMPONENT,
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "button",
                 id: "xsoverlay-test",
@@ -98,7 +98,7 @@ const settings = definePluginSettings({
             };
         },
         onAction(action: string) {
-            if (action === "test") forward("Hello from Equicord!", "This is a test notification!");
+            if (action === "test") forward("Hello from KM-Cord!", "This is a test notification!");
         },
     },
 });
@@ -170,7 +170,7 @@ function forward(title: string, content: string, icon?: string) {
         content,
         useBase64Icon: Boolean(icon),
         icon: icon ?? "default",
-        sourceApp: "Equicord",
+        sourceApp: "KM-Cord",
     };
     if (settings.store.preferUDP) {
         try {
@@ -200,7 +200,7 @@ function forward(title: string, content: string, icon?: string) {
     socket = state;
     const close = () => { if (socket === state) disconnect(); };
     try {
-        state.handle = connectWs(`ws://127.0.0.1:${port}/?client=Equicord`, {
+        state.handle = connectWs(`ws://127.0.0.1:${port}/?client=KM-Cord`, {
             onOpen() {
                 if (socket !== state) return;
                 clearTimeout(state.deadline);

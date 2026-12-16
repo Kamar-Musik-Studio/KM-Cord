@@ -1,5 +1,5 @@
 import { definePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -53,7 +53,7 @@ const settings = definePluginSettings({
 definePlugin({
     name: "Streaks",
     description: "Shows a streak next to a user when you exchange DMs with them on consecutive days.",
-    authors: [EquicordDevs.Moowi, Devs.thororen],
+    authors: [KMCordDevs.Moowi, Devs.thororen],
     tags: ["Friends", "Fun"],
     settings,
 });

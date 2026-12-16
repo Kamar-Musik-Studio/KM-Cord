@@ -93,7 +93,7 @@ function formatReviewDate(tsSec: number): string {
 async function reviewRequest<T>(
     path: string,
     method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE" = "GET",
-    body?: Equicord.Json,
+    body?: KMCord.Json,
 ): Promise<T> {
     const token = getToken();
     if (!token) throw new Error("Authorize ReviewDB in the plugin settings first.");
@@ -194,7 +194,7 @@ const settings = definePluginSettings({
     buttons: {
         type: OptionType.COMPONENT,
         description: "ReviewDB quick links",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "row",
                 gap: 8,
@@ -293,7 +293,7 @@ async function fetchReviews(
     };
 }
 
-function openUserReviews(event: Equicord.UiClickEvent) {
+function openUserReviews(event: KMCord.UiClickEvent) {
     const msg = event.channelId && event.messageId
         ? MessageStore.getMessage(event.channelId, event.messageId)
         : undefined;
@@ -314,14 +314,14 @@ function openReviews(targetId: string, displayName: string, type: ReviewType) {
                 showAlert(`${displayName}'s Reviews`, "This user has opted out of ReviewDB.");
                 return;
             }
-            const rows: Equicord.UiNode[] = reviews.length
+            const rows: KMCord.UiNode[] = reviews.length
                 ? reviews.map(review => {
                     const senderName = review.sender?.username || "Anonymous";
                     const senderId = review.sender?.discordID ? String(review.sender.discordID) : undefined;
                     const stamp = settings.store.hideTimestamps || !review.timestamp || review.type === ReviewType.System
                         ? ""
                         : formatReviewDate(review.timestamp);
-                    const badgeNodes: Equicord.UiNode[] = [];
+                    const badgeNodes: KMCord.UiNode[] = [];
                     if (review.type === ReviewType.System) {
                         badgeNodes.push({ type: "badge", text: "System", color: "brand" });
                     }
@@ -360,7 +360,7 @@ function openReviews(targetId: string, displayName: string, type: ReviewType) {
                                         children: [
                                             { type: "text", text: senderName, size: 14, weight: 600, color: "text" },
                                             ...badgeNodes,
-                                            ...(stamp ? [{ type: "text", text: stamp, size: 12, color: "muted" } as Equicord.UiNode] : []),
+                                            ...(stamp ? [{ type: "text", text: stamp, size: 12, color: "muted" } as KMCord.UiNode] : []),
                                         ],
                                     },
                                     { type: "text", text: review.comment || "", size: 14, color: "text" },
@@ -406,7 +406,7 @@ function openReviews(targetId: string, displayName: string, type: ReviewType) {
         });
 }
 
-function openServerReviews(event: Equicord.UiClickEvent) {
+function openServerReviews(event: KMCord.UiClickEvent) {
     const guildId = event.guildId || (event.channelId && ChannelStore.getChannel(event.channelId)?.guild_id);
     if (!guildId) return;
     openReviews(guildId, GuildStore.getGuild(guildId)?.name || guildId, ReviewType.Server);

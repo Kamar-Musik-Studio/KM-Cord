@@ -2,7 +2,7 @@ import { addContextMenuItem } from "@api/ContextMenu";
 import { updateMessage } from "@api/MessageUpdater";
 import { RestAPI } from "@api/RestAPI";
 import { MessageStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin from "@utils/types";
 
@@ -161,7 +161,7 @@ async function updateEmbeds(channelId: string, messageId: string, mode: "show" |
 }
 
 function onEmbedAction(mode: "show" | "remove") {
-    return async (event: Equicord.UiClickEvent) => {
+    return async (event: KMCord.UiClickEvent) => {
         if (!event.channelId || !event.messageId) {
             showToast?.("Select a message first.", "warning");
             return;
@@ -178,7 +178,7 @@ definePlugin({
     name: "ShowMessageEmbeds",
     description: "Adds a context menu option to show embeds for links that don't have one",
     tags: ["Appearance", "Chat"],
-    authors: [EquicordDevs.Suffocate],
+    authors: [KMCordDevs.Suffocate],
 
     start() {
         running = true;

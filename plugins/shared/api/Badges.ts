@@ -1,6 +1,6 @@
-export const BadgePosition = equicord.badges.BadgePosition;
-export const BadgeRarity = equicord.badges.BadgeRarity;
-export const addProfileBadge = equicord.badges.addProfileBadge.bind(equicord.badges);
-export const removeProfileBadge = equicord.badges.removeProfileBadge.bind(equicord.badges);
-export const getProfileBadges = equicord.badges.get.bind(equicord.badges);
-export const listProfileBadges = equicord.badges.list.bind(equicord.badges);
+export const BadgePosition = kmcord.badges.BadgePosition;
+export const BadgeRarity = kmcord.badges.BadgeRarity;
+export const addProfileBadge = kmcord.badges.addProfileBadge.bind(kmcord.badges);
+export const removeProfileBadge = kmcord.badges.removeProfileBadge.bind(kmcord.badges);
+export const getProfileBadges = kmcord.badges.get.bind(kmcord.badges);
+export const listProfileBadges = kmcord.badges.list.bind(kmcord.badges);

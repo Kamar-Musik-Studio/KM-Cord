@@ -1,7 +1,7 @@
-export const AudioType = equicord.audio.AudioType;
-export const createAudioPlayer = equicord.audio.createAudioPlayer.bind(equicord.audio);
-export const playAudio = equicord.audio.playAudio.bind(equicord.audio);
-export const identifyAudioType = equicord.audio.identifyAudioType.bind(equicord.audio);
-export const addAudioProcessor = equicord.audio.addAudioProcessor.bind(equicord.audio);
-export const removeAudioProcessor = equicord.audio.removeAudioProcessor.bind(equicord.audio);
-export const defaultAudioNames = equicord.audio.defaultAudioNames.bind(equicord.audio);
+export const AudioType = kmcord.audio.AudioType;
+export const createAudioPlayer = kmcord.audio.createAudioPlayer.bind(kmcord.audio);
+export const playAudio = kmcord.audio.playAudio.bind(kmcord.audio);
+export const identifyAudioType = kmcord.audio.identifyAudioType.bind(kmcord.audio);
+export const addAudioProcessor = kmcord.audio.addAudioProcessor.bind(kmcord.audio);
+export const removeAudioProcessor = kmcord.audio.removeAudioProcessor.bind(kmcord.audio);
+export const defaultAudioNames = kmcord.audio.defaultAudioNames.bind(kmcord.audio);

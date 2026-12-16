@@ -1,12 +1,12 @@
 import { addChatBarButton, updateChatBarButton } from "@api/ChatButtons";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
 const BUTTON_ID = "talk-in-reverse-toggle";
 let enabled = true;
 let removeChatButton: (() => void) | null = null;
 
-function buttonMeta(): Omit<Equicord.UiSlotMeta, "onClick"> {
+function buttonMeta(): Omit<KMCord.UiSlotMeta, "onClick"> {
     return {
         label: "Reverse",
         icon: "icons/Refresh.svg",
@@ -19,7 +19,7 @@ function buttonMeta(): Omit<Equicord.UiSlotMeta, "onClick"> {
 definePlugin({
     name: "TalkInReverse",
     description: "Reverses the message content before sending it.",
-    authors: [EquicordDevs.Tolgchu],
+    authors: [KMCordDevs.Tolgchu],
     tags: ["Chat", "Fun"],
 
     start() {

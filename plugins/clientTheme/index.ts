@@ -123,7 +123,7 @@ function applyThemeColor(hex: string): void {
     const { hue, saturation, lightness } = hexToHSL(clean);
     registerStyle(
         VARS_STYLE_ID,
-        `:root {\n    --equicord-client-theme: #${clean};\n    --theme-h: ${hue};\n    --theme-s: ${saturation}%;\n    --theme-l: ${lightness}%;\n}`,
+        `:root {\n    --kmcord-client-theme: #${clean};\n    --theme-h: ${hue};\n    --theme-s: ${saturation}%;\n    --theme-l: ${lightness}%;\n}`,
     );
     registerStyle(
         OVERRIDES_STYLE_ID,
@@ -138,7 +138,7 @@ const settings = definePluginSettings({
     color: {
         type: OptionType.COMPONENT,
         description: "Client theme base hex color",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const currentHex = getStoredColor();
             const currentTheme = String(getUserSetting<string>("theme", "dark") || "dark");
             const isLightTheme = currentTheme === "light";
@@ -159,7 +159,7 @@ const settings = definePluginSettings({
                 fixableContrast = false;
             }
 
-            const children: Equicord.UiNode[] = [
+            const children: KMCord.UiNode[] = [
                 { type: "heading", title: "Theme Color", description: "Add a color to your Discord client theme" },
                 {
                     type: "color",
@@ -222,7 +222,10 @@ const settings = definePluginSettings({
             let next: string | undefined;
             if (action === "set-color" && typeof value === "string") {
                 const raw = value.replace(/^#/, "").trim();
-                if (!/^[0-9a-fA-F]{6}$/.test(raw)) return;
+                if (!/^[0-9a-fA-F]{3}$|^[0-9a-fA-F]{6}$/.test(raw)) {
+                    showToast?.("Enter a valid 3 or 6 digit hex color (e.g. #313338).", "warning");
+                    return;
+                }
                 next = sanitizeHex(raw);
             } else if (action.startsWith("preset:")) {
                 next = sanitizeHex(action.slice(7));
@@ -236,7 +239,7 @@ const settings = definePluginSettings({
     resetColor: {
         type: OptionType.COMPONENT,
         description: "Reset client theme color to default",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "button",
                 id: "client-theme-reset",

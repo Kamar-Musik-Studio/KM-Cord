@@ -3,7 +3,7 @@ import { addMessageAccessoryButton } from "@api/MessageAccessories";
 import { addMessagePopoverButton } from "@api/MessagePopover";
 import { definePluginSettings, migratePluginSettings } from "@api/Settings";
 import { MessageStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 import { GoogleLanguages } from "../translate/languages";
@@ -276,7 +276,7 @@ function attachTranslationAccessory(messageId: string, label: string, output: st
     accessoryDisposers.set(messageId, dispose);
 }
 
-async function handleTranslateClick(event: Equicord.UiClickEvent): Promise<void> {
+async function handleTranslateClick(event: KMCord.UiClickEvent): Promise<void> {
     const msg = await getContextMessage(event);
     const text = String(msg?.content || "").trim();
     if (!text) {
@@ -307,7 +307,7 @@ definePlugin({
     name: "TranslatePlus",
     description: "Vencord's translate plugin but with support for artistic languages!",
     tags: ["Chat", "Utility"],
-    authors: [Devs.Ven, EquicordDevs.Prince527],
+    authors: [Devs.Ven, KMCordDevs.Prince527],
     settings,
 
     start() {

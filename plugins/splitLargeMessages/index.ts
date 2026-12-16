@@ -2,7 +2,7 @@ import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, PermissionStore, UserStore } from "@api/Stores";
 import { copyToClipboard } from "@utils/clipboard";
-import { EquicordDevs, PermissionsBits } from "@utils/constants";
+import { KMCordDevs, PermissionsBits } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -146,7 +146,7 @@ function scheduleRemainingChunks(channelId: string, chunks: string[], delayMs: n
 definePlugin({
     name: "SplitLargeMessages",
     description: "Splits oversized messages into Discord-sized chunks before sending.",
-    authors: [EquicordDevs.Reycko, EquicordDevs.justjxke],
+    authors: [KMCordDevs.Reycko, KMCordDevs.justjxke],
     tags: ["Chat", "Utility"],
     settings,
 

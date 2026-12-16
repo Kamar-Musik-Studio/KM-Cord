@@ -3,7 +3,7 @@ set -eu
 
 host=${MAC_HOST:?set MAC_HOST to user@host of the Mac}
 dir=${MAC_DIR:-oxide-port-1c}
-name=equicord-macos-arm64
+name=kmcord-macos-arm64
 
 cd "$(dirname "$0")/.."
 (cd plugins && pnpm install --frozen-lockfile && pnpm run bundle)
@@ -17,12 +17,12 @@ git archive --format=tar "${tree:-HEAD}" | ssh -o BatchMode=yes "$host" "tar -x 
 ssh -o BatchMode=yes "$host" "set -e
     export PATH=\$HOME/.cargo/bin:/usr/local/bin:/opt/homebrew/bin:\$PATH
     cd ~/$dir/src
-    CARGO_TARGET_DIR=~/$dir/target cargo build --release --target aarch64-apple-darwin -p equicord-loader -p equicord-inject
+    CARGO_TARGET_DIR=~/$dir/target cargo build --release --target aarch64-apple-darwin -p kmcord-loader -p kmcord-inject
     out=~/$dir/target/aarch64-apple-darwin/release
     mkdir ~/$dir/$name
-    cp \$out/libequicord.dylib \$out/equicord-inject ~/$dir/$name/
+    cp \$out/libkmcord.dylib \$out/kmcord-inject ~/$dir/$name/
     cp scripts/macos-README.md ~/$dir/$name/README.md
-    codesign --force --sign - ~/$dir/$name/libequicord.dylib ~/$dir/$name/equicord-inject
+    codesign --force --sign - ~/$dir/$name/libkmcord.dylib ~/$dir/$name/kmcord-inject
     cd ~/$dir && zip -qr $name.zip $name"
 
 mkdir -p dist

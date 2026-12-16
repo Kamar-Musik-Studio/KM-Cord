@@ -3,7 +3,7 @@ import { addMessageDecoration } from "@api/MessageDecorations";
 import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
 import { ChannelStore, GuildStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const HIDDEN_ROLES_KEY = "hidden-role-ids";
@@ -176,7 +176,7 @@ function getGuildMemberRoles(
     return { guild, roles };
 }
 
-function handleToggleRoleMenuClick(event: Equicord.UiClickEvent): void {
+function handleToggleRoleMenuClick(event: KMCord.UiClickEvent): void {
     const guildId = event.guildId || (event.channelId ? ChannelStore.getChannel(event.channelId)?.guild_id : undefined);
     const guild = guildId ? GuildStore.getGuild(String(guildId)) : undefined;
     const roleId = event.target && /^\d{17,20}$/.test(event.target) ? event.target : "";
@@ -188,7 +188,7 @@ definePlugin({
     name: "ShowRolesInChat",
     description: "Shows a user's highest role next to their name in chat messages. Hide/show specific roles in their context menu (right-click).",
     tags: ["Appearance", "Chat", "Roles", "Servers"],
-    authors: [EquicordDevs.lucabeyer],
+    authors: [KMCordDevs.lucabeyer],
     settings,
 
     start() {

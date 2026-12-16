@@ -1,5 +1,5 @@
-export const addMessagePopoverButton = equicord.ui.messagePopover.add.bind(equicord.ui.messagePopover);
-export const updateMessagePopoverButton = equicord.ui.messagePopover.update.bind(equicord.ui.messagePopover);
-export const removeMessagePopoverButton = equicord.ui.messagePopover.remove.bind(equicord.ui.messagePopover);
-export const listMessagePopoverButtons = equicord.ui.messagePopover.list.bind(equicord.ui.messagePopover);
-export const openMessagePopoverButtonMenu = equicord.ui.messagePopover.openMenu.bind(equicord.ui.messagePopover);
+export const addMessagePopoverButton = kmcord.ui.messagePopover.add.bind(kmcord.ui.messagePopover);
+export const updateMessagePopoverButton = kmcord.ui.messagePopover.update.bind(kmcord.ui.messagePopover);
+export const removeMessagePopoverButton = kmcord.ui.messagePopover.remove.bind(kmcord.ui.messagePopover);
+export const listMessagePopoverButtons = kmcord.ui.messagePopover.list.bind(kmcord.ui.messagePopover);
+export const openMessagePopoverButtonMenu = kmcord.ui.messagePopover.openMenu.bind(kmcord.ui.messagePopover);

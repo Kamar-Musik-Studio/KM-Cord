@@ -2,7 +2,7 @@ import { pickJson, saveJson } from "@api/Files";
 import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { MessageStore, UserStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { log } from "@utils/Logger";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -22,8 +22,8 @@ interface Rule {
 
 const TEXT_REPLACE_RULES_EXEMPT_CHANNEL_IDS = [
     "1102784112584040479", // Vencord's Text Replace Rules Channel
-    "1419347113745059961", // Equicord's Requests Channel
-    "1297590739911573585", // Equicord Support Channel
+    "1419347113745059961", // KM-Cord's Requests Channel
+    "1297590739911573585", // KM-Cord Support Channel
     "1026515880080842772", // Vencord Support Channel
 ];
 
@@ -157,14 +157,14 @@ function renderRuleSection(
     title: string,
     description: string,
     isRegex: boolean,
-): Equicord.UiNode {
+): KMCord.UiNode {
     const rules = readRules(kind);
     const query = searchQueries[kind];
     const filtered = rules
         .map((rule, index) => ({ rule, index }))
         .filter(({ rule }) => matchesRuleSearch(rule, query));
 
-    const children: Equicord.UiNode[] = [
+    const children: KMCord.UiNode[] = [
         { type: "heading", title, description },
         {
             type: "input",
@@ -187,7 +187,7 @@ function renderRuleSection(
                 ? `Empty Rule ${index + 1}`
                 : `Rule ${index + 1} - ${rule.find}`;
 
-        const headerActions: Equicord.UiNode[] = [];
+        const headerActions: KMCord.UiNode[] = [];
         if (!query && rules.length > 1) {
             headerActions.push(
                 {
@@ -219,7 +219,7 @@ function renderRuleSection(
             action: `toggle:${rule.id}`,
         });
 
-        const cardChildren: Equicord.UiNode[] = [
+        const cardChildren: KMCord.UiNode[] = [
             {
                 type: "row",
                 gap: 8,
@@ -232,7 +232,7 @@ function renderRuleSection(
         ];
 
         if (isExpanded) {
-            const field = (fieldLabel: string, placeholder: string, fieldKey: keyof Rule, value: string): Equicord.UiNode => ({
+            const field = (fieldLabel: string, placeholder: string, fieldKey: keyof Rule, value: string): KMCord.UiNode => ({
                 type: "row",
                 gap: 12,
                 children: [
@@ -317,7 +317,7 @@ function renderRuleSection(
     return { type: "stack", gap: 8, children };
 }
 
-function renderComponent(): Equicord.UiNode {
+function renderComponent(): KMCord.UiNode {
     const tested = testInput ? applyRules(testInput, "allMessages") : "";
     return {
         type: "stack",
@@ -554,7 +554,7 @@ function modifyIncoming(message: { id?: string; channel_id?: string; content?: s
 definePlugin({
     name: "TextReplace",
     description: "Replace text in your messages. You can find pre-made rules in the #textreplace-rules channel in Vencord's Server",
-    authors: [Devs.AutumnVN, Devs.TheKodeToad, EquicordDevs.Etorix, EquicordDevs.Ape, EquicordDevs.rot],
+    authors: [Devs.AutumnVN, Devs.TheKodeToad, KMCordDevs.Etorix, KMCordDevs.Ape, KMCordDevs.rot],
     isVencord: true,
     isModified: true,
     tags: ["Chat", "Customisation", "Utility"],

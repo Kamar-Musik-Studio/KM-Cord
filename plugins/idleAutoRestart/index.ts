@@ -2,7 +2,7 @@ import { addKeyListener, removeKeyListener } from "@api/Keyboard";
 import { definePluginSettings } from "@api/Settings";
 import { UserStore, VoiceStateStore } from "@api/Stores";
 import { addSurfacePropsProvider } from "@api/SurfaceClasses";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { log } from "@utils/Logger";
 import { relaunch } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -34,7 +34,7 @@ definePlugin({
     name: "IdleAutoRestart",
     description: "Automatically restarts the client after being idle for a configurable amount of time, but avoids restarting while you are in VC.",
     tags: ["Utility"],
-    authors: [EquicordDevs.SteelTech],
+    authors: [KMCordDevs.SteelTech],
     settings,
 
     start() {

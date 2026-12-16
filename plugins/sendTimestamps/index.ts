@@ -32,7 +32,7 @@ function formatTimestamp(value: string, format: string): string {
     return `<t:${Math.round((new Date(value).getTime() || Date.now()) / 1000)}:${format}>`;
 }
 
-function pickerBody(value: string, format: string): Equicord.UiNode {
+function pickerBody(value: string, format: string): KMCord.UiNode {
     return {
         type: "stack",
         gap: 12,

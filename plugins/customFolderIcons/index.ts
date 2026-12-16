@@ -78,7 +78,7 @@ const settings = definePluginSettings({
         type: OptionType.COMPONENT,
         hidden: true,
         description: "folder icon settings",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "text",
                 text: `${Object.keys(folderIconMap).length} custom folder icon(s) saved.`,
@@ -88,7 +88,7 @@ const settings = definePluginSettings({
     },
 });
 
-function resolveFolderKey(event: Equicord.UiClickEvent): string {
+function resolveFolderKey(event: KMCord.UiClickEvent): string {
     if (event.guildId) {
         const folders = getUserSetting<any[]>("guild_folders", []);
         if (Array.isArray(folders)) {

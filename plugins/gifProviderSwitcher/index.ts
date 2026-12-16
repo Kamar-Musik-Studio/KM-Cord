@@ -35,7 +35,7 @@ interface TrendingCategory {
     src: string;
 }
 
-// Public client keys matching upstream Equicord's tenor.ts & giphy.ts
+// Public client keys matching upstream KM-Cord's tenor.ts & giphy.ts
 const TENOR_KEY = "3Z0688EVWYKH";
 const GIPHY_KEY = "Gc7131jiJuvI7IdN0HZ1D7nh0ow5BU6g";
 const MAX_PAGE_SIZE = 50;
@@ -454,7 +454,7 @@ async function loadPicker(request: number): Promise<void> {
     }
 }
 
-async function onPickerAction(event: Equicord.UiClickEvent): Promise<void> {
+async function onPickerAction(event: KMCord.UiClickEvent): Promise<void> {
     const action = event.action ?? "";
     const chosen = selectedProviders();
     const provider = providerOptions.find(option => action === "provider:" + option.value)?.value;
@@ -549,7 +549,7 @@ const settings = definePluginSettings({
     provider: {
         type: OptionType.COMPONENT,
         description: "Select GIF providers (Tenor, Giphy, Klipy) and search GIFs.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const chosen = selectedProviders();
             const current = results[Number(selected)];
             return {

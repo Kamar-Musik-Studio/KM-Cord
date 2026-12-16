@@ -2,7 +2,7 @@ import * as DataStore from "@api/DataStore";
 import { addKeyListener, KeyboardEvent, removeKeyListener } from "@api/Keyboard";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, RelationshipStore, SelectedChannelStore, UserStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { openChannel, showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -59,7 +59,7 @@ const settings = definePluginSettings({
     clearRdms: {
         type: OptionType.COMPONENT,
         description: "Testing utility: Clear RDMS list",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "button",
                 id: "clear-rdms",
@@ -188,7 +188,7 @@ definePlugin({
     name: "RecentDMSwitcher",
     description: "Ctrl+Tab between most recently used DMs (Ctrl+Shift+Tab reverse)",
     tags: ["Chat", "Utility"],
-    authors: [EquicordDevs.mmeta],
+    authors: [KMCordDevs.mmeta],
     settings,
 
     async start() {

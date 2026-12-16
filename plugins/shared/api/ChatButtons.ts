@@ -1,5 +1,5 @@
-export const addChatBarButton = equicord.ui.chatBox.add.bind(equicord.ui.chatBox);
-export const updateChatBarButton = equicord.ui.chatBox.update.bind(equicord.ui.chatBox);
-export const removeChatBarButton = equicord.ui.chatBox.remove.bind(equicord.ui.chatBox);
-export const listChatBarButtons = equicord.ui.chatBox.list.bind(equicord.ui.chatBox);
-export const openChatBarButtonMenu = equicord.ui.chatBox.openMenu.bind(equicord.ui.chatBox);
+export const addChatBarButton = kmcord.ui.chatBox.add.bind(kmcord.ui.chatBox);
+export const updateChatBarButton = kmcord.ui.chatBox.update.bind(kmcord.ui.chatBox);
+export const removeChatBarButton = kmcord.ui.chatBox.remove.bind(kmcord.ui.chatBox);
+export const listChatBarButtons = kmcord.ui.chatBox.list.bind(kmcord.ui.chatBox);
+export const openChatBarButtonMenu = kmcord.ui.chatBox.openMenu.bind(kmcord.ui.chatBox);

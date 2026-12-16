@@ -4,7 +4,7 @@ import { addHeaderBarButton, updateHeaderBarButton } from "@api/HeaderBar";
 import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { UserStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { showAlert } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -252,7 +252,7 @@ definePlugin({
     name: "EquiTweaks",
     description: "A collection of small tweaks and fixes for Discord.",
     tags: ["Appearance", "Commands", "Utility"],
-    authors: [Devs.thororen, Devs.nyx, EquicordDevs.Naibuu, EquicordDevs.keircn, Devs.SerStars, EquicordDevs.mart, EquicordDevs.omaw, Devs.Samwich, Devs.AutumnVN, EquicordDevs.auggeeo, EquicordDevs.secp192k1, EquicordDevs.tie, EquicordDevs.itzmeshadow999, EquicordDevs.luqenov, EquicordDevs.lethied],
+    authors: [Devs.thororen, Devs.nyx, KMCordDevs.Naibuu, KMCordDevs.keircn, Devs.SerStars, KMCordDevs.mart, KMCordDevs.omaw, Devs.Samwich, Devs.AutumnVN, KMCordDevs.auggeeo, KMCordDevs.secp192k1, KMCordDevs.tie, KMCordDevs.itzmeshadow999, KMCordDevs.luqenov, KMCordDevs.lethied],
     settings,
 
     start() {

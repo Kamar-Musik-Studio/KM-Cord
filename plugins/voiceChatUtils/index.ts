@@ -2,7 +2,7 @@ import { addContextMenuItem } from "@api/ContextMenu";
 import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, GuildStore, UserStore, VoiceStateStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -68,7 +68,7 @@ function getChannelVoiceContext(preferredChannelId?: string, preferredGuildId?: 
 async function runBulkPatch(
     guildId: string,
     userIds: string[],
-    body: Record<string, Equicord.Json>,
+    body: Record<string, KMCord.Json>,
     bypassSelf = false,
 ): Promise<void> {
     const meId = selfId ?? UserStore.getCurrentUser()?.id ?? null;
@@ -93,7 +93,7 @@ async function runBulkPatch(
 definePlugin({
     name: "VoiceChatUtilities",
     description: "This plugin allows you to perform multiple actions on an entire channel (move, mute, disconnect, etc.) (originally by dutake)",
-    authors: [Devs.D3SOX, EquicordDevs.nickwoah],
+    authors: [Devs.D3SOX, KMCordDevs.nickwoah],
     tags: ["Chat", "Servers", "Voice"],
     settings,
 
@@ -102,7 +102,7 @@ definePlugin({
         if (typeof me?.id === "string") selfId = me.id;
         for (const g of GuildStore.getGuilds()) recordGuildVoiceStates(g);
 
-        const patchAll = (body: Record<string, Equicord.Json>, bypassSelf = false) => (ev: Equicord.UiClickEvent) => {
+        const patchAll = (body: Record<string, KMCord.Json>, bypassSelf = false) => (ev: KMCord.UiClickEvent) => {
             const ctx = getChannelVoiceContext(ev.channelId, ev.guildId);
             if (ctx) void runBulkPatch(ctx.guildId, ctx.userIds, body, bypassSelf);
         };

@@ -257,12 +257,12 @@ const settings = definePluginSettings({
     userOverridesEditor: {
         type: OptionType.COMPONENT,
         description: "Manage local user appearance overrides and import/export backups.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const entries = Object.entries(overrides);
             const selectedId = editorUserId.trim();
             const current: UserOverride = selectedId ? (overrides[selectedId] ?? {}) : {};
 
-            const children: Equicord.UiNode[] = [
+            const children: KMCord.UiNode[] = [
                 {
                     type: "heading",
                     title: "Edit Users",
@@ -318,7 +318,7 @@ const settings = definePluginSettings({
                         options: TAG_OPTIONS.map(t => ({ label: `Message Tag: ${t.label}`, value: t.value })),
                         action: "set-tag",
                     },
-                    ...FLAG_DEFS.map<Equicord.UiNode>(f => ({
+                    ...FLAG_DEFS.map<KMCord.UiNode>(f => ({
                         type: "switch",
                         id: `eu-flag-${f.key}`,
                         label: f.label,
@@ -389,7 +389,7 @@ const settings = definePluginSettings({
     },
 });
 
-function handleEditUserClick(event: Equicord.UiClickEvent): void {
+function handleEditUserClick(event: KMCord.UiClickEvent): void {
     const userId = event.userId || "";
     if (!userId) return;
 

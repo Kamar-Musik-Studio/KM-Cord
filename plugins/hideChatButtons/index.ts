@@ -56,7 +56,7 @@ function applyVisibility() {
     if (buttonsVisible) {
         restoreButtons();
     } else {
-        for (const entry of listChatBarButtons() as (Equicord.UiExtensionEntry & { hidden?: boolean; })[]) {
+        for (const entry of listChatBarButtons() as (KMCord.UiExtensionEntry & { hidden?: boolean; })[]) {
             if (entry.id === BUTTON_ID || entry.hidden) continue;
             if (setUiExtensionHidden(entry.slot, entry.id, true, entry.owner)) {
                 hiddenByPlugin.set(`${entry.owner}:${entry.id}`, entry);

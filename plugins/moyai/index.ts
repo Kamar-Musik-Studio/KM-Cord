@@ -5,8 +5,8 @@ import { Devs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const MOYAI = "🗿";
-const MOYAI_URL = "https://github.com/Equicord/Equibored/raw/main/sounds/moyai/moyai.mp3";
-const MOYAI_URL_HD = "https://github.com/Equicord/Equibored/raw/main/sounds/moyai/moyai.wav";
+const MOYAI_URL = "https://github.com/KM-Cord/Equibored/raw/main/sounds/moyai/moyai.mp3";
+const MOYAI_URL_HD = "https://github.com/KM-Cord/Equibored/raw/main/sounds/moyai/moyai.wav";
 const MOYAI_NAME_RE = /moy?ai/i;
 const CUSTOM_MOYAI_RE = /<a?:\w*moy?ai\w*:\d{17,20}>/gi;
 

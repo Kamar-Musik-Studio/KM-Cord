@@ -4,7 +4,7 @@ import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
 import { ChannelStore, GuildStore, PermissionStore, RelationshipStore, UserStore, VoiceStateStore } from "@api/Stores";
 import { addUserAreaButton } from "@api/UserArea";
-import { Devs, EquicordDevs, PermissionsBits } from "@utils/constants";
+import { Devs, KMCordDevs, PermissionsBits } from "@utils/constants";
 import { openChannel, showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -136,8 +136,8 @@ function onKeyDown(event: KeyboardEvent) {
 const settings = definePluginSettings({
     keybind: {
         type: OptionType.COMPONENT,
-        render(): Equicord.UiNode {
-            const children: Equicord.UiNode[] = [
+        render(): KMCord.UiNode {
+            const children: KMCord.UiNode[] = [
                 {
                     type: "switch",
                     id: "rv-keybind-enabled",
@@ -338,7 +338,7 @@ definePlugin({
     name: "RandomVoice",
     description: "Adds a button near mute to join a random voice channel.",
     tags: ["Fun", "Voice"],
-    authors: [EquicordDevs.xijexo, EquicordDevs.omaw, Devs.thororen],
+    authors: [KMCordDevs.xijexo, KMCordDevs.omaw, Devs.thororen],
     settings,
 
     start() {

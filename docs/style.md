@@ -100,11 +100,11 @@ Silence a lint only on the item it is about, never for a whole file or crate.
 
 ## TypeScript
 
-The plugin API is typed in [`crates/equicord-loader/equicord.d.ts`](../crates/equicord-loader/equicord.d.ts), and `pnpm --dir plugins run check` has to pass. There is no linter or formatter for the plugins, so match the files that are there:
+The plugin API is typed in [`crates/kmcord-loader/kmcord.d.ts`](../crates/kmcord-loader/kmcord.d.ts), and `pnpm --dir plugins run check` has to pass. There is no linter or formatter for the plugins, so match the files that are there:
 
 - Four spaces, double quotes, semicolons, trailing commas in multi-line literals.
 - One folder per plugin, named in camelCase, with an `index.ts`.
-- Import what you use like Equicord does: `import definePlugin from "@utils/types";`, `import { log } from "@utils/Logger";`. The modules are in `plugins/shared`, and authors come from `Devs` and `EquicordDevs` in `@utils/constants`.
+- Import what you use like KM-Cord does: `import definePlugin from "@utils/types";`, `import { log } from "@utils/Logger";`. The modules are in `plugins/shared`, and authors come from `Devs` and `KMCordDevs` in `@utils/constants`.
 - Keep the TypeScript thin. Behavior that needs Phoenix internals lives in Rust behind a native function or an `api/` surface.
 - A native function can be missing on a build where its hook failed. Check before you call it and log once, as `plugins/silentTyping` does.
 - `gatewayBefore`, `onBeforeMessageSend` and `onBeforeMessageEdit` answer at once. A promise is ignored, and after 100 ms Phoenix goes on without you.

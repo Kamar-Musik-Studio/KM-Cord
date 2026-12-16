@@ -3,7 +3,7 @@ import { addMemberListItem, updateMemberListItem } from "@api/MemberList";
 import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, PermissionStore, UserStore, VoiceStateStore } from "@api/Stores";
-import { EquicordDevs, PermissionsBits } from "@utils/constants";
+import { KMCordDevs, PermissionsBits } from "@utils/constants";
 import { confirmAction } from "@utils/modal";
 import { openExternal, showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -54,11 +54,11 @@ definePlugin({
     name: "VoiceButtons",
     description: "Quickly DM, mute, or deafen any user right from the voice-call panel.",
     tags: ["Servers", "Utility", "Voice"],
-    authors: [EquicordDevs.nicola02nb, EquicordDevs.omaw],
+    authors: [KMCordDevs.nicola02nb, KMCordDevs.omaw],
     settings,
 
     start() {
-        const buttons: Equicord.UiNode[] = [];
+        const buttons: KMCord.UiNode[] = [];
         if (settings.store.showChatButton) {
             buttons.push({ type: "button", id: "chat", label: "Chat", tooltip: "Open DMs", icon: "icons/Chat.svg", variant: "secondary", size: "small", action: "chat" });
         }

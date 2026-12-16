@@ -2,7 +2,7 @@ import { RestAPI } from "@api/RestAPI";
 import { addServerListElement } from "@api/ServerList";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, GuildStore, UserStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 let removeBtn: (() => void) | undefined;
@@ -10,7 +10,7 @@ let pending = false;
 let running = false;
 let hydratedFromReady = false;
 
-function buildButtonMeta(compact: boolean): Omit<Equicord.UiSlotMeta, "onClick"> {
+function buildButtonMeta(compact: boolean): Omit<KMCord.UiSlotMeta, "onClick"> {
     return {
         icon: compact ? undefined : "icons/DoubleCheckmark.svg",
         label: "Read All",
@@ -115,7 +115,7 @@ function forgetChannel(channelId?: string): void {
 definePlugin({
     name: "ReadAllNotificationsButton",
     description: "Read all server notifications with a single button click!",
-    authors: [Devs.kemo, EquicordDevs.KrystalSkull],
+    authors: [Devs.kemo, KMCordDevs.KrystalSkull],
     isVencord: true,
     tags: ["Notifications", "Shortcuts"],
     settings,

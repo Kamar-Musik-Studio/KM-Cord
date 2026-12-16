@@ -24,7 +24,7 @@ function loadPatterns(): PatternEntry[] {
 }
 
 function savePatterns(list: PatternEntry[]): void {
-    Storage.set(STORAGE_KEY, list as unknown as Equicord.Json);
+    Storage.set(STORAGE_KEY, list as unknown as KMCord.Json);
 }
 
 function globToRegex(glob: string): RegExp {
@@ -96,7 +96,7 @@ const settings = definePluginSettings({
     patterns: {
         type: OptionType.COMPONENT,
         description: "URL patterns to highlight using glob patterns.",
-        render: (): Equicord.UiNode => {
+        render: (): KMCord.UiNode => {
             const list = loadPatterns();
             return {
                 type: "card",
@@ -114,7 +114,7 @@ const settings = definePluginSettings({
                             { type: "button", id: "uh-add", label: "Add New", icon: "icons/PlusSmall.svg", variant: "primary", size: "small", action: "add" },
                         ],
                     },
-                    ...list.map((entry, idx): Equicord.UiNode => ({
+                    ...list.map((entry, idx): KMCord.UiNode => ({
                         type: "row",
                         gap: 8,
                         justify: "between",

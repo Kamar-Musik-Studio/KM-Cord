@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import { registerStyle } from "@api/Styles";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const STYLE_ID = "message-colors";
@@ -73,7 +73,7 @@ definePlugin({
     name: "MessageColors",
     description: "Displays color codes like #FF0042 inside of messages",
     tags: ["Appearance", "Chat"],
-    authors: [EquicordDevs.Hen],
+    authors: [KMCordDevs.Hen],
     settings,
 
     start() {

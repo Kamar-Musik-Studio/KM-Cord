@@ -1,7 +1,7 @@
 import { addContextMenuItem } from "@api/ContextMenu";
 import { RestAPI } from "@api/RestAPI";
 import { ChannelStore, PermissionStore } from "@api/Stores";
-import { EquicordDevs, PermissionsBits } from "@utils/constants";
+import { KMCordDevs, PermissionsBits } from "@utils/constants";
 import { openModal } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin from "@utils/types";
@@ -56,14 +56,14 @@ function getCategory(id?: string): Record<string, any> | undefined {
     return channel && Number(channel.type) === 4 && channel.guild_id ? channel : undefined;
 }
 
-function handleContextMenuClick(event: Equicord.UiClickEvent): void {
+function handleContextMenuClick(event: KMCord.UiClickEvent): void {
     const category = getCategory(event.channelId);
     if (!category || !PermissionStore.can(PermissionsBits.MANAGE_CHANNELS, category)) return;
     let name = String(category.name ?? "");
     let copyPermissions = true;
     let error: string | null = null;
 
-    const buildBody = (): Equicord.UiNode => ({
+    const buildBody = (): KMCord.UiNode => ({
         type: "stack",
         gap: 12,
         children: [
@@ -73,7 +73,7 @@ function handleContextMenuClick(event: Equicord.UiClickEvent): void {
             { type: "switch", id: "copy", label: "Copy Permissions", description: "Copy the original category's permissions to the new category. Turn this off to use the server's default permissions.", value: copyPermissions, disabled: saving, action: "copy" },
         ],
     });
-    const buildFooter = (): Equicord.CustomModalFooterButton[] => [
+    const buildFooter = (): KMCord.CustomModalFooterButton[] => [
         { id: "cancel", label: "Cancel", variant: "secondary", disabled: saving, action: "cancel" },
         { id: "create", label: "Create Category", variant: "primary", disabled: saving || !name.trim(), action: "create" },
     ];
@@ -116,7 +116,7 @@ definePlugin({
     name: "DuplicateCategory",
     description: "Adds an option to duplicate a category with the same permissions.",
     tags: ["Utility"],
-    authors: [EquicordDevs.lethied],
+    authors: [KMCordDevs.lethied],
 
     start() {
         const menuItem = {
@@ -124,7 +124,7 @@ definePlugin({
             id: "vc-duplicate-category",
             label: "Duplicate Category",
             after: ["Edit Channel", "Edit Category"],
-            render: ({ channelId }: Equicord.ContextMenuContext) => {
+            render: ({ channelId }: KMCord.ContextMenuContext) => {
                 const channel = channelId ? ChannelStore.getChannel(channelId) : undefined;
                 return channel?.type === 4 && PermissionStore.can(PermissionsBits.MANAGE_CHANNELS, channel) ? {} : null;
             },

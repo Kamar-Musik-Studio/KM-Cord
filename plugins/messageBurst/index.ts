@@ -1,7 +1,7 @@
 import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, MessageStore, UserStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -92,7 +92,7 @@ function getLastMessage(channelId: string): LastMessage | undefined {
 definePlugin({
     name: "MessageBurst",
     description: "Merges messages sent within a time period with your previous sent message if no one else sends a message before you.",
-    authors: [EquicordDevs.port22exposed],
+    authors: [KMCordDevs.port22exposed],
     tags: ["Chat"],
     settings,
 

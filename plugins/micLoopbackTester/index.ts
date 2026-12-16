@@ -1,5 +1,5 @@
 import { addUserAreaButton, updateUserAreaButton } from "@api/UserArea";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { log } from "@utils/Logger";
 import { setMicLoopback } from "@utils/native";
 import definePlugin from "@utils/types";
@@ -20,7 +20,7 @@ definePlugin({
     name: "MicLoopbackTester",
     description: "Adds mic loopback test icon to the user panel",
     tags: ["Utility", "Voice"],
-    authors: [EquicordDevs.benjii],
+    authors: [KMCordDevs.benjii],
 
     start() {
         testing = false;

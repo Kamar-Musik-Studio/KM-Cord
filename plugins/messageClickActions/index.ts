@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const MAX_ADDITIONAL_REACT_EMOJIS = 8;
@@ -117,7 +117,7 @@ const settings = definePluginSettings({
     reactEmoji: {
         type: OptionType.COMPONENT,
         description: "Emoji to use for react actions.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "input",
                 id: "mca-emoji",
@@ -140,7 +140,7 @@ const settings = definePluginSettings({
     additionalReactEmojis: {
         type: OptionType.COMPONENT,
         description: `Additional emojis to add when using React action (comma/newline separated, max ${MAX_ADDITIONAL_REACT_EMOJIS})`,
-        render(): Equicord.UiNode | null {
+        render(): KMCord.UiNode | null {
             if (!settings.store.addAdditionalReacts) return null;
             return {
                 type: "input",
@@ -203,7 +203,7 @@ definePlugin({
     name: "MessageClickActions",
     description: "Customize click actions on messages.",
     tags: ["Chat", "Shortcuts"],
-    authors: [Devs.Ven, EquicordDevs.keircn, EquicordDevs.ZcraftElite, EquicordDevs.omaw],
+    authors: [Devs.Ven, KMCordDevs.keircn, KMCordDevs.ZcraftElite, KMCordDevs.omaw],
     isVencord: true,
     isModified: true,
     settings,

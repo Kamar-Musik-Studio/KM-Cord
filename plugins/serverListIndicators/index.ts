@@ -1,7 +1,7 @@
 import { addServerListElement, updateServerListElement } from "@api/ServerList";
 import { definePluginSettings } from "@api/Settings";
 import { GuildStore, PresenceStore, RelationshipStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const IndicatorType = {
@@ -60,7 +60,7 @@ function refreshIndicatorLabel(nextMode?: number): void {
     if (!removeSlot) return;
     const { guildCount, onlineFriends } = getIndicatorStats();
     const mode = Number(nextMode ?? settings.store.mode) || IndicatorType.FRIEND;
-    const children: Equicord.UiNode[] = [];
+    const children: KMCord.UiNode[] = [];
     if (mode & IndicatorType.FRIEND) {
         children.push({
             type: "row",
@@ -107,7 +107,7 @@ definePlugin({
     name: "ServerListIndicators",
     description: "Add online friend count or server count in the server list",
     tags: ["Servers", "Appearance"],
-    authors: [Devs.Rini, EquicordDevs.Panniku],
+    authors: [Devs.Rini, KMCordDevs.Panniku],
     isVencord: true,
     settings,
 

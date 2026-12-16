@@ -2,7 +2,7 @@ import { addChatBarButton, updateChatBarButton } from "@api/ChatButtons";
 import { ApplicationCommandInputType, ApplicationCommandOptionType, findOption, sendBotMessage } from "@api/Commands";
 import { addContextMenuItem, updateContextMenuItem } from "@api/ContextMenu";
 import { definePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 let running = false;
@@ -99,7 +99,7 @@ function syncSlots(override?: { showIcon?: boolean; contextMenu?: boolean; }) {
 definePlugin({
     name: "Signature",
     description: "Automated fingerprint/end text",
-    authors: [Devs.Ven, Devs.Rini, Devs.ImBanana, EquicordDevs.KrystalSkull],
+    authors: [Devs.Ven, Devs.Rini, Devs.ImBanana, KMCordDevs.KrystalSkull],
     tags: ["Appearance", "Chat"],
     settings,
     start() {

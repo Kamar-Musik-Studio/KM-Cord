@@ -3,7 +3,7 @@ import { addProfileSection, updateProfileSection } from "@api/ProfileSections";
 import { definePluginSettings } from "@api/Settings";
 import { UserStore } from "@api/Stores";
 import { registerStyle } from "@api/Styles";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showAlert } from "@utils/modal";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -185,7 +185,7 @@ definePlugin({
     name: "ProfileSets",
     description: "Allows you to save and load different profile presets.",
     tags: ["Appearance", "Customisation", "Utility"],
-    authors: [EquicordDevs.omaw, EquicordDevs.justjxke],
+    authors: [KMCordDevs.omaw, KMCordDevs.justjxke],
     settings,
 
     async start() {

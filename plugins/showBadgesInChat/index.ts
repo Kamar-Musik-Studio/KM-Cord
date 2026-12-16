@@ -1,10 +1,10 @@
 import { definePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 type BadgeGroupKey =
-    | "EquicordDonor"
-    | "EquicordContributor"
+    | "KMCordDonor"
+    | "KMCordContributor"
     | "VencordDonor"
     | "VencordContributor"
     | "DiscordProfile"
@@ -14,15 +14,15 @@ interface BadgeGroupMeta {
     key: BadgeGroupKey;
     label: string;
     showKey:
-        | "showEquicordDonor"
-        | "showEquicordContributor"
+        | "showKMCordDonor"
+        | "showKMCordContributor"
         | "showVencordDonor"
         | "showVencordContributor"
         | "showDiscordProfile"
         | "showDiscordNitro";
     posKey:
-        | "EquicordDonorPosition"
-        | "EquicordContributorPosition"
+        | "KMCordDonorPosition"
+        | "KMCordContributorPosition"
         | "VencordDonorPosition"
         | "VencordContributorPosition"
         | "DiscordProfilePosition"
@@ -30,8 +30,8 @@ interface BadgeGroupMeta {
 }
 
 const BADGE_GROUPS: readonly BadgeGroupMeta[] = [
-    { key: "EquicordDonor", label: "Equicord Donor badges", showKey: "showEquicordDonor", posKey: "EquicordDonorPosition" },
-    { key: "EquicordContributor", label: "Equicord Contributor badge", showKey: "showEquicordContributor", posKey: "EquicordContributorPosition" },
+    { key: "KMCordDonor", label: "KM-Cord Donor badges", showKey: "showKMCordDonor", posKey: "KMCordDonorPosition" },
+    { key: "KMCordContributor", label: "KM-Cord Contributor badge", showKey: "showKMCordContributor", posKey: "KMCordContributorPosition" },
     { key: "VencordDonor", label: "Vencord Donor badges", showKey: "showVencordDonor", posKey: "VencordDonorPosition" },
     { key: "VencordContributor", label: "Vencord Contributor badge", showKey: "showVencordContributor", posKey: "VencordContributorPosition" },
     { key: "DiscordProfile", label: "Discord Profile badges", showKey: "showDiscordProfile", posKey: "DiscordProfilePosition" },
@@ -55,27 +55,27 @@ function moveBadgeGroup(key: BadgeGroupKey, delta: -1 | 1): void {
 }
 
 const settings = definePluginSettings({
-    showEquicordDonor: {
+    showKMCordDonor: {
         type: OptionType.BOOLEAN,
-        description: "Enable to show Equicord Donor badges in chat.",
+        description: "Enable to show KM-Cord Donor badges in chat.",
         hidden: true,
         default: true,
     },
-    EquicordDonorPosition: {
+    KMCordDonorPosition: {
         type: OptionType.NUMBER,
-        description: "The position of the Equicord Donor badges.",
+        description: "The position of the KM-Cord Donor badges.",
         hidden: true,
         default: 0,
     },
-    showEquicordContributor: {
+    showKMCordContributor: {
         type: OptionType.BOOLEAN,
-        description: "Enable to show Equicord Contributor badges in chat.",
+        description: "Enable to show KM-Cord Contributor badges in chat.",
         hidden: true,
         default: true,
     },
-    EquicordContributorPosition: {
+    KMCordContributorPosition: {
         type: OptionType.NUMBER,
-        description: "The position of the Equicord Contributor badge.",
+        description: "The position of the KM-Cord Contributor badge.",
         hidden: true,
         default: 1,
     },
@@ -130,7 +130,7 @@ const settings = definePluginSettings({
     badgeSettings: {
         type: OptionType.COMPONENT,
         description: "Setup badge layout and visibility",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const ordered = getSortedBadgeGroups();
             return {
                 type: "stack",
@@ -141,7 +141,7 @@ const settings = definePluginSettings({
                         text: "Toggle and reorder badge categories displayed beside message authors in chat.",
                         color: "muted",
                     },
-                    ...ordered.map((group, index): Equicord.UiNode => ({
+                    ...ordered.map((group, index): KMCord.UiNode => ({
                         type: "row",
                         gap: 6,
                         justify: "between",
@@ -201,6 +201,6 @@ definePlugin({
     name: "ShowBadgesInChat",
     description: "Shows the message author's badges beside their name in chat.",
     tags: ["Appearance", "Chat"],
-    authors: [Devs.Inbestigator, EquicordDevs.KrystalSkull],
+    authors: [Devs.Inbestigator, KMCordDevs.KrystalSkull],
     settings,
 });

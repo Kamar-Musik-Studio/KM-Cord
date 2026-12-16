@@ -2,7 +2,7 @@ import { sendGatewayPayload } from "@api/Gateway";
 import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
 import { ChannelStore, PermissionStore, UserStore } from "@api/Stores";
-import { Devs, EquicordDevs, PermissionsBits } from "@utils/constants";
+import { Devs, KMCordDevs, PermissionsBits } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -12,7 +12,7 @@ const settings = definePluginSettings({
     streamMedia: {
         type: OptionType.COMPONENT,
         description: "Media source to stream (resets to main screen if not found)",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const current = Storage.get<string>(SOURCE_KEY, "screen:0");
             const presets = [
                 { label: "Primary Display (screen:0)", value: "screen:0" },
@@ -112,7 +112,7 @@ definePlugin({
     name: "InstantScreenshare",
     description: "Instantly screenshare when joining a voice channel with support for desktop sources, windows, and video input devices (cameras, capture cards)",
     tags: ["Media", "Voice"],
-    authors: [Devs.HAHALOSAH, Devs.thororen, EquicordDevs.mart],
+    authors: [Devs.HAHALOSAH, Devs.thororen, KMCordDevs.mart],
     settings,
 
     toolboxActions: {

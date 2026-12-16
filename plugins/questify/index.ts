@@ -5,7 +5,7 @@ import { RestAPI } from "@api/RestAPI";
 import { addServerListElement, openServerListElementMenu, updateServerListElement } from "@api/ServerList";
 import { definePluginSettings } from "@api/Settings";
 import { copyToClipboard } from "@utils/clipboard";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { openModal, showAlert } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -63,7 +63,7 @@ let removeBtn: (() => void) | null = null;
 const cleanups: (() => void)[] = [];
 let fetchTimer: number | null = null;
 let sequentialTimer: number | null = null;
-let alertPlayer: Equicord.AudioPlayer | null = null;
+let alertPlayer: KMCord.AudioPlayer | null = null;
 const knownQuestIds = new Set<string>();
 const notifiedCompletedQuests = new Set<string>();
 const questCache = new Map<string, any>();
@@ -332,7 +332,7 @@ function runQuestButtonAction(action: unknown): void {
     else if (action === "context-menu") openServerListElementMenu("questify-button", questButtonMenu);
 }
 
-function questButtonMenu(): Equicord.UiMenuItem[] {
+function questButtonMenu(): KMCord.UiMenuItem[] {
     const ignored = getIgnoredSet();
     const ignorable = Array.from(questCache.values()).filter(quest =>
         !ignored.has(String(quest?.id ?? ""))
@@ -342,7 +342,7 @@ function questButtonMenu(): Equicord.UiMenuItem[] {
     const recount = () => {
         if (questCache.size) formatQuestsList(Array.from(questCache.values()));
     };
-    const items: Equicord.UiMenuItem[] = [
+    const items: KMCord.UiMenuItem[] = [
         {
             id: "mark-all-ignored",
             label: "Mark All Ignored",
@@ -567,7 +567,7 @@ const settings = definePluginSettings({
     settingsSearch: {
         type: OptionType.COMPONENT,
         description: "Search Questify settings.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "stack",
                 gap: 6,
@@ -596,8 +596,8 @@ const settings = definePluginSettings({
     questFeatures: {
         type: OptionType.COMPONENT,
         description: "Select which Quest features to disable.",
-        render(): Equicord.UiNode | null {
-            const items: Array<{ keywords: string[]; node: Equicord.UiNode }> = [
+        render(): KMCord.UiNode | null {
+            const items: Array<{ keywords: string[]; node: KMCord.UiNode }> = [
                 { keywords: ["disable all quest features", "everything"], node: { type: "switch", id: "q-all", label: "Disable all Quest features", value: Boolean(settings.store.disableQuestsEverything), action: "toggle-all" } },
                 { keywords: ["sponsored banner", "quests page"], node: { type: "switch", id: "q-banner", label: "Disable sponsored banner on Quests page", value: Boolean(settings.store.disableSponsoredBanner), action: "toggle-banner" } },
                 { keywords: ["account panel", "promo popup"], node: { type: "switch", id: "q-promo", label: "Disable account panel Quest promo popup", value: Boolean(settings.store.disableAccountPanelPromo), action: "toggle-promo" } },
@@ -653,7 +653,7 @@ const settings = definePluginSettings({
     questRelevancy: {
         type: OptionType.COMPONENT,
         description: "Filter which Quests are eligible for various Questify settings.",
-        render(): Equicord.UiNode | null {
+        render(): KMCord.UiNode | null {
             if (!matchesSettingsSearch("quest relevancy filters", "mute notification terms", "hidden quest terms", "filter", "relevancy")) {
                 return null;
             }
@@ -679,7 +679,7 @@ const settings = definePluginSettings({
     questButton: {
         type: OptionType.COMPONENT,
         description: "Customize the Quest button in the server list.",
-        render(): Equicord.UiNode | null {
+        render(): KMCord.UiNode | null {
             if (!matchesSettingsSearch("quest button", "server list", "pill", "badge", "unclaimed", "indicator", "display")) {
                 return null;
             }
@@ -734,7 +734,7 @@ const settings = definePluginSettings({
     questNotifications: {
         type: OptionType.COMPONENT,
         description: "Configure Quest completed and new Quest detected notifications.",
-        render(): Equicord.UiNode | null {
+        render(): KMCord.UiNode | null {
             if (!matchesSettingsSearch("quest notifications", "notify", "complete", "new quests", "excluded")) {
                 return null;
             }
@@ -768,7 +768,7 @@ const settings = definePluginSettings({
     questTiles: {
         type: OptionType.COMPONENT,
         description: "Customize the appearance of Quest tiles in the Quests page.",
-        render(): Equicord.UiNode | null {
+        render(): KMCord.UiNode | null {
             if (!matchesSettingsSearch("quest tiles", "gradient", "preload", "assets", "appearance")) {
                 return null;
             }
@@ -807,7 +807,7 @@ const settings = definePluginSettings({
     reorderQuests: {
         type: OptionType.COMPONENT,
         description: "Sort Quests by their status.",
-        render(): Equicord.UiNode | null {
+        render(): KMCord.UiNode | null {
             if (!matchesSettingsSearch("quest ordering", "reorder", "sort", "expiring", "recent", "filters")) {
                 return null;
             }
@@ -973,7 +973,7 @@ async function fetchQuestsAndRenderModal(): Promise<void> {
 
 const QUEST_SNOWFLAKE_RE = /^\d{17,20}$/;
 
-function extractQuestId(event: Equicord.UiClickEvent): string | null {
+function extractQuestId(event: KMCord.UiClickEvent): string | null {
     for (const candidate of [event.value, event.target]) {
         if (typeof candidate === "string" && QUEST_SNOWFLAKE_RE.test(candidate.trim())) {
             return candidate.trim();
@@ -1019,7 +1019,7 @@ async function openQuestPickerModal(action: "enroll" | "ignore" | "copy"): Promi
         copy: { title: "Copy Quest ID", btn: "Copy ID", variant: "secondary" as const },
     }[action];
 
-    const rows: Equicord.UiNode[] = quests.slice(0, 30).map((q: any) => {
+    const rows: KMCord.UiNode[] = quests.slice(0, 30).map((q: any) => {
         const qid = String(q?.id ?? "");
         const name = normalizeQuestName(q);
         return {
@@ -1086,7 +1086,7 @@ definePlugin({
     name: "Questify",
     description: "Enhance specific Quest features, disable annoyances, or completely remove Quests.",
     tags: ["Appearance", "Customisation", "Privacy", "Utility"],
-    authors: [EquicordDevs.Etorix],
+    authors: [KMCordDevs.Etorix],
     settings,
 
     start() {

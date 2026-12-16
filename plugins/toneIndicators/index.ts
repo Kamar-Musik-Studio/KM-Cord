@@ -1,6 +1,6 @@
 import { addMessageAccessoryButton } from "@api/MessageAccessories";
 import { definePluginSettings } from "@api/Settings";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showAlert } from "@utils/modal";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -192,7 +192,7 @@ definePlugin({
     name: "ToneIndicators",
     description: "Show tooltips for tone indicators like /srs, /gen, etc. in sent messages.",
     tags: ["Chat", "Utility"],
-    authors: [EquicordDevs.justjxke],
+    authors: [KMCordDevs.justjxke],
     settings,
 
     stop() {

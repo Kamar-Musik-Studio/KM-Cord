@@ -3,7 +3,7 @@ import * as DataStore from "@api/DataStore";
 import { addKeyListener, KeyboardEvent, removeKeyListener } from "@api/Keyboard";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, SelectedChannelStore, UserStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { log } from "@utils/Logger";
 import { openExternal, showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -413,7 +413,7 @@ const settings = definePluginSettings({
     animations: {
         type: OptionType.COMPONENT,
         description: "Animation settings",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "card",
                 gap: 6,
@@ -465,7 +465,7 @@ const settings = definePluginSettings({
     maxOpenTabs: { type: OptionType.SLIDER, description: "Maximum number of open tabs (0 = unlimited)", markers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], default: 0, restartNeeded: false },
 });
 
-function renderKeybindSettings(): Equicord.UiNode {
+function renderKeybindSettings(): KMCord.UiNode {
     const entries: Array<{
         key: keyof typeof DEFAULT_KEYBINDS;
         id: string;
@@ -503,7 +503,7 @@ function renderKeybindSettings(): Equicord.UiNode {
         },
     ];
 
-    const children: Equicord.UiNode[] = [
+    const children: KMCord.UiNode[] = [
         {
             type: "heading",
             title: "Keyboard Shortcuts",
@@ -610,9 +610,9 @@ function handleKeybindAction(action: string, value?: string): void {
     }
 }
 
-function renderTabSetPreview(): Equicord.UiNode {
+function renderTabSetPreview(): KMCord.UiNode {
     const presets = presetTabsByAccount[accountKey()] ?? [];
-    const presetRow: Equicord.UiNode[] = presets.length
+    const presetRow: KMCord.UiNode[] = presets.length
         ? presets.map((tab, i) => ({
             type: "button" as const,
             id: `preset-${i}-${tab.channelId}`,
@@ -653,11 +653,11 @@ function renderTabSetPreview(): Equicord.UiNode {
     };
 }
 
-function renderBookmarkRow(): Equicord.UiNode | null {
+function renderBookmarkRow(): KMCord.UiNode | null {
     if (!settings.store.showBookmarkBar) return null;
     const bookmarks = getBookmarks();
     const showDots = Boolean(settings.store.bookmarkNotificationDot);
-    const items: Equicord.UiNode[] = [];
+    const items: KMCord.UiNode[] = [];
 
     bookmarks.forEach((item, index) => {
         if (!isBookmarkFolder(item)) {
@@ -713,9 +713,9 @@ function renderBookmarkRow(): Equicord.UiNode | null {
     return { type: "row", gap: 4, wrap: true, children: items };
 }
 
-function tabBarNode(): Equicord.UiNode {
+function tabBarNode(): KMCord.UiNode {
     const selected = getSelectedTab();
-    const tabButtons: Equicord.UiNode[] = openTabs.length
+    const tabButtons: KMCord.UiNode[] = openTabs.length
         ? openTabs.map((tab, index) => {
             const isSelected = !isViewingViaBookmark && tab.id === selectedTabId;
             const badge = getNotificationBadge([tab.channelId]);
@@ -737,7 +737,7 @@ function tabBarNode(): Equicord.UiNode {
         );
     }
 
-    const rows: Equicord.UiNode[] = [{ type: "row", gap: 4, wrap: true, children: tabButtons }];
+    const rows: KMCord.UiNode[] = [{ type: "row", gap: 4, wrap: true, children: tabButtons }];
     const bookmarkRow = renderBookmarkRow();
     if (bookmarkRow) rows.push(bookmarkRow);
 
@@ -823,7 +823,7 @@ function handleKeyDown(event: KeyboardEvent): void {
     }
 }
 
-function openFromContext(event: Equicord.UiClickEvent): void {
+function openFromContext(event: KMCord.UiClickEvent): void {
     let cid = event.channelId || "";
     if (event.userId && (!cid || ChannelStore.getChannel(cid)?.guild_id)) {
         const dmId = resolveDmChannelForUser(event.userId);
@@ -919,7 +919,7 @@ definePlugin({
     name: "ChannelTabs",
     description: "Group your commonly visited channels in tabs, like a browser",
     tags: ["Appearance", "Customisation", "Organisation", "Servers"],
-    authors: [Devs.TheSun, Devs.TheKodeToad, EquicordDevs.keifufu, Devs.Nickyux, EquicordDevs.DiabeloDEV, EquicordDevs.justjxke, EquicordDevs.keircn],
+    authors: [Devs.TheSun, Devs.TheKodeToad, KMCordDevs.keifufu, Devs.Nickyux, KMCordDevs.DiabeloDEV, KMCordDevs.justjxke, KMCordDevs.keircn],
     settings,
 
     async start() {

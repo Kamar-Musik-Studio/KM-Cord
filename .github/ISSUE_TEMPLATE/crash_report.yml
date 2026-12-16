@@ -1,5 +1,5 @@
 name: Crash report
-description: Discord Phoenix crashes, freezes or does not start with Equicord loaded.
+description: Discord Phoenix crashes, freezes or does not start with KM-Cord loaded.
 labels: [bug]
 
 body:
@@ -8,7 +8,7 @@ body:
           value: |
               A crash needs the log and, where you can get one, a backtrace. Without them there is usually nothing to go on.
 
-              If Discord Phoenix also crashes without Equicord, the bug is Discord's and not ours.
+              If Discord Phoenix also crashes without KM-Cord, the bug is Discord's and not ours.
 
     - type: dropdown
       id: platform
@@ -41,18 +41,18 @@ body:
           required: true
 
     - type: input
-      id: equicord-commit
+      id: kmcord-commit
       attributes:
-          label: Equicord commit
+          label: KM-Cord commit
           description: The commit you built. `git rev-parse --short HEAD` in your checkout prints it.
           placeholder: 511991f
       validations:
           required: true
 
     - type: dropdown
-      id: without-equicord
+      id: without-kmcord
       attributes:
-          label: Does Discord Phoenix run fine without Equicord?
+          label: Does Discord Phoenix run fine without KM-Cord?
           options:
               - "Yes"
               - "No"
@@ -66,7 +66,7 @@ body:
           label: When does it crash?
           description: At start, or after doing something? Every time, or only sometimes? Name the plugins you turned on last.
           placeholder: |
-              1. Start Discord Phoenix with Equicord
+              1. Start Discord Phoenix with KM-Cord
               2. Open ...
               3. Discord closes
       validations:
@@ -77,10 +77,10 @@ body:
       attributes:
           label: Log
           description: |
-              The whole `equicord.log` of the run that crashed.
+              The whole `kmcord.log` of the run that crashed.
 
-              Windows: `%LOCALAPPDATA%\Equicord\equicord.log`
-              Linux and macOS: `~/.local/share/equicord/equicord.log`
+              Windows: `%LOCALAPPDATA%\KM-Cord\kmcord.log`
+              Linux and macOS: `~/.local/share/kmcord/kmcord.log`
 
               Read it before you paste it and take out anything private.
           render: text
@@ -92,7 +92,7 @@ body:
       attributes:
           label: Backtrace or crash report
           description: |
-              Linux: follow [Getting a crash backtrace on Linux](https://github.com/Equicord/Equicord-2/blob/dev/scripts/linux-crash-backtrace.md) and paste `gdb-crash.txt`.
+              Linux: follow [Getting a crash backtrace on Linux](https://github.com/KM-Cord/KM-Cord/blob/dev/scripts/linux-crash-backtrace.md) and paste `gdb-crash.txt`.
               macOS: the newest `Discord*.ips` from `~/Library/Logs/DiagnosticReports`.
               Windows: whatever the crash showed, if anything.
           render: text

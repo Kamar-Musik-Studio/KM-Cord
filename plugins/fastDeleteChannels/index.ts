@@ -43,7 +43,7 @@ const settings = definePluginSettings({
 
 const cleanups: (() => void)[] = [];
 
-function handleDeleteContext(event: Equicord.UiClickEvent): void {
+function handleDeleteContext(event: KMCord.UiClickEvent): void {
     const channelId = event.channelId;
     if (!channelId) {
         showToast?.("FastDeleteChannels: no channel in context", "warning");
@@ -85,7 +85,7 @@ definePlugin({
             id: "vc-fast-delete-channel",
             label: "Fast Delete Channel",
             danger: true,
-            render: ({ channelId }: Equicord.ContextMenuContext) => {
+            render: ({ channelId }: KMCord.ContextMenuContext) => {
                 const ch = channelId ? ChannelStore.getChannel(channelId) : undefined;
                 return ch?.guild_id && PermissionStore.can(PermissionsBits.MANAGE_CHANNELS, ch) ? {} : null;
             },

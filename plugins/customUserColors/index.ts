@@ -3,12 +3,12 @@ import * as DataStore from "@api/DataStore";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, UserStore } from "@api/Stores";
 import { readClipboard } from "@utils/clipboard";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { confirmAction } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
-const DATASTORE_KEY = "equicord-customcolors";
+const DATASTORE_KEY = "kmcord-customcolors";
 const LEGACY_STORE_KEY = "CustomUserColors_colors";
 
 let colors: Record<string, string> = {};
@@ -86,7 +86,7 @@ definePlugin({
     name: "CustomUserColors",
     description: "Lets you add a custom color to any user, anywhere! Highly recommend to use with typingTweaks and roleColorEverywhere",
     tags: ["Appearance", "Customisation", "Chat"],
-    authors: [EquicordDevs.mochienya],
+    authors: [KMCordDevs.mochienya],
     settings,
 
     async start() {

@@ -19,11 +19,11 @@ jobs:
             matrix:
                 include:
                     - os: windows-latest
-                      lib: equicord.dll
+                      lib: kmcord.dll
                     - os: ubuntu-latest
-                      lib: libequicord.so
+                      lib: libkmcord.so
                     - os: macos-latest
-                      lib: libequicord.dylib
+                      lib: libkmcord.dylib
 
         steps:
             - name: Checkout repository
@@ -50,7 +50,7 @@ jobs:
               run: pnpm --dir plugins run bundle
 
             - name: Build
-              run: cargo build --release --locked -p equicord-loader
+              run: cargo build --release --locked -p kmcord-loader
 
             - name: Upload library
               uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

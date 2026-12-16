@@ -2,7 +2,7 @@ import { addContextMenuItem } from "@api/ContextMenu";
 import { sendGatewayPayload } from "@api/Gateway";
 import { definePluginSettings } from "@api/Settings";
 import { RelationshipStore, UserStore, VoiceStateStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 interface FollowedUser {
@@ -35,7 +35,7 @@ definePlugin({
     name: "FollowVoiceUser",
     description: "Follow a friend in voice chat.",
     tags: ["Voice"],
-    authors: [EquicordDevs.TheArmagan],
+    authors: [KMCordDevs.TheArmagan],
     settings,
 
     start() {

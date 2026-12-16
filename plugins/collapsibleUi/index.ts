@@ -4,7 +4,7 @@ import { addHeaderBarButton, updateHeaderBarButton } from "@api/HeaderBar";
 import { definePluginSettings } from "@api/Settings";
 import { registerStyle } from "@api/Styles";
 import { addSurfacePropsProvider, notifySurfaceClassesChanged } from "@api/SurfaceClasses";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const PANEL_ORDER = [
@@ -29,7 +29,7 @@ let removeStyle: (() => void) | null = null;
 let removeSurfaceProviders: Array<() => void> = [];
 let syncTimer: ReturnType<typeof setTimeout> | undefined;
 
-let viewport: Equicord.SurfaceElement | null = null;
+let viewport: KMCord.SurfaceElement | null = null;
 let drag: {
     offsetX: number;
     offsetY: number;
@@ -60,7 +60,7 @@ function endDrag(): void {
     notifySurfaceClassesChanged("userArea");
 }
 
-function startDrag(event: Equicord.SurfacePointerEvent): void {
+function startDrag(event: KMCord.SurfacePointerEvent): void {
     if (event.button !== 0) return;
     for (const node of event.composedPath()) {
         if (node.id === event.currentTarget.id) break;
@@ -83,7 +83,7 @@ function startDrag(event: Equicord.SurfacePointerEvent): void {
     notifySurfaceClassesChanged("userArea");
 }
 
-function moveDrag(event: Equicord.SurfacePointerEvent): void {
+function moveDrag(event: KMCord.SurfacePointerEvent): void {
     if (!drag) return;
     if (!(event.buttons & 1) || !settings.store.detachUserArea || settings.store.userAreaCollapsed) {
         endDrag();
@@ -105,7 +105,7 @@ function moveDrag(event: Equicord.SurfacePointerEvent): void {
     savePositionTimer = setTimeout(persistPosition, 160);
 }
 
-function panelInteraction(surface: Equicord.SurfaceId, dependent: Equicord.SurfaceId[] = []) {
+function panelInteraction(surface: KMCord.SurfaceId, dependent: KMCord.SurfaceId[] = []) {
     let hovered = false;
     let focused = false;
     const update = (nextHover: boolean, nextFocus: boolean) => {
@@ -118,7 +118,7 @@ function panelInteraction(surface: Equicord.SurfaceId, dependent: Equicord.Surfa
         }
     };
     const reset = () => update(false, false);
-    const props: Equicord.SurfaceProvidedProps = {
+    const props: KMCord.SurfaceProvidedProps = {
         ref: element => { if (!element) reset(); },
         onMouseDownCapture: () => update(hovered, false),
         onMouseEnterCapture: () => update(true, focused),
@@ -140,7 +140,7 @@ const interactions = {
     userArea: panelInteraction("userArea", ["sidebar", "guildBar"]),
 };
 
-function sidebarProps(): Equicord.SurfaceProvidedProps {
+function sidebarProps(): KMCord.SurfaceProvidedProps {
     if (!settings.store.channelListCollapsed) return {};
     return {
         "data-vc-collapsible-ui-enabled": "",
@@ -152,7 +152,7 @@ function sidebarProps(): Equicord.SurfaceProvidedProps {
     };
 }
 
-function surfaceProps(panel: typeof nativePanels[number]): Equicord.SurfaceProvidedProps | undefined {
+function surfaceProps(panel: typeof nativePanels[number]): KMCord.SurfaceProvidedProps | undefined {
     const store = settings.store;
     if (store[panel.key]) {
         const surface = panel.id;
@@ -446,9 +446,9 @@ definePlugin({
     name: "CollapsibleUI",
     description: "Native collapsible channel, member, chat button, and user area surfaces.",
     tags: ["Appearance", "Customisation", "Chat", "Servers"],
-    authors: [EquicordDevs.benjii],
+    authors: [KMCordDevs.benjii],
     settings,
-    gateway: { "equicord:collapsible-ui-drag-release": endDrag },
+    gateway: { "kmcord:collapsible-ui-drag-release": endDrag },
 
     start() {
         started = true;
@@ -460,7 +460,7 @@ definePlugin({
         );
         removeSurfaceProviders.push(
             addSurfacePropsProvider("base", () => {
-                const props: Equicord.SurfaceProvidedProps = {};
+                const props: KMCord.SurfaceProvidedProps = {};
                 if (settings.store.detachUserArea && !settings.store.userAreaCollapsed) {
                     props.ref = element => { viewport = element; };
                     if (drag) {

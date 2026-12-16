@@ -2,7 +2,7 @@ import { ApplicationCommandInputType, ApplicationCommandOptionType, findOption, 
 import { addMessageAccessoryButton } from "@api/MessageAccessories";
 import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { openExternal } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -168,10 +168,10 @@ function attachAccessory(messageId: string, results: SongLinkResult[]) {
     if (!deduped.length) return;
 
     const urlMap = new Map<string, string>();
-    const cards: Equicord.UiNode[] = [];
+    const cards: KMCord.UiNode[] = [];
 
     deduped.forEach((item, idx) => {
-        const buttons: Equicord.UiNode[] = [];
+        const buttons: KMCord.UiNode[] = [];
         for (const [serviceKey, link] of Object.entries(item.links)) {
             if (cfg[serviceKey]?.enabled === false) continue;
             const provider = PROVIDERS[serviceKey];
@@ -238,7 +238,7 @@ function attachAccessory(messageId: string, results: SongLinkResult[]) {
     const primaryTitle = first.title
         ? `${first.title}${first.artist ? ` - ${first.artist}` : ""}`
         : "SongLink";
-    const node: Equicord.UiNode = cards.length === 1
+    const node: KMCord.UiNode = cards.length === 1
         ? cards[0]
         : { type: "stack", gap: 6, children: cards };
 
@@ -300,12 +300,12 @@ const settings = definePluginSettings({
     },
     servicesComponent: {
         type: OptionType.COMPONENT,
-        render: (): Equicord.UiNode => {
+        render: (): KMCord.UiNode => {
             const cfg = getServices();
-            const cards: Equicord.UiNode[] = [];
+            const cards: KMCord.UiNode[] = [];
             for (const [key, info] of Object.entries(PROVIDERS)) {
                 const cur = cfg[key] ?? { enabled: true, openInNative: Boolean(info.native) };
-                const switches: Equicord.UiNode[] = [
+                const switches: KMCord.UiNode[] = [
                     {
                         type: "switch",
                         id: `sl-${key}-visible`,
@@ -357,7 +357,7 @@ const settings = definePluginSettings({
 definePlugin({
     name: "SongLink",
     description: "Adds streaming service buttons below song links",
-    authors: [Devs.nin0dev, EquicordDevs.NassCT],
+    authors: [Devs.nin0dev, KMCordDevs.NassCT],
     tags: ["Media", "Utility"],
     settings,
 

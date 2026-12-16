@@ -1,7 +1,7 @@
 import * as DataStore from "@api/DataStore";
 import { definePluginSettings } from "@api/Settings";
 import { registerStyle } from "@api/Styles";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const STORE_KEY = "SortFriendRequests_receivedAt";
@@ -50,7 +50,7 @@ definePlugin({
     name: "SortFriends",
     description: "Sorts friend requests by date of receipt",
     tags: ["Friends", "Organisation"],
-    authors: [Devs.Megu, EquicordDevs.CallMeGii],
+    authors: [Devs.Megu, KMCordDevs.CallMeGii],
     isVencord: true,
     isModified: true,
     settings,

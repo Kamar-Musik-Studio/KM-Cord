@@ -6,7 +6,7 @@ import { Devs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
-const BLOCKED_GIF_URL = "https://equicord.org/assets/plugins/stickerBlocker/blocked.gif";
+const BLOCKED_GIF_URL = "https://github.com/Kamar-Musik-Studio/assets/plugins/stickerBlocker/blocked.gif";
 const MAX_ACCESSORIES = 50;
 
 const settings = definePluginSettings({
@@ -73,7 +73,7 @@ function attachUnblockButtons(messageId: string, removed: { id: string; name?: s
         accessoryDisposers.delete(oldest);
     }
 
-    const buttons: Equicord.UiNode[] = removed.map(s => ({
+    const buttons: KMCord.UiNode[] = removed.map(s => ({
         type: "button",
         id: `unblock-${s.id}`,
         label: settings.store.showMessage ? "Unblock" : `Unblock ${s.name ?? s.id}`,

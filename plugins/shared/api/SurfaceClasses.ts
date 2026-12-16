@@ -1,4 +1,4 @@
-export const isSurfaceAvailable = equicord.SurfaceClasses.isAvailable.bind(equicord.SurfaceClasses);
-export const addSurfacePropsProvider = equicord.SurfaceClasses.addSurfacePropsProvider.bind(equicord.SurfaceClasses);
-export const notifySurfaceClassesChanged = equicord.SurfaceClasses.notifySurfaceClassesChanged.bind(equicord.SurfaceClasses);
-export const getSurfaceData = equicord.SurfaceClasses.getSurfaceData.bind(equicord.SurfaceClasses);
+export const isSurfaceAvailable = kmcord.SurfaceClasses.isAvailable.bind(kmcord.SurfaceClasses);
+export const addSurfacePropsProvider = kmcord.SurfaceClasses.addSurfacePropsProvider.bind(kmcord.SurfaceClasses);
+export const notifySurfaceClassesChanged = kmcord.SurfaceClasses.notifySurfaceClassesChanged.bind(kmcord.SurfaceClasses);
+export const getSurfaceData = kmcord.SurfaceClasses.getSurfaceData.bind(kmcord.SurfaceClasses);

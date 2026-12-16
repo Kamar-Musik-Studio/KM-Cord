@@ -152,10 +152,10 @@ function collectActivityCandidates(): IgnoredActivity[] {
 }
 
 function openActivityPickerModal(): void {
-    const buildBody = (): Equicord.UiNode => {
+    const buildBody = (): KMCord.UiNode => {
         const candidates = collectActivityCandidates();
         const ignoredIds = new Set(getIgnoredActivities().map(a => a.id));
-        const children: Equicord.UiNode[] = candidates.length > 0
+        const children: KMCord.UiNode[] = candidates.length > 0
             ? candidates.map(act => {
                 const isIgnored = ignoredIds.has(act.id);
                 return {
@@ -236,7 +236,7 @@ const settings = definePluginSettings({
     importCustomRPC: {
         type: OptionType.COMPONENT,
         description: "Import the application id of the CustomRPC plugin to the filter list",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "stack",
                 gap: 6,
@@ -280,9 +280,9 @@ const settings = definePluginSettings({
     idsList: {
         type: OptionType.COMPONENT,
         description: "Comma separated list of activity IDs to filter",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const ignored = getIgnoredActivities();
-            const children: Equicord.UiNode[] = [
+            const children: KMCord.UiNode[] = [
                 {
                     type: "heading",
                     title: "Filter List",

@@ -1,5 +1,5 @@
 import { definePluginSettings, migratePluginSettings } from "@api/Settings";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -62,6 +62,6 @@ definePlugin({
     name: "GifMaker",
     description: "Create and caption GIFs from any media in chat or the GIF picker.",
     tags: ["Emotes", "Media"],
-    authors: [EquicordDevs.Leon135, EquicordDevs.benjii],
+    authors: [KMCordDevs.Leon135, KMCordDevs.benjii],
     settings,
 });

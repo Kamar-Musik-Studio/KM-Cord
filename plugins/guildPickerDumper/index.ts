@@ -1,7 +1,7 @@
 import { addContextMenuItem } from "@api/ContextMenu";
 import { RestAPI } from "@api/RestAPI";
 import { ChannelStore, GuildStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { downloadToDownloads } from "@utils/native";
 import definePlugin from "@utils/types";
 
@@ -108,11 +108,11 @@ definePlugin({
     name: "GuildPickerDumper",
     description: "Context menu to dump and download a server's emojis and stickers.",
     tags: ["Emotes", "Servers", "Utility"],
-    authors: [EquicordDevs.Cortex, Devs.Samwich, EquicordDevs.Synth, Devs.thororen],
+    authors: [KMCordDevs.Cortex, Devs.Samwich, KMCordDevs.Synth, Devs.thororen],
 
     start() {
         active = true;
-        const dumpFromEvent = (kind: "emojis" | "stickers") => async (event: Equicord.UiClickEvent) => {
+        const dumpFromEvent = (kind: "emojis" | "stickers") => async (event: KMCord.UiClickEvent) => {
             const guildId = event.guildId || (event.channelId ? ChannelStore.getChannel(event.channelId)?.guild_id : undefined) || "";
             if (!guildId) return;
             const assets = await resolveGuildAssets(guildId, kind, true);

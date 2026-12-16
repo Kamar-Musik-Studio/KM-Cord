@@ -3,7 +3,7 @@ import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
 import { ChannelStore, UserStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { getDebugInfo } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -207,7 +207,7 @@ async function sendChannelText(channelId: string, content: string): Promise<void
     });
 }
 
-const kaomojiCommands: Equicord.SlashCommand[] = Object.entries(kaomoji)
+const kaomojiCommands: KMCord.SlashCommand[] = Object.entries(kaomoji)
     .filter(([name]) => name !== "shrug")
     .map(([name, face]) => ({
     name,
@@ -219,7 +219,7 @@ const kaomojiCommands: Equicord.SlashCommand[] = Object.entries(kaomoji)
     },
 }));
 
-const coreCommands: Equicord.SlashCommand[] = [
+const coreCommands: KMCord.SlashCommand[] = [
     {
         name: "systeminfo",
         description: "Shows system information",
@@ -231,7 +231,7 @@ const coreCommands: Equicord.SlashCommand[] = [
             }
             const info = [
                 `> **Platform**: ${dbg.os} (${dbg.arch})`,
-                `> **Client**: Equicord ${dbg.equicordVersion} (${dbg.gitHash})`,
+                `> **Client**: KM-Cord ${dbg.kmcordVersion} (${dbg.gitHash})`,
                 `> **Plugins**: ${dbg.enabledCount}/${dbg.totalPlugins} enabled`,
                 `> **Commands**: ${dbg.commandCount}`,
             ].join("\n");
@@ -623,7 +623,7 @@ const coreCommands: Equicord.SlashCommand[] = [
 definePlugin({
     name: "MoreCommands",
     description: "Adds various fun and useful commands",
-    authors: [Devs.Arjix, Devs.amy, Devs.Samu, EquicordDevs.zyqunix, EquicordDevs.ShadyGoat, Devs.thororen, Devs.Korbo, Devs.nyx, Devs.Samwich, EquicordDevs.Fafa, Devs.JacobTm, EquicordDevs.voidbbg],
+    authors: [Devs.Arjix, Devs.amy, Devs.Samu, KMCordDevs.zyqunix, KMCordDevs.ShadyGoat, Devs.thororen, Devs.Korbo, Devs.nyx, Devs.Samwich, KMCordDevs.Fafa, Devs.JacobTm, KMCordDevs.voidbbg],
     tags: ["Commands", "Fun", "Shortcuts"],
     settings,
     commands: [...coreCommands, ...kaomojiCommands],

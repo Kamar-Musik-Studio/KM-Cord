@@ -1,6 +1,6 @@
 import { addMessageAccessoryButton } from "@api/MessageAccessories";
 import { copyToClipboard } from "@utils/clipboard";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { confirmAction } from "@utils/modal";
 import { openExternal, showToast } from "@utils/native";
 import definePlugin from "@utils/types";
@@ -158,7 +158,7 @@ definePlugin({
     name: "ZipPreview",
     description: "Previews ZIP contents inside file attachments.",
     tags: ["Chat", "Utility"],
-    authors: [EquicordDevs.justjxke],
+    authors: [KMCordDevs.justjxke],
 
     start() {
         running = true;

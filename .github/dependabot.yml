@@ -5,8 +5,8 @@ updates:
     - package-ecosystem: cargo
       directories:
           - /
-          - /tools/equicord-devkit
-          - /tools/equicord-images
+          - /tools/kmcord-devkit
+          - /tools/kmcord-images
       target-branch: dev
       schedule:
           interval: weekly

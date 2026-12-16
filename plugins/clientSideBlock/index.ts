@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, RelationshipStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -219,7 +219,7 @@ function handleMessageEvent(msg: Record<string, any>) {
 definePlugin({
     name: "ClientSideBlock",
     description: "Allows you to locally hide almost all content from any user",
-    authors: [Devs.Samwich, EquicordDevs.KamiRu],
+    authors: [Devs.Samwich, KMCordDevs.KamiRu],
     tags: ["Utility"],
     settings,
 

@@ -1,5 +1,5 @@
-export const addMessageDecoration = equicord.ui.messageDecorations.add.bind(equicord.ui.messageDecorations);
-export const updateMessageDecoration = equicord.ui.messageDecorations.update.bind(equicord.ui.messageDecorations);
-export const removeMessageDecoration = equicord.ui.messageDecorations.remove.bind(equicord.ui.messageDecorations);
-export const listMessageDecorations = equicord.ui.messageDecorations.list.bind(equicord.ui.messageDecorations);
-export const openMessageDecorationMenu = equicord.ui.messageDecorations.openMenu.bind(equicord.ui.messageDecorations);
+export const addMessageDecoration = kmcord.ui.messageDecorations.add.bind(kmcord.ui.messageDecorations);
+export const updateMessageDecoration = kmcord.ui.messageDecorations.update.bind(kmcord.ui.messageDecorations);
+export const removeMessageDecoration = kmcord.ui.messageDecorations.remove.bind(kmcord.ui.messageDecorations);
+export const listMessageDecorations = kmcord.ui.messageDecorations.list.bind(kmcord.ui.messageDecorations);
+export const openMessageDecorationMenu = kmcord.ui.messageDecorations.openMenu.bind(kmcord.ui.messageDecorations);

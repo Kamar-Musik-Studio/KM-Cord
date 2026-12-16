@@ -6,7 +6,7 @@ const settings = definePluginSettings({
     title1: {
         type: OptionType.COMPONENT,
         description: "",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return { type: "heading", title: "Appearance" };
         },
     },
@@ -18,7 +18,7 @@ const settings = definePluginSettings({
     title2: {
         type: OptionType.COMPONENT,
         description: "",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return { type: "heading", title: "Settings to show" };
         },
     },
@@ -50,7 +50,7 @@ const settings = definePluginSettings({
     title3: {
         type: OptionType.COMPONENT,
         description: "",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return { type: "heading", title: "Headers to show" };
         },
     },

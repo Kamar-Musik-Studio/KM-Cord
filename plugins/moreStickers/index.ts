@@ -1,7 +1,7 @@
 import { pickJson, saveJson } from "@api/Files";
 import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -252,7 +252,7 @@ const settings = definePluginSettings({
     packs: {
         type: OptionType.COMPONENT,
         description: "Packs",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const installed = packs();
             const selected = installed.find(pack => pack.id === selectedPack) ?? installed[0];
             return {
@@ -339,12 +339,12 @@ const settings = definePluginSettings({
                                 variant: "danger",
                                 action: `remove:${selected.id}`,
                             },
-                        ] as Equicord.UiNode[]
+                        ] as KMCord.UiNode[]
                         : [{
                             type: "text",
                             text: "No LINE sticker or emoji packs installed yet.",
                             color: "muted",
-                        }] as Equicord.UiNode[]),
+                        }] as KMCord.UiNode[]),
                 ],
             };
         },
@@ -374,7 +374,7 @@ definePlugin({
     name: "MoreStickers",
     description: "Adds sticker packs from other social media platforms. (e.g. LINE)",
     tags: ["Chat", "Emotes", "Media"],
-    authors: [EquicordDevs.Leko, Devs.Arjix],
+    authors: [KMCordDevs.Leko, Devs.Arjix],
     settings,
 
     start() {

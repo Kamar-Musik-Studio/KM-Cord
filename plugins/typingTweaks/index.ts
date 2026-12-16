@@ -1,5 +1,5 @@
 import { definePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -30,7 +30,7 @@ definePlugin({
     name: "TypingTweaks",
     description: "Show avatars and role colours in the typing indicator",
     tags: ["Appearance", "Customisation"],
-    authors: [Devs.zt, Devs.sadan, EquicordDevs.MrDiamond],
+    authors: [Devs.zt, Devs.sadan, KMCordDevs.MrDiamond],
     isVencord: true,
     isModified: true,
     settings,

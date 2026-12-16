@@ -60,13 +60,13 @@ async function checkForNewPlugins(): Promise<void> {
 
     if (newlyDiscovered.length > 0) {
         const mergedKnown = Array.from(new Set([...saved, ...current])).sort((a, b) => a.localeCompare(b));
-        const buildBody = (): Equicord.UiNode => ({
+        const buildBody = (): KMCord.UiNode => ({
             type: "stack",
             gap: 8,
             children: [
                 { type: "text", text: "New plugins have been added since your last visit. Enable any you'd like or continue to dismiss.", color: "muted" },
-                { type: "notice", color: "info", text: "Equicord is Open Source Software. If you enjoy using it, consider supporting us at https://github.com/sponsors/thororen1234." },
-                ...newlyDiscovered.map((name): Equicord.UiNode => {
+                { type: "notice", color: "info", text: "KM-Cord is Open Source Software. If you enjoy using it, consider supporting us at https://github.com/sponsors/thororen1234." },
+                ...newlyDiscovered.map((name): KMCord.UiNode => {
                     const enabled = Boolean(Settings.plugins[name]?.enabled);
                     return {
                         type: "row",
@@ -112,7 +112,7 @@ async function checkForNewPlugins(): Promise<void> {
 
 definePlugin({
     name: "NewPluginsManager",
-    description: "Utility that notifies you when new plugins are added to Equicord",
+    description: "Utility that notifies you when new plugins are added to KM-Cord",
     tags: ["Utility"],
     authors: [Devs.Sqaaakoi],
     enabledByDefault: true,

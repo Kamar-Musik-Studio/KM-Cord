@@ -75,9 +75,9 @@ function describe(guildId: string, includeVoice = settings.store.voiceActivity):
     return `${formatCount(online)} online · ${formatCount(total)} members${voiceText}`;
 }
 
-function buildGuildMemberListMeta(guildId: string): Omit<Equicord.UiSlotMeta, "onClick"> {
+function buildGuildMemberListMeta(guildId: string): Omit<KMCord.UiSlotMeta, "onClick"> {
     const { online, total, voice } = getCounts(guildId);
-    const children: Equicord.UiNode[] = [
+    const children: KMCord.UiNode[] = [
         { type: "notice", icon: ICON, text: `${formatCount(online)} online` },
         { type: "text", text: `${formatCount(total)} total`, color: "muted" },
     ];

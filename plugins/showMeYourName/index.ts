@@ -3,7 +3,7 @@ import * as DataStore from "@api/DataStore";
 import { definePluginSettings } from "@api/Settings";
 import { RelationshipStore, UserStore } from "@api/Stores";
 import { getUserSetting } from "@api/UserSettings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { openModal } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -441,7 +441,7 @@ async function saveCustomNickname(userId: string, nickname: string): Promise<voi
 definePlugin({
     name: "ShowMeYourName",
     description: "Display any permutation of custom nicknames, friend nicknames, server nicknames, display names, and usernames in chat.",
-    authors: [EquicordDevs.Etorix, Devs.Rini, Devs.TheKodeToad, Devs.sadan, Devs.prism, EquicordDevs.penguinwokrs],
+    authors: [KMCordDevs.Etorix, Devs.Rini, Devs.TheKodeToad, Devs.sadan, Devs.prism, KMCordDevs.penguinwokrs],
     isVencord: true,
     isModified: true,
     tags: ["Appearance", "Customisation"],
@@ -470,7 +470,7 @@ definePlugin({
                 const user = UserStore.getUser(userId);
                 const label = user?.global_name || user?.username || userId;
                 let draft = existing ?? "";
-                const buildBody = (): Equicord.UiNode => ({
+                const buildBody = (): KMCord.UiNode => ({
                     type: "input",
                     id: "smyn-nickname",
                     value: draft,

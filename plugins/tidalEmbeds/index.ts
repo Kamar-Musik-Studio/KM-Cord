@@ -1,7 +1,7 @@
 import { addMessageAccessoryButton } from "@api/MessageAccessories";
 import { updateMessage } from "@api/MessageUpdater";
 import { MessageStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { openExternal } from "@utils/native";
 import definePlugin from "@utils/types";
 
@@ -187,7 +187,7 @@ function handleMessage(msg: Record<string, any>) {
 definePlugin({
     name: "TidalEmbeds",
     description: "Embeds TIDAL songs to make them playable in Discord.",
-    authors: [EquicordDevs.vmohammad],
+    authors: [KMCordDevs.vmohammad],
     tags: ["Appearance", "Chat", "Media"],
 
     start() {

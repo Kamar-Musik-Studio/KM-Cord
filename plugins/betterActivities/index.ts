@@ -37,7 +37,7 @@ const settings = definePluginSettings({
     divider: {
         type: OptionType.COMPONENT,
         description: "",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return { type: "divider" };
         },
     },

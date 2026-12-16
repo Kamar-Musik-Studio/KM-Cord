@@ -23,10 +23,10 @@ const settings = definePluginSettings({
         description: "Where to show the game activity toggle button",
         options: [
             { label: "Next to Mute/Deafen", value: "PANEL", default: true },
-            { label: "Equicord Toolbox", value: "TOOLBOX" },
+            { label: "KM-Cord Toolbox", value: "TOOLBOX" },
         ],
         onChange: registerButton,
-        hidden: () => !Settings.plugins.EquicordToolbox?.enabled,
+        hidden: () => !Settings.plugins.KMCordToolbox?.enabled,
     },
 });
 
@@ -62,7 +62,7 @@ function buttonState() {
     return {
         icon: settings.store.oldIcon
             ? "icons/Joystick.svg"
-            : showGameActivity ? "equicord/user-area/game-controller.svg" : "equicord/user-area/game-controller-slash.svg",
+            : showGameActivity ? "kmcord/user-area/game-controller.svg" : "kmcord/user-area/game-controller-slash.svg",
         tooltip: showGameActivity ? "Disable Game Activity" : "Enable Game Activity",
         slash: settings.store.oldIcon && !showGameActivity,
         contextMenu: true,
@@ -82,7 +82,7 @@ async function loadSpotifyAccounts(): Promise<void> {
     } catch {}
 }
 
-function spotifyMenu(): Equicord.UiMenuItem[] {
+function spotifyMenu(): KMCord.UiMenuItem[] {
     return spotifyAccounts.map(account => {
         const checked = spotifyOverrides.get(account.id) ?? Boolean(account.show_activity);
         return {

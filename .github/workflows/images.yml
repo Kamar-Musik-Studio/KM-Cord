@@ -7,8 +7,8 @@ on:
         branches:
             - dev
         paths:
-            - crates/equicord-loader/**
-            - tools/equicord-images/**
+            - crates/kmcord-loader/**
+            - tools/kmcord-images/**
             - .github/workflows/images.yml
 permissions:
     contents: read
@@ -29,16 +29,16 @@ jobs:
             - name: Check for the manifest address
               id: check
               env:
-                  EQUICORD_IMAGES_MANIFEST_URL: ${{ secrets.EQUICORD_IMAGES_MANIFEST_URL }}
+                  KMCORD_IMAGES_MANIFEST_URL: ${{ secrets.KMCORD_IMAGES_MANIFEST_URL }}
                   REPOSITORY: ${{ github.repository }}
               run: |
-                  if [ -n "$EQUICORD_IMAGES_MANIFEST_URL" ]; then
+                  if [ -n "$KMCORD_IMAGES_MANIFEST_URL" ]; then
                       echo "present=true" >> "$GITHUB_OUTPUT"
-                  elif [ "$REPOSITORY" = "Equicord/Equicord-2" ]; then
-                      echo "::error::The EQUICORD_IMAGES_MANIFEST_URL secret is missing, so the newest images cannot be checked."
+                  elif [ "$REPOSITORY" = "Kamar-Musik-Studio/KM-Cord" ]; then
+                      echo "::error::The KMCORD_IMAGES_MANIFEST_URL secret is missing, so the newest images cannot be checked."
                       exit 1
                   else
-                      echo "There is no EQUICORD_IMAGES_MANIFEST_URL secret here, so the newest images are not checked."
+                      echo "There is no KMCORD_IMAGES_MANIFEST_URL secret here, so the newest images are not checked."
                       echo "present=false" >> "$GITHUB_OUTPUT"
                   fi
 
@@ -59,16 +59,16 @@ jobs:
                   persist-credentials: false
 
             - name: Build the images tool
-              working-directory: tools/equicord-images
+              working-directory: tools/kmcord-images
               run: cargo build --release --locked
 
             - name: List the newest build of each of the last four days
               id: list
-              working-directory: tools/equicord-images
+              working-directory: tools/kmcord-images
               env:
-                  EQUICORD_IMAGES_MANIFEST_URL: ${{ secrets.EQUICORD_IMAGES_MANIFEST_URL }}
+                  KMCORD_IMAGES_MANIFEST_URL: ${{ secrets.KMCORD_IMAGES_MANIFEST_URL }}
               run: |
-                  ./target/release/equicord-images --list --builds 4 > versions.txt
+                  ./target/release/kmcord-images --list --builds 4 > versions.txt
                   echo "versions=$(jq -Rnc '[inputs]' versions.txt)" >> "$GITHUB_OUTPUT"
 
     Images:
@@ -107,17 +107,17 @@ jobs:
               run: pnpm --dir plugins run bundle
 
             - name: Test the images tool
-              working-directory: tools/equicord-images
+              working-directory: tools/kmcord-images
               run: cargo test --locked
 
             - name: Build the images tool
-              working-directory: tools/equicord-images
+              working-directory: tools/kmcord-images
               run: cargo build --release --locked
 
             - name: Fetch the images and run the locator tests
-              working-directory: tools/equicord-images
+              working-directory: tools/kmcord-images
               env:
-                  EQUICORD_IMAGES_MANIFEST_URL: ${{ secrets.EQUICORD_IMAGES_MANIFEST_URL }}
-                  EQUICORD_IMAGES_VERSION: ${{ matrix.version }}
-                  EQUICORD_SURVEY_PINS: "1"
-              run: ./target/release/equicord-images
+                  KMCORD_IMAGES_MANIFEST_URL: ${{ secrets.KMCORD_IMAGES_MANIFEST_URL }}
+                  KMCORD_IMAGES_VERSION: ${{ matrix.version }}
+                  KMCORD_SURVEY_PINS: "1"
+              run: ./target/release/kmcord-images

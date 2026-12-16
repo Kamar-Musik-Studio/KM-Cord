@@ -1,1 +1,1 @@
-export const { log } = equicord;
+export const { log } = kmcord;

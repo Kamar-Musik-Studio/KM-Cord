@@ -1,7 +1,7 @@
 import { addContextMenuItem } from "@api/ContextMenu";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, UserStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -70,7 +70,7 @@ function isUserDmChannel(channel: Record<string, any> | undefined, userId: strin
     );
 }
 
-function dmChannelOrUser(event: Pick<Equicord.UiClickEvent, "target" | "channelId" | "userId">, navId?: "user-context" | "gdm-context"): string | undefined {
+function dmChannelOrUser(event: Pick<KMCord.UiClickEvent, "target" | "channelId" | "userId">, navId?: "user-context" | "gdm-context"): string | undefined {
     const isUserContext = navId === "user-context" || event.target === "user-context";
     if (isUserContext) {
         if (!event.userId) return undefined;
@@ -97,7 +97,7 @@ function dmChannelOrUser(event: Pick<Equicord.UiClickEvent, "target" | "channelI
 definePlugin({
     name: "IgnoreCalls",
     description: "Allows you to ignore calls from specific users or dm groups.",
-    authors: [EquicordDevs.TheArmagan, Devs.thororen],
+    authors: [KMCordDevs.TheArmagan, Devs.thororen],
     tags: ["Voice"],
     settings,
 

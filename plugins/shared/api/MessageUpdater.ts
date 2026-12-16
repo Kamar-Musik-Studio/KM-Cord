@@ -1,1 +1,1 @@
-export const updateMessage = equicord.messages.updateMessage.bind(equicord.messages);
+export const updateMessage = kmcord.messages.updateMessage.bind(kmcord.messages);

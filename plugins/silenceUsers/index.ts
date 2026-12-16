@@ -1,5 +1,5 @@
 import { definePluginSettings } from "@api/Settings";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -42,7 +42,7 @@ function silenceNotification(event: Record<string, any>) {
 definePlugin({
     name: "SilenceUsers",
     description: "Silences @mention pings and server badge counts from specific users. Regular messages and DMs are untouched.",
-    authors: [EquicordDevs.dka],
+    authors: [KMCordDevs.dka],
     tags: ["Notifications"],
     settings,
     stop() {

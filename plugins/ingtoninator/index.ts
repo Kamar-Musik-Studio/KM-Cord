@@ -1,6 +1,6 @@
 import { addChatBarButton, updateChatBarButton } from "@api/ChatButtons";
 import { definePluginSettings } from "@api/Settings";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -52,7 +52,7 @@ function syncButton() {
 definePlugin({
     name: "Ingtoninator",
     description: "Suffixes 'ington' to a random word in your message",
-    authors: [EquicordDevs.zyqunix, EquicordDevs.BioTomateDE],
+    authors: [KMCordDevs.zyqunix, KMCordDevs.BioTomateDE],
     tags: ["Fun"],
     settings,
     start() {

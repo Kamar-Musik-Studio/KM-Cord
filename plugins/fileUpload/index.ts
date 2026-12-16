@@ -3,7 +3,7 @@ import { pickJson } from "@api/Files";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, PermissionStore } from "@api/Stores";
 import { copyToClipboard, readClipboard } from "@utils/clipboard";
-import { Devs, EquicordDevs, PermissionsBits } from "@utils/constants";
+import { Devs, KMCordDevs, PermissionsBits } from "@utils/constants";
 import { confirmAction } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -184,7 +184,7 @@ async function tryUploadUrlViaService(service: string, sourceUrl: string): Promi
         const payload: Record<string, string> = {};
         for (const [k, v] of Object.entries(cfg.Arguments || {})) payload[k] = resolveVal(v);
         const res = await fetch(toProxiedUrl(cfg.RequestURL!.trim()), {
-            method: (cfg.RequestMethod || "POST").toUpperCase() as Equicord.FetchInit["method"],
+            method: (cfg.RequestMethod || "POST").toUpperCase() as KMCord.FetchInit["method"],
             headers,
             body: JSON.stringify(payload),
         });
@@ -404,9 +404,9 @@ const settings = definePluginSettings({
     settingsComponent: {
         type: OptionType.COMPONENT,
         description: "Settings",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const svc = String(settings.store.serviceType || "catbox");
-            const serviceNodes: Equicord.UiNode[] = [];
+            const serviceNodes: KMCord.UiNode[] = [];
             if (svc === "zipline") {
                 serviceNodes.push(
                     { type: "input", id: "fu-url", value: String(settings.store.serviceUrl || ""), placeholder: "https://your-zipline-instance.com", action: "set-url" },
@@ -679,7 +679,7 @@ const settings = definePluginSettings({
 
 const cleanups: (() => void)[] = [];
 
-async function handleContextUpload(event: Equicord.UiClickEvent): Promise<void> {
+async function handleContextUpload(event: KMCord.UiClickEvent): Promise<void> {
     if (event.value && /^https:\/\/\S+$/i.test(event.value.trim())) {
         await uploadRemoteUrl(event.value.trim());
         return;
@@ -696,7 +696,7 @@ async function handleContextUpload(event: Equicord.UiClickEvent): Promise<void> 
     showToast?.("FileUpload: no media URL found in context.", "warning");
 }
 
-function handleChatButtonClick(event: Equicord.UiClickEvent): void {
+function handleChatButtonClick(event: KMCord.UiClickEvent): void {
     const channel = event.channelId ? ChannelStore.getChannel(event.channelId) : undefined;
     if (channel?.guild_id && !PermissionStore.can(PermissionsBits.SEND_MESSAGES, channel)) return;
     const clip = (readClipboard?.() || "").trim();
@@ -751,7 +751,7 @@ definePlugin({
     name: "FileUpload",
     description: "Upload files to hosting services like Zipline, Nest, S3, and WebDAV",
     tags: ["Media"],
-    authors: [Devs.creations, EquicordDevs.keircn, Devs.ScattrdBlade],
+    authors: [Devs.creations, KMCordDevs.keircn, Devs.ScattrdBlade],
     settings,
 
     start() {

@@ -3,7 +3,7 @@ import { addHeaderBarButton, updateHeaderBarButton } from "@api/HeaderBar";
 import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, MessageStore, PermissionStore, RelationshipStore, UserStore } from "@api/Stores";
-import { Devs, EquicordDevs, PermissionsBits } from "@utils/constants";
+import { Devs, KMCordDevs, PermissionsBits } from "@utils/constants";
 import { openExternal, showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -130,11 +130,11 @@ function getChannelTitle(channelId: string): string {
     return String(channel.name || "Chat");
 }
 
-function panel(): Equicord.UiNode | undefined {
+function panel(): KMCord.UiNode | undefined {
     if (!activeChannelId) return undefined;
     const name = getChannelTitle(activeChannelId);
     const isPopout = openPopoutChannelIds.has(activeChannelId);
-    const controls: Equicord.UiNode[] = [
+    const controls: KMCord.UiNode[] = [
         {
             type: "button",
             id: "open-sidebar-channel",
@@ -246,7 +246,7 @@ definePlugin({
     name: "SidebarChat",
     description: "Open a channel or DM as a sidebar or a popout.",
     tags: ["Appearance", "Chat", "Servers"],
-    authors: [Devs.Joona, EquicordDevs.justjxke],
+    authors: [Devs.Joona, KMCordDevs.justjxke],
     settings,
 
     start() {

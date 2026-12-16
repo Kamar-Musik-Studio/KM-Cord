@@ -2,7 +2,7 @@ import { sendGatewayPayload } from "@api/Gateway";
 import { connectWs } from "@api/LocalSocket";
 import { definePluginSettings } from "@api/Settings";
 import { PresenceStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { log } from "@utils/Logger";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -378,7 +378,7 @@ async function pollNavidrome(): Promise<Record<string, any> | null> {
 
     const salt = Math.random().toString(36).substring(2, 8);
     const token = md5Hex(password + salt);
-    const q = `u=${encodeURIComponent(username)}&t=${token}&s=${salt}&v=1.12.0&c=equicord-rpc&f=json`;
+    const q = `u=${encodeURIComponent(username)}&t=${token}&s=${salt}&v=1.12.0&c=kmcord-rpc&f=json`;
     const res = await fetch(`${baseUrl}/rest/getNowPlaying?${q}`);
     if (!res.ok) return null;
     const data = await res.json<any>();
@@ -434,7 +434,7 @@ async function pollNavidrome(): Promise<Record<string, any> | null> {
     if (albumArtMode === "instance" && track.coverArt) {
         const artSalt = Math.random().toString(36).substring(2, 8);
         const artToken = md5Hex(password + artSalt);
-        assets.large_image = `${baseUrl}/rest/getCoverArt?id=${encodeURIComponent(String(track.coverArt))}&u=${encodeURIComponent(username)}&t=${artToken}&s=${artSalt}&v=1.12.0&c=equicord-rpc`;
+        assets.large_image = `${baseUrl}/rest/getCoverArt?id=${encodeURIComponent(String(track.coverArt))}&u=${encodeURIComponent(username)}&t=${artToken}&s=${artSalt}&v=1.12.0&c=kmcord-rpc`;
     } else if (albumArtMode === "lastfm" && track.artist) {
         const apiKey = settings.store.nd_lastfmApiKey.trim() || "feff915bf5987580c9dc354d523dc6b9";
         const cacheKey = `${track.id}:${apiKey}`;
@@ -783,9 +783,9 @@ async function pollActiveService(notify: boolean): Promise<void> {
     if (notify) showToast?.("RichPresence: no active track from enabled services", "info");
 }
 
-function renderTabFields(tab: ServiceKey): Equicord.UiNode[] {
+function renderTabFields(tab: ServiceKey): KMCord.UiNode[] {
     const s = settings.store;
-    const textInput = (key: keyof typeof settings.store, label: string, placeholder: string): Equicord.UiNode => ({
+    const textInput = (key: keyof typeof settings.store, label: string, placeholder: string): KMCord.UiNode => ({
         type: "stack",
         gap: 4,
         children: [
@@ -793,7 +793,7 @@ function renderTabFields(tab: ServiceKey): Equicord.UiNode[] {
             { type: "input", id: `rpc-in-${String(key)}`, value: String(s[key] ?? ""), placeholder, action: `set:${String(key)}` },
         ],
     });
-    const toggle = (key: keyof typeof settings.store, label: string, description?: string): Equicord.UiNode => ({
+    const toggle = (key: keyof typeof settings.store, label: string, description?: string): KMCord.UiNode => ({
         type: "switch",
         id: `rpc-sw-${String(key)}`,
         label,
@@ -801,7 +801,7 @@ function renderTabFields(tab: ServiceKey): Equicord.UiNode[] {
         value: Boolean(s[key]),
         action: `bool:${String(key)}`,
     });
-    const select = (key: keyof typeof settings.store, label: string, options: ReadonlyArray<{ label: string; value: string; }>): Equicord.UiNode => ({
+    const select = (key: keyof typeof settings.store, label: string, options: ReadonlyArray<{ label: string; value: string; }>): KMCord.UiNode => ({
         type: "stack",
         gap: 4,
         children: [
@@ -809,7 +809,7 @@ function renderTabFields(tab: ServiceKey): Equicord.UiNode[] {
             { type: "select", id: `rpc-sel-${String(key)}`, value: String(s[key] ?? options[0]?.value ?? ""), options, action: `sel:${String(key)}` },
         ],
     });
-    const slider = (key: keyof typeof settings.store, label: string, markers: readonly number[]): Equicord.UiNode => ({
+    const slider = (key: keyof typeof settings.store, label: string, markers: readonly number[]): KMCord.UiNode => ({
         type: "stack",
         gap: 4,
         children: [
@@ -953,7 +953,7 @@ const settings = definePluginSettings({
     serviceSettings: {
         type: OptionType.COMPONENT,
         description: "Service configuration.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "stack",
                 gap: 8,
@@ -1171,7 +1171,7 @@ definePlugin({
     name: "RichPresence",
     description: "Unified rich presence hub for AudioBookShelf, osu!, stats.fm, Jellyfin, Plex, Navidrome, and Gensokyo Radio.",
     tags: ["Activity"],
-    authors: [EquicordDevs.vmohammad, Devs.AutumnVN, EquicordDevs.Crxa, Devs.SerStars, EquicordDevs.ZcraftElite, EquicordDevs.qouesm, Devs.RyanCaoDev, EquicordDevs.Prince527, Devs.creations, EquicordDevs.Star123451, EquicordDevs.dev0xz02],
+    authors: [KMCordDevs.vmohammad, Devs.AutumnVN, KMCordDevs.Crxa, Devs.SerStars, KMCordDevs.ZcraftElite, KMCordDevs.qouesm, Devs.RyanCaoDev, KMCordDevs.Prince527, Devs.creations, KMCordDevs.Star123451, KMCordDevs.dev0xz02],
     settings,
 
     start() {

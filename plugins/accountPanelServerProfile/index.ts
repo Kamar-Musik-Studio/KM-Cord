@@ -45,7 +45,7 @@ function openAccountProfile(me: Record<string, any>): void {
     showAlert(`Account Profile — ${displayName}`, lines.join("\n"));
 }
 
-async function openServerProfile(event: Equicord.UiClickEvent): Promise<void> {
+async function openServerProfile(event: KMCord.UiClickEvent): Promise<void> {
     const me = UserStore.getCurrentUser();
     const guildId = event.guildId || (event.channelId ? ChannelStore.getChannel(event.channelId)?.guild_id : undefined) || "";
     const guild = guildId ? GuildStore.getGuild(String(guildId)) : undefined;

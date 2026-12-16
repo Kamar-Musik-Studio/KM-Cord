@@ -153,7 +153,7 @@ const settings = definePluginSettings({
     sessionsManager: {
         type: OptionType.COMPONENT,
         description: "View active sessions with exact timestamps and assign custom device names.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const hasNew = Object.values(savedSessions).some(s => s.isNew);
             return {
                 type: "stack",
@@ -189,7 +189,7 @@ const settings = definePluginSettings({
                     },
                     ...(cachedSessions.length === 0
                         ? [{ type: "text" as const, text: "No sessions loaded yet. Click Refresh Sessions to inspect active devices.", color: "muted" as const }]
-                        : cachedSessions.map((s): Equicord.UiNode => {
+                        : cachedSessions.map((s): KMCord.UiNode => {
                             const saved = savedSessions[s.id_hash];
                             const customName = saved?.name ?? "";
                             const draft = editingNames[s.id_hash] ?? customName;

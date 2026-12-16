@@ -26,8 +26,8 @@ const AUDIO_URL_RE = /^https?:\/\/\S+\.(ogg|opus|mp3|wav|m4a|webm)(\?\S*)?$/i;
 const OGG_OPUS_URL_RE = /^https?:\/\/\S+\.(ogg|opus)(\?\S*)?$/i;
 
 let removeMenu: (() => void) | null = null;
-let previewPlayer: Equicord.AudioPlayer | null = null;
-let activePreviewModal: Equicord.CustomModalHandle | null = null;
+let previewPlayer: KMCord.AudioPlayer | null = null;
+let activePreviewModal: KMCord.CustomModalHandle | null = null;
 
 function stopPreview(): void {
     if (!previewPlayer) return;

@@ -2,7 +2,7 @@ import { addContextMenuItem } from "@api/ContextMenu";
 import { addMessagePopoverButton } from "@api/MessagePopover";
 import { RestAPI } from "@api/RestAPI";
 import { migratePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin from "@utils/types";
 import { getContextMessage } from "../viewRaw/messageContext";
@@ -66,10 +66,10 @@ definePlugin({
     name: "RepeatMessages",
     description: "Allows you to repeat messages quickly. If you hold shift while clicking the Repeat option, it will reply to the message.",
     tags: ["Chat"],
-    authors: [EquicordDevs.Tolgchu, Devs.thororen],
+    authors: [KMCordDevs.Tolgchu, Devs.thororen],
 
     start() {
-        const repeatTarget = async (event: Equicord.UiClickEvent) => {
+        const repeatTarget = async (event: KMCord.UiClickEvent) => {
             const channelId = event.channelId;
             if (!channelId) return;
             const target = await getContextMessage(event);

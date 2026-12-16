@@ -36,7 +36,7 @@ definePlugin({
     isVencord: true,
 
     start() {
-        const onDownloadClick = async (event: Equicord.UiClickEvent) => {
+        const onDownloadClick = async (event: KMCord.UiClickEvent) => {
             const msg = await getContextMessage(event);
             const att = voiceAttachment(msg);
             if (!att?.url || typeof att.url !== "string") {

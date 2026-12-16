@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import { UserStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -114,12 +114,12 @@ function containsBlockedKeywords(msg: Record<string, any>): boolean {
     return false;
 }
 
-function renderRegexHelper(): Equicord.UiNode | null {
+function renderRegexHelper(): KMCord.UiNode | null {
     if (!settings.store.useRegex) return null;
 
     const patterns = splitPatterns(settings.store.blockedWords);
     const flags = settings.store.caseSensitive ? "" : "i";
-    const children: Equicord.UiNode[] = [
+    const children: KMCord.UiNode[] = [
         { type: "heading", title: "Regex Helper", description: "Test your regular expressions against a sample input." },
         {
             type: "input",
@@ -196,7 +196,7 @@ function handleMessageEvent(data: Record<string, any>) {
 definePlugin({
     name: "BlockKeywords",
     description: "Blocks messages containing specific user-defined keywords, as if the user sending them was blocked.",
-    authors: [EquicordDevs.catcraft, EquicordDevs.secp192k1],
+    authors: [KMCordDevs.catcraft, KMCordDevs.secp192k1],
     tags: ["Appearance", "Customisation", "Privacy"],
     settings,
 

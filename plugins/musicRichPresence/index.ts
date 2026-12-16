@@ -10,7 +10,7 @@ const LASTFM_PLACEHOLDER_IMAGE_HASH = "2a96cbd8b46e442fc41c2b86b821562f";
 const LASTFM_USERNAME_RE = /^[\w-]{2,15}$/;
 const CACHE_TTL_MS = 15 * 60 * 1000;
 const YOUTUBE_RE = /^((?:https?:)?\/\/)?((?:www|m)\.)?((?:youtube(?:-nocookie)?\.com|youtu\.be))(\/(?:[\w-]+\?v=|embed\/|live\/|v\/)?)([\w-]+)(\S+)?$/;
-const MUSICBRAINZ_UA = "EquicordPhoenix/1.0 (https://equicord.org)";
+const MUSICBRAINZ_UA = "KMCordPhoenix/1.0 (https://github.com/Kamar-Musik-Studio)";
 
 const NameFormat = {
     StatusName: "status-name",

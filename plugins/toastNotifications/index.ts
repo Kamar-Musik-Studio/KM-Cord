@@ -1,7 +1,7 @@
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, GuildStore, PresenceStore, RelationshipStore, SelectedChannelStore, UserStore } from "@api/Stores";
 import { getUserSetting } from "@api/UserSettings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -209,7 +209,7 @@ function shouldNotifyForGuildMessage(msg: Record<string, any>, ch: ChannelInfo, 
 definePlugin({
     name: "ToastNotifications",
     description: "Show a pop-up toast notification, configurable for DMs, group, friends, or guild channels.",
-    authors: [EquicordDevs.Skully, Devs.Ethan, EquicordDevs.Buzzy],
+    authors: [KMCordDevs.Skully, Devs.Ethan, KMCordDevs.Buzzy],
     tags: ["Appearance", "Customisation", "Notifications"],
     settings,
 

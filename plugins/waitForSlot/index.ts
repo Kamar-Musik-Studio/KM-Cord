@@ -5,17 +5,17 @@ import { dismissNotice, showNotice } from "@api/Notices";
 import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, PermissionStore, UserStore, VoiceStateStore } from "@api/Stores";
-import { Devs, EquicordDevs, PermissionsBits } from "@utils/constants";
+import { Devs, KMCordDevs, PermissionsBits } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
-const NOTIFICATION_AUDIO_URL = "https://raw.githubusercontent.com/Equicord/Equibored/main/sounds/waitForSlot/notification.mp3";
+const NOTIFICATION_AUDIO_URL = "https://raw.githubusercontent.com/KM-Cord/Equibored/main/sounds/waitForSlot/notification.mp3";
 
 let waitingChannelId: string | null = null;
 let waitingChannelMeta: Record<string, any> | null = null;
 let activeNoticeId: string | null = null;
 let removeMenu: (() => void) | null = null;
-let notifPlayer: Equicord.AudioPlayer | null = null;
+let notifPlayer: KMCord.AudioPlayer | null = null;
 let running = false;
 
 function disposeNotifPlayer(): void {
@@ -154,7 +154,7 @@ definePlugin({
     name: "WaitForSlot",
     description: "Automatically join a full voice channel when a slot opens.",
     tags: ["Servers", "Utility", "Voice"],
-    authors: [EquicordDevs.omaw, Devs.prism],
+    authors: [KMCordDevs.omaw, Devs.prism],
     settings,
 
     start() {

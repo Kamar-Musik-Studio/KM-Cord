@@ -1,4 +1,4 @@
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
 const MAGNET_RE = /magnet:\?[^\s<>]+/gi;
@@ -69,7 +69,7 @@ function decorateMessage(msg: Record<string, any>) {
 definePlugin({
     name: "RichMagnetLinks",
     description: "Renders magnet links like message links",
-    authors: [EquicordDevs.cassie, EquicordDevs.mochienya, EquicordDevs.secp192k1],
+    authors: [KMCordDevs.cassie, KMCordDevs.mochienya, KMCordDevs.secp192k1],
     tags: ["Appearance", "Chat"],
 
     gatewayBefore: {

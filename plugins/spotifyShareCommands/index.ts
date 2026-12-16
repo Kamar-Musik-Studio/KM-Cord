@@ -45,7 +45,7 @@ function getActiveTrack(): SpotifyTrackInfo | null {
     return fromStore;
 }
 
-function makeCommand(name: string, formatUrl: (track: SpotifyTrackInfo & { syncId: string }) => string): Equicord.Command {
+function makeCommand(name: string, formatUrl: (track: SpotifyTrackInfo & { syncId: string }) => string): KMCord.Command {
     return {
         name,
         description: `Share your current Spotify ${name} in chat`,

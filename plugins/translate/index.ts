@@ -228,18 +228,18 @@ const settings = definePluginSettings({
     },
     manageTranslateSettings: {
         type: OptionType.COMPONENT,
-        render: (): Equicord.UiNode => ({ type: "button", id: "tr-manage", label: "Customize translation languages & Auto-Translate", action: "open" }),
+        render: (): KMCord.UiNode => ({ type: "button", id: "tr-manage", label: "Customize translation languages & Auto-Translate", action: "open" }),
         onAction: openTranslateModal,
     },
 });
 
 function openTranslateModal() {
     const keys = ["receivedInput", "receivedOutput", "sentInput", "sentOutput"] as const;
-    const body = (): Equicord.UiNode => ({
+    const body = (): KMCord.UiNode => ({
         type: "stack",
         gap: 12,
         children: [
-            ...keys.flatMap((key): Equicord.UiNode[] => [
+            ...keys.flatMap((key): KMCord.UiNode[] => [
                 { type: "text", text: settings.def[key].description, weight: 600 },
                 { type: "select", id: `tr-${key}`, value: settings.store[key], options: languageOptions(key.endsWith("Input")), grow: true, action: key },
             ]),
@@ -288,7 +288,7 @@ function showTranslationError(error: unknown) {
     showToast?.(`Translate failed: ${error instanceof Error ? error.message : String(error)}`, "danger");
 }
 
-async function translateMessage(event: Equicord.UiClickEvent) {
+async function translateMessage(event: KMCord.UiClickEvent) {
     const { channelId, messageId } = event;
     if (!channelId || !messageId) return;
     try {
@@ -331,7 +331,7 @@ async function translateMessage(event: Equicord.UiClickEvent) {
     }
 }
 
-async function translateAndSend(channelId: string, text: string, message: Equicord.OutgoingMessage, target: string, fallback: boolean) {
+async function translateAndSend(channelId: string, text: string, message: KMCord.OutgoingMessage, target: string, fallback: boolean) {
     let content: string;
     try {
         content = await translateText(text, settings.store.sentInput, target);

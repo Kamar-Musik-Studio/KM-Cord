@@ -2,7 +2,7 @@ import { addProfileSection, updateProfileSection } from "@api/ProfileSections";
 import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { UserStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { confirmAction } from "@utils/modal";
 import { openExternal, showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -142,7 +142,7 @@ definePlugin({
     name: "GitHubRepos",
     description: "Displays a user's public GitHub repositories in their profile",
     tags: ["Appearance"],
-    authors: [EquicordDevs.talhakf, EquicordDevs.Panniku, EquicordDevs.benjii],
+    authors: [KMCordDevs.talhakf, KMCordDevs.Panniku, KMCordDevs.benjii],
     settings,
 
     start() {

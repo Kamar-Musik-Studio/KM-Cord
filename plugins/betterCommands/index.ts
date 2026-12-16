@@ -136,7 +136,7 @@ definePlugin({
                                 );
                             }
                             sendBotMessage(ctx.channelId, {
-                                content: `Commands refreshed successfully! (${refreshed.join(", ")}; ${localCount} local Equicord command(s))`,
+                                content: `Commands refreshed successfully! (${refreshed.join(", ")}; ${localCount} local KM-Cord command(s))`,
                             });
                         } else {
                             const firstErr = results.find((r): r is PromiseRejectedResult => r.status === "rejected")?.reason;

@@ -10,18 +10,18 @@ const out = join(root, "../dist/plugins");
 const entries = await readdir(root, { withFileTypes: true });
 const names = entries.filter(entry => entry.isDirectory() && existsSync(join(root, entry.name, "index.ts"))).map(entry => entry.name);
 
-// Runs the bundle once against a stub equicord to read what it passes to definePlugin.
-function metadata(dir: string, code: string): Equicord.Manifest {
-    let found: Equicord.Manifest | undefined;
+// Runs the bundle once against a stub kmcord to read what it passes to definePlugin.
+function metadata(dir: string, code: string): KMCord.Manifest {
+    let found: KMCord.Manifest | undefined;
     const noop = () => noop;
     const deep: any = new Proxy(noop, { get: (_, key) => typeof key === "symbol" || key === "then" ? undefined : deep, apply: () => deep });
     const stub = new Proxy({
         OptionType: { STRING: "string", NUMBER: "number", BIGINT: "bigint", BOOLEAN: "boolean", SELECT: "select", SLIDER: "slider", CUSTOM: "custom", COMPONENT: "component" },
-        definePlugin: (plugin: Equicord.Manifest) => found = plugin,
+        definePlugin: (plugin: KMCord.Manifest) => found = plugin,
         definePluginSettings: (def: object) => ({ def, store: {} }),
     }, { get: (target, key) => key in target ? target[key as keyof typeof target] : deep });
     runInNewContext(code, {
-        equicord: stub, console: stub.log, setTimeout: noop, setInterval: noop, clearTimeout: noop, clearInterval: noop, fetch: noop,
+        kmcord: stub, console: stub.log, setTimeout: noop, setInterval: noop, clearTimeout: noop, clearInterval: noop, fetch: noop,
         URL, URLSearchParams, TextEncoder, TextDecoder, atob, btoa,
     });
     if (!found) throw new Error(`${dir} never calls definePlugin`);

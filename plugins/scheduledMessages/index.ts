@@ -6,7 +6,7 @@ import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
 import { ChannelStore, MessageStore, UserStore } from "@api/Stores";
 import { copyToClipboard } from "@utils/clipboard";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { confirmAction, openModal, showAlert } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -48,7 +48,7 @@ function loadQueue(): ScheduledItem[] {
 
 function saveQueue(items: ScheduledItem[]): void {
     items.sort((a, b) => a.sendAt - b.sendAt);
-    Storage.set(STORAGE_KEY, items as unknown as Equicord.Json);
+    Storage.set(STORAGE_KEY, items as unknown as KMCord.Json);
 }
 
 function safeFormatDateTime(ms: number): string {
@@ -338,7 +338,7 @@ function openScheduleModal(channelId: string, content: string): void {
         copyToClipboard?.(content);
         showToast?.("Not scheduled, the message was copied to your clipboard.", "info");
     };
-    const buildBody = (): Equicord.UiNode => ({
+    const buildBody = (): KMCord.UiNode => ({
         type: "stack",
         gap: 8,
         children: [
@@ -427,7 +427,7 @@ const settings = definePluginSettings({
 definePlugin({
     name: "ScheduledMessages",
     description: "Schedule messages to be sent at a specific time or after a delay.",
-    authors: [EquicordDevs.mmeta, Devs.prism],
+    authors: [KMCordDevs.mmeta, Devs.prism],
     tags: ["Chat", "Utility"],
     settings,
 

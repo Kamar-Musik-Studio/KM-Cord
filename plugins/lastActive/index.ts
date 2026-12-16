@@ -1,7 +1,7 @@
 import { addContextMenuItem } from "@api/ContextMenu";
 import { RestAPI } from "@api/RestAPI";
 import { ChannelStore, UserStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { log } from "@utils/Logger";
 import { openChannel, showToast } from "@utils/native";
 import definePlugin from "@utils/types";
@@ -56,10 +56,10 @@ definePlugin({
     name: "LastActive",
     description: "A plugin to jump to last active message from yourself or another user in a channel/server.",
     tags: ["Chat", "Utility"],
-    authors: [EquicordDevs.Crxa],
+    authors: [KMCordDevs.Crxa],
 
     start() {
-        const onChannelClick = (event: Equicord.UiClickEvent) => {
+        const onChannelClick = (event: KMCord.UiClickEvent) => {
             const userId = UserStore.getCurrentUser()?.id || "";
             void findLastActive(userId, event.channelId, event.guildId);
         };

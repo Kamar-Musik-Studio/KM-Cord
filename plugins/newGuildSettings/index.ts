@@ -82,7 +82,7 @@ function isOptInGuild(guildId: string, providedFeatures?: unknown[]): boolean {
 function applyDefaultSettings(guildId: string | null | undefined, notify = false, features?: unknown[]): void {
     if (!guildId || guildId === "@me" || guildId === "null") return;
 
-    const body: Record<string, Equicord.Json> = {
+    const body: Record<string, KMCord.Json> = {
         muted: settings.store.guild,
         mobile_push: !settings.store.mobilePush,
         suppress_everyone: settings.store.everyone,
@@ -146,7 +146,7 @@ definePlugin({
             selfId = null;
         }
 
-        const handleMenuClick = ({ guildId }: Equicord.UiClickEvent) => {
+        const handleMenuClick = ({ guildId }: KMCord.UiClickEvent) => {
             if (!guildId) {
                 showToast?.("NewGuildSettings: no server selected.", "warning");
                 return;

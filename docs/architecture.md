@@ -1,12 +1,12 @@
 # Architecture
 
-How Equicord for Discord Phoenix is put together, for someone about to change it. Paths without a crate in front are under `crates/equicord-loader/src/`.
+How KM-Cord for Discord Phoenix is put together, for someone about to change it. Paths without a crate in front are under `crates/kmcord-loader/src/`.
 
 ## The problem
 
-Discord Phoenix is Discord's native desktop client. The UI, the state and the networking are Rust, compiled ahead of time into one binary, and the UI is drawn with GPUI. There is no web app and no JavaScript bundle, so nothing can be patched as source the way Equicord does it for the normal Discord app.
+Discord Phoenix is Discord's native desktop client. The UI, the state and the networking are Rust, compiled ahead of time into one binary, and the UI is drawn with GPUI. There is no web app and no JavaScript bundle, so nothing can be patched as source the way KM-Cord does it for the normal Discord app.
 
-So Equicord here does four things:
+So KM-Cord here does four things:
 
 1. Get a library into the Phoenix process.
 2. Find the functions it needs in the machine code.
@@ -19,23 +19,23 @@ Addresses move with every Phoenix build. Nothing in the loader is a fixed addres
 
 | Path | What it is |
 |---|---|
-| `crates/equicord-loader` | The mod. A `cdylib` named `equicord` (`equicord.dll`, `libequicord.so`, `libequicord.dylib`) that runs inside the Discord process. |
-| `crates/equicord-inject` | The launcher and installer. Starts Phoenix with the library, or installs it on Windows. |
+| `crates/kmcord-loader` | The mod. A `cdylib` named `kmcord` (`kmcord.dll`, `libkmcord.so`, `libkmcord.dylib`) that runs inside the Discord process. |
+| `crates/kmcord-inject` | The launcher and installer. Starts Phoenix with the library, or installs it on Windows. |
 | `crates/discord-types` | Discord's own types and values (ids, enums, routes, gateway names), named after Phoenix's. It depends on nothing in the workspace, so the loader, the tools and the tests can all use it. |
-| `plugins/` | The built-in plugins in TypeScript, and `bundle.ts`, which bundles them into `dist/plugins`. `plugins/shared/` holds helpers for the built-in plugins. It has no `index.ts` of its own (`bundle.ts` only takes `plugins/<name>/index.ts`) and is bundled into each plugin that imports it. `plugins/shared/discord/` is the one home for Discord's values and payload types, and fills in the gateway and REST typings of `equicord.d.ts`. |
-| `tools/equicord-devkit` | A workbench for finding things in a Phoenix binary, as a GUI and as an MCP server. Its own workspace. |
-| `tools/equicord-images` | Fetches the newest Phoenix image of each platform and runs the locator tests against them. Its own workspace. |
+| `plugins/` | The built-in plugins in TypeScript, and `bundle.ts`, which bundles them into `dist/plugins`. `plugins/shared/` holds helpers for the built-in plugins. It has no `index.ts` of its own (`bundle.ts` only takes `plugins/<name>/index.ts`) and is bundled into each plugin that imports it. `plugins/shared/discord/` is the one home for Discord's values and payload types, and fills in the gateway and REST typings of `kmcord.d.ts`. |
+| `tools/kmcord-devkit` | A workbench for finding things in a Phoenix binary, as a GUI and as an MCP server. Its own workspace. |
+| `tools/kmcord-images` | Fetches the newest Phoenix image of each platform and runs the locator tests against them. Its own workspace. |
 | `scripts/` | Platform helpers and notes. |
 
 The two tools are separate workspaces on purpose. Their GUI, download and TLS dependencies must not end up in the library that is loaded into Discord.
 
 ## Getting into the process
 
-`crates/equicord-inject/src/main.rs` has one way in per platform.
+`crates/kmcord-inject/src/main.rs` has one way in per platform.
 
-- **Windows.** Without arguments it starts `Discord.exe` suspended, queues a `LoadLibraryW` of `equicord.dll` on the main thread with `QueueUserAPC` and resumes it. With `--install` it copies the loader next to `Discord.exe` as `version.dll` and sets one bit in the load flags of `Discord.exe`, without which Windows would not load a `version.dll` from the app folder. The old value is kept in `equicord-loadcfg.bak` and `--uninstall` puts it back. `proxy.rs` makes the loader a working `version.dll`: it exports every function of the real one and forwards each call to System32. A named mutex per process keeps a second copy of the loader idle.
+- **Windows.** Without arguments it starts `Discord.exe` suspended, queues a `LoadLibraryW` of `kmcord.dll` on the main thread with `QueueUserAPC` and resumes it. With `--install` it copies the loader next to `Discord.exe` as `version.dll` and sets one bit in the load flags of `Discord.exe`, without which Windows would not load a `version.dll` from the app folder. The old value is kept in `kmcord-loadcfg.bak` and `--uninstall` puts it back. `proxy.rs` makes the loader a working `version.dll`: it exports every function of the real one and forwards each call to System32. A named mutex per process keeps a second copy of the loader idle.
 - **Linux.** `LD_PRELOAD`. The library's constructor attaches only when the executable is named `discord-phoenix` or `DiscordDevelopment`, or is the `runtime_executable` of the `discord-packaging.json` next to it, so helper processes and everything else that inherits the variable are left alone. `scripts/check-linux-loader.sh` checks the names.
-- **macOS.** The shipped app uses the hardened runtime, which ignores `DYLD_INSERT_LIBRARIES`. The injector copies the app to `~/Applications/Equicord Phoenix.app`, writes the variable into the copy's `Info.plist`, signs the copy ad hoc and starts it. Phoenix can start itself a second time with its allocator settings, so the constructor skips the first image and attaches in the one that stays.
+- **macOS.** The shipped app uses the hardened runtime, which ignores `DYLD_INSERT_LIBRARIES`. The injector copies the app to `~/Applications/KM-Cord Phoenix.app`, writes the variable into the copy's `Info.plist`, signs the copy ad hoc and starts it. Phoenix can start itself a second time with its allocator settings, so the constructor skips the first image and attaches in the one that stays.
 
 Stable, PTB and Canary switched to Phoenix run from a `phoenix-<version>` folder, and an update goes into a new one that is named in `install-state/phoenix.toml`. `patches/repatch/` watches that file and patches the new folder the way the Equilotl installer does, before Phoenix restarts into it.
 
@@ -72,8 +72,8 @@ The answers are kept per build, so the second start of the same build does not s
 
 ## Plugins
 
-- TypeScript plugins live in `plugins/<name>/index.ts`. `plugins/bundle.ts` bundles each one into a single file in `dist/plugins`, with the manifest written as a comment header. `crates/equicord-loader/build.rs` embeds those files into the library.
-- `bridge/` runs them in QuickJS on one thread of its own (`equicord-js`). `bridge/mod.rs` parses the headers and owns the task queue, `bridge/engine.rs` owns the runtime, with a memory limit, a stack limit and a time limit per task. `bridge/prelude.js` builds the `equicord` object a plugin sees.
+- TypeScript plugins live in `plugins/<name>/index.ts`. `plugins/bundle.ts` bundles each one into a single file in `dist/plugins`, with the manifest written as a comment header. `crates/kmcord-loader/build.rs` embeds those files into the library.
+- `bridge/` runs them in QuickJS on one thread of its own (`kmcord-js`). `bridge/mod.rs` parses the headers and owns the task queue, `bridge/engine.rs` owns the runtime, with a memory limit, a stack limit and a time limit per task. `bridge/prelude.js` builds the `kmcord` object a plugin sees.
 - `api/` is what that object reaches: gateway events (`gateway.rs`), Discord's REST API through Phoenix's own HTTP client (`rest.rs`), cached users (`users.rs`), toasts (`notifications.rs`) and the settings store (`settings_model.rs`).
 - A hook that asks plugins before Phoenix goes on (`gatewayBefore`, `onBeforeMessageSend`) holds a Phoenix thread. It waits at most 100 ms, then the data goes through unchanged.
 - `plugins/` (inside the loader) has the native plugins written in Rust (NoTrack, the devtools switch, the build expiry patch) and `natives.rs`, the registry of Rust functions a TypeScript plugin imports from `@utils/native`.
@@ -86,15 +86,15 @@ The answers are kept per build, so the second start of the same build does not s
 Phoenix draws with GPUI, so the settings pages are GPUI elements built by calling Phoenix's own constructors.
 
 - `components/gpui/` finds those constructors and layouts in the image (`locate.rs`) and wraps them: divs, text, switches, buttons, modals, dropdowns (`mod.rs`, `modal.rs`, `widgets.rs`).
-- `components/settings/mod.rs` adds the Equicord section to the settings sidebar. `components/settings/tabs/` has one file per page: Equicord, Plugins, Updater, Changelog, Cloud, Backup & Restore and Startup Timings.
+- `components/settings/mod.rs` adds the KM-Cord section to the settings sidebar. `components/settings/tabs/` has one file per page: KM-Cord, Plugins, Updater, Changelog, Cloud, Backup & Restore and Startup Timings.
 
 ## Files on disk
 
-The loader keeps everything in one folder: `%LOCALAPPDATA%\Equicord` on Windows, `$XDG_DATA_HOME/equicord` or `~/.local/share/equicord` on Linux and macOS. `EQUICORD_HOME` overrides it, which is how the tests get a folder of their own.
+The loader keeps everything in one folder: `%LOCALAPPDATA%\KM-Cord` on Windows, `$XDG_DATA_HOME/kmcord` or `~/.local/share/kmcord` on Linux and macOS. `KMCORD_HOME` overrides it, which is how the tests get a folder of their own.
 
 | Path | What |
 |---|---|
-| `equicord.log` | One line per thing the loader did, with the process id and a timestamp |
+| `kmcord.log` | One line per thing the loader did, with the process id and a timestamp |
 | `settings/` | The settings store |
 | `plugins-data/` | One JSON file per plugin, for `Storage` from `@api/Storage` |
 | `cache/` | The located answers of the current Phoenix build |
@@ -103,5 +103,5 @@ The loader keeps everything in one folder: `%LOCALAPPDATA%\Equicord` on Windows,
 ## Tests
 
 - Unit tests sit next to the code in a `tests` module. The engine tests in `bridge/tests.rs` run real plugins in a real QuickJS runtime.
-- Locator tests load a real Phoenix binary from disk and compare what they find with the pins in `crates/equicord-loader/tests/pins/<platform>-<build>.txt`. `utils/pins.rs` reads and writes those files, and in a survey run prints what a build without a file holds. See [CONTRIBUTING.md](../CONTRIBUTING.md#locator-tests).
+- Locator tests load a real Phoenix binary from disk and compare what they find with the pins in `crates/kmcord-loader/tests/pins/<platform>-<build>.txt`. `utils/pins.rs` reads and writes those files, and in a survey run prints what a build without a file holds. See [CONTRIBUTING.md](../CONTRIBUTING.md#locator-tests).
 - `scripts/check-linux-loader.sh` starts stand-in executables through the injector and checks from the log that the loader attached only where it should.

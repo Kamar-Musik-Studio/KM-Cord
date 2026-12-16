@@ -1,14 +1,14 @@
 import { BadgePosition } from "@api/Badges";
 import * as DataStore from "@api/DataStore";
 import { definePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { openExternal, showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
 const CACHE_KEY = "global-badges-cache";
 const INVITE_LINK = "kwHCJPxp8t";
 const REFRESH_MS = 1000 * 60 * 30;
-const BLOCKED_MODS = new Set(["vencord", "equicord"]);
+const BLOCKED_MODS = new Set(["vencord", "kmcord"]);
 
 const SERVICE_MAP: Record<string, string> = {
     badgevault: "BadgeVault",
@@ -28,7 +28,7 @@ const SERVICE_MAP: Record<string, string> = {
     revenge: "Revenge",
     record: "ReCord",
     vencord: "Vencord",
-    equicord: "Equicord",
+    kmcord: "KM-Cord",
 };
 
 const BADGE_OPTIONS = [
@@ -57,7 +57,7 @@ interface RemoteBadge {
     badge?: string;
     mod?: string;
     source?: string;
-    rarity?: Equicord.ProfileBadge["rarity"];
+    rarity?: KMCord.ProfileBadge["rarity"];
 }
 
 const MOD_TO_SETTING: Record<string, ShowModKey> = Object.fromEntries(
@@ -94,7 +94,7 @@ function rebuildRegisteredBadges(fromRemote: boolean) {
 }
 
 async function loadBadges(notify = false): Promise<boolean> {
-    const rawUrl = (settings.store.apiUrl || "https://badges.equicord.org/").trim();
+    const rawUrl = (settings.store.apiUrl || "https://badges.kmcord.org/").trim();
     if (!rawUrl || !rawUrl.startsWith("https://") || !URL.canParse(rawUrl)) {
         if (notify && active) {
             showToast?.("GlobalBadges API URL must be a valid https:// URL.", "danger");
@@ -135,7 +135,7 @@ const settings = definePluginSettings({
     apiUrl: {
         type: OptionType.STRING,
         description: "API to use",
-        default: "https://badges.equicord.org/",
+        default: "https://badges.kmcord.org/",
         restartNeeded: false,
         onChange() {
             if (active) void loadBadges();
@@ -144,7 +144,7 @@ const settings = definePluginSettings({
     },
     apiUrlPermission: {
         type: OptionType.COMPONENT,
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "button",
                 id: "join-global-badges-server",
@@ -159,7 +159,7 @@ const settings = definePluginSettings({
     },
     showClientMods: {
         type: OptionType.COMPONENT,
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "stack",
                 gap: 6,
@@ -207,7 +207,7 @@ definePlugin({
     name: "GlobalBadges",
     description: "Adds global badges from other client mods",
     tags: ["Appearance"],
-    authors: [Devs.HypedDomi, EquicordDevs.Wolfie, Devs.thororen, EquicordDevs.auggeeo],
+    authors: [Devs.HypedDomi, KMCordDevs.Wolfie, Devs.thororen, KMCordDevs.auggeeo],
     settings,
 
     userProfileBadges: [{

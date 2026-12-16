@@ -4,7 +4,7 @@ import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
 import { PresenceStore, UserStore } from "@api/Stores";
 import { copyToClipboard, readClipboard } from "@utils/clipboard";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { confirmAction } from "@utils/modal";
 import { openExternal, showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -23,7 +23,7 @@ interface ApiSong {
 let running = false;
 let draftUrl = "";
 let removeSection: (() => void) | null = null;
-let activePlayer: Equicord.AudioPlayer | null = null;
+let activePlayer: KMCord.AudioPlayer | null = null;
 let playingUrl: string | null = null;
 const remoteCache = new Map<string, { urls: string[]; at: number; lastModified?: string }>();
 
@@ -246,9 +246,9 @@ const settings = definePluginSettings({
     manager: {
         type: OptionType.COMPONENT,
         description: "Manage Song Spotlight tracks",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const songs = getSavedSongs();
-            const songRows: Equicord.UiNode[] = songs.map((url, idx) => ({
+            const songRows: KMCord.UiNode[] = songs.map((url, idx) => ({
                 type: "row",
                 gap: 6,
                 justify: "between",
@@ -488,7 +488,7 @@ definePlugin({
     name: "SongSpotlight",
     description: "Show off songs on your profile",
     tags: ["Appearance", "Media"],
-    authors: [EquicordDevs.nexpid],
+    authors: [KMCordDevs.nexpid],
     settings,
 
     start() {

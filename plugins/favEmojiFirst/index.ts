@@ -3,7 +3,7 @@ import * as DataStore from "@api/DataStore";
 import { definePluginSettings } from "@api/Settings";
 import { GuildStore, MessageStore } from "@api/Stores";
 import { copyToClipboard } from "@utils/clipboard";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { confirmAction, showAlert } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -84,7 +84,7 @@ function extractEmojiFromSource(source: string): { target: string; suggestedAlia
     return null;
 }
 
-function handleSetAliasClick(event: Equicord.UiClickEvent): void {
+function handleSetAliasClick(event: KMCord.UiClickEvent): void {
     const msg = event.channelId && event.messageId ? MessageStore.getMessage(event.channelId, event.messageId) : undefined;
     const source = String(event.value ?? msg?.content ?? "");
     const extracted = extractEmojiFromSource(source);
@@ -129,9 +129,9 @@ const settings = definePluginSettings({
     aliases: {
         type: OptionType.COMPONENT,
         description: "Manage your emoji aliases.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const entries = Object.entries(aliasMap).sort(([a], [b]) => a.localeCompare(b));
-            const rows: Equicord.UiNode[] = entries.length > 0
+            const rows: KMCord.UiNode[] = entries.length > 0
                 ? entries.map(([alias, target]) => ({
                     type: "row",
                     gap: 8,
@@ -234,7 +234,7 @@ const settings = definePluginSettings({
     clearAll: {
         type: OptionType.COMPONENT,
         description: "Delete all aliases.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "button",
                 id: "clear-aliases",
@@ -267,7 +267,7 @@ definePlugin({
     name: "FavoriteEmojiFirst",
     description: "Puts your favorite emoji first in the emoji autocomplete and also has emoji alias.",
     tags: ["Emotes", "Customisation"],
-    authors: [Devs.Aria, Devs.Ven, EquicordDevs.justjxke],
+    authors: [Devs.Aria, Devs.Ven, KMCordDevs.justjxke],
     isVencord: true,
     isModified: true,
     settings,

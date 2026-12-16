@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const TAG_DEFS = [
@@ -42,7 +42,7 @@ function getTagConfigs(): TagConfigMap {
 function updateTagConfig(name: TagName, patch: Partial<TagConfig>): void {
     const current = getTagConfigs();
     current[name] = { ...current[name], ...patch };
-    Storage.set(TAG_CONFIG_KEY, current as unknown as Equicord.Json);
+    Storage.set(TAG_CONFIG_KEY, current as unknown as KMCord.Json);
 }
 
 const settings = definePluginSettings({
@@ -71,7 +71,7 @@ const settings = definePluginSettings({
     tagSettings: {
         type: OptionType.COMPONENT,
         description: "Configure tag labels and visibility",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const configs = getTagConfigs();
             return {
                 type: "stack",
@@ -132,6 +132,6 @@ definePlugin({
     name: "MoreUserTags",
     description: "Adds tags for webhooks and moderative roles (owner, admin, etc.)",
     tags: ["Appearance", "Chat"],
-    authors: [Devs.Cyn, Devs.TheSun, Devs.RyanCaoDev, Devs.LordElias, Devs.AutumnVN, EquicordDevs.Hen, EquicordDevs.meowabyte],
+    authors: [Devs.Cyn, Devs.TheSun, Devs.RyanCaoDev, Devs.LordElias, Devs.AutumnVN, KMCordDevs.Hen, KMCordDevs.meowabyte],
     settings,
 });

@@ -1,3 +1,3 @@
-export const listUiExtensions = equicord.ui.list.bind(equicord.ui);
-export const getUiExtensionCounts = equicord.ui.counts.bind(equicord.ui);
-export const setUiExtensionHidden = equicord.ui.setHidden.bind(equicord.ui);
+export const listUiExtensions = kmcord.ui.list.bind(kmcord.ui);
+export const getUiExtensionCounts = kmcord.ui.counts.bind(kmcord.ui);
+export const setUiExtensionHidden = kmcord.ui.setHidden.bind(kmcord.ui);

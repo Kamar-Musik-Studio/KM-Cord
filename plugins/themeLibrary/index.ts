@@ -3,13 +3,13 @@ import { showNotification } from "@api/Notifications";
 import { definePluginSettings } from "@api/Settings";
 import { UserStore } from "@api/Stores";
 import { copyToClipboard } from "@utils/clipboard";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { log } from "@utils/Logger";
 import { openExternal, showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
 const TOKEN_KEY = "ThemeLibrary_uniqueToken";
-const API_URL = "https://themes.equicord.org/api";
+const API_URL = "https://themes.kmcord.org/api";
 const REMOVAL_URL =
     "https://github.com/Faf4a/plugins/issues/new?labels=removal&projects=&template=request_removal.yml&title=Theme+Removal";
 
@@ -66,7 +66,7 @@ const settings = definePluginSettings({
     buttons: {
         type: OptionType.COMPONENT,
         description: "ThemeLibrary Buttons",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "stack",
                 gap: 8,
@@ -99,6 +99,6 @@ definePlugin({
     name: "ThemeLibrary",
     description: "A library of themes for Vencord.",
     tags: ["Appearance", "Customisation"],
-    authors: [EquicordDevs.Fafa],
+    authors: [KMCordDevs.Fafa],
     settings,
 });

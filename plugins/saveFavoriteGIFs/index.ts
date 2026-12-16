@@ -144,11 +144,11 @@ let removeSettingsWatch: (() => void) | null = null;
 
 const settings = definePluginSettings({
     showToolboxButton: {
-        description: "Show 'Save Favorite GIFs' button in Equicord Toolbox (Requires Reload)",
+        description: "Show 'Save Favorite GIFs' button in KM-Cord Toolbox (Requires Reload)",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true,
-        hidden: () => !Settings.plugins.EquicordToolbox?.enabled,
+        hidden: () => !Settings.plugins.KMCordToolbox?.enabled,
     },
 });
 

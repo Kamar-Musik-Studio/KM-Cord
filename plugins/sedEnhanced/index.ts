@@ -1,7 +1,7 @@
 import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { MessageStore, UserStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -65,7 +65,7 @@ function getLastOwnMessage(channelId: string): LastOwnMessage | undefined {
 definePlugin({
     name: "SedEnhanced",
     description: "Expands on Discord's rudimentary `sed` support.",
-    authors: [EquicordDevs.dawn, EquicordDevs.Willow, EquicordDevs.kat],
+    authors: [KMCordDevs.dawn, KMCordDevs.Willow, KMCordDevs.kat],
     tags: ["Chat"],
     settings,
 

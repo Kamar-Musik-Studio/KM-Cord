@@ -1,5 +1,5 @@
-export const addUserAreaButton = equicord.ui.userArea.add.bind(equicord.ui.userArea);
-export const updateUserAreaButton = equicord.ui.userArea.update.bind(equicord.ui.userArea);
-export const removeUserAreaButton = equicord.ui.userArea.remove.bind(equicord.ui.userArea);
-export const listUserAreaButtons = equicord.ui.userArea.list.bind(equicord.ui.userArea);
-export const openUserAreaButtonMenu = equicord.ui.userArea.openMenu.bind(equicord.ui.userArea);
+export const addUserAreaButton = kmcord.ui.userArea.add.bind(kmcord.ui.userArea);
+export const updateUserAreaButton = kmcord.ui.userArea.update.bind(kmcord.ui.userArea);
+export const removeUserAreaButton = kmcord.ui.userArea.remove.bind(kmcord.ui.userArea);
+export const listUserAreaButtons = kmcord.ui.userArea.list.bind(kmcord.ui.userArea);
+export const openUserAreaButtonMenu = kmcord.ui.userArea.openMenu.bind(kmcord.ui.userArea);

@@ -76,7 +76,7 @@ function findDecorationByHash(hash: string): { decoration: Decoration; preset?: 
     return null;
 }
 
-async function fetchAuthApi(path: string, init?: Equicord.FetchInit): Promise<Equicord.FetchResponse> {
+async function fetchAuthApi(path: string, init?: KMCord.FetchInit): Promise<KMCord.FetchResponse> {
     const token = getToken();
     if (!token) throw new Error("Not authorized with Decor");
     const res = await fetch(`${baseUrl()}/api${path}`, {
@@ -207,7 +207,7 @@ async function equipDecoration(hashOrNull: string | null): Promise<void> {
     }
 
     const rawHash = found ? found.decoration.hash : (hashOrNull ? hashOrNull.replace(/^a_/, "") : null);
-    const boundary = `----EquicordDecor${Date.now().toString(36)}`;
+    const boundary = `----KMCordDecor${Date.now().toString(36)}`;
     const body =
         `--${boundary}\r\n` +
         `Content-Disposition: form-data; name="hash"\r\n\r\n` +
@@ -274,7 +274,7 @@ const settings = definePluginSettings({
     changeDecoration: {
         type: OptionType.COMPONENT,
         description: "Manage your Decor avatar decoration",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const meId = UserStore.getCurrentUser()?.id || "";
             const current = meId ? userDecorations[meId] : undefined;
             const authorized = Boolean(getToken());
@@ -302,7 +302,7 @@ const settings = definePluginSettings({
             const isOwnChosen = Boolean(chosen && chosen.decoration.authorId === meId && meId);
             const hasPendingReview = ownDecorations.some(d => d.reviewed === false);
 
-            const children: Equicord.UiNode[] = [
+            const children: KMCord.UiNode[] = [
                 {
                     type: "text",
                     text: current

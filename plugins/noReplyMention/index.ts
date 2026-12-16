@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, GuildStore, MessageStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -92,7 +92,7 @@ function shouldMention(authorId: string, guildId?: string): boolean {
 definePlugin({
     name: "NoReplyMention",
     description: "Disables reply pings by default",
-    authors: [Devs.DustyAngel47, Devs.rae, Devs.pylix, Devs.outfoxxed, EquicordDevs.Rockykln],
+    authors: [Devs.DustyAngel47, Devs.rae, Devs.pylix, Devs.outfoxxed, KMCordDevs.Rockykln],
     isVencord: true,
     tags: ["Chat", "Notifications"],
     settings,

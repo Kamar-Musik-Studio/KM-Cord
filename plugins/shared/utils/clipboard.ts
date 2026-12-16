@@ -1,2 +1,2 @@
-export const copyToClipboard = equicord.native.copyToClipboard?.bind(equicord.native);
-export const readClipboard = equicord.native.readClipboard?.bind(equicord.native);
+export const copyToClipboard = kmcord.native.copyToClipboard?.bind(kmcord.native);
+export const readClipboard = kmcord.native.readClipboard?.bind(kmcord.native);

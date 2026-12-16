@@ -1,5 +1,5 @@
 import { definePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -39,6 +39,6 @@ definePlugin({
     name: "CustomStatusTimeouts",
     description: "Adds configurable timeout presets to the status (presence) menu.",
     tags: ["Activity", "Utility"],
-    authors: [EquicordDevs.Kiri, Devs.thororen],
+    authors: [KMCordDevs.Kiri, Devs.thororen],
     settings,
 });

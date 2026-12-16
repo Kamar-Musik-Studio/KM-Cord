@@ -3,7 +3,7 @@ import { addContextMenuItem } from "@api/ContextMenu";
 import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { MessageStore, UserStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { log } from "@utils/Logger";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -183,7 +183,7 @@ async function queryAi(channelId: string, prompt: PromptMessage[], messageId?: s
         return;
     }
     if (settings.store.mode === "autoreply") {
-        const body: Equicord.Json = messageId ? {
+        const body: KMCord.Json = messageId ? {
             content: answer,
             message_reference: { channel_id: channelId, message_id: messageId },
         } : { content: answer };
@@ -193,7 +193,7 @@ async function queryAi(channelId: string, prompt: PromptMessage[], messageId?: s
     }
 }
 
-async function handleTriviaClick(event: Equicord.UiClickEvent): Promise<void> {
+async function handleTriviaClick(event: KMCord.UiClickEvent): Promise<void> {
     const channelId = event.channelId || "";
     const msg = await getContextMessage(event);
     if (!channelId || !msg) return;
@@ -247,7 +247,7 @@ definePlugin({
     name: "TriviaAI",
     description: "A plugin that helps you answer trivia questions using AI.",
     tags: ["Appearance", "Customisation", "Fun"],
-    authors: [EquicordDevs.yash],
+    authors: [KMCordDevs.yash],
     settings,
 
     start() {

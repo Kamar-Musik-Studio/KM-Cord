@@ -1,10 +1,10 @@
 import { createAudioPlayer } from "@api/AudioPlayer";
 import { addKeyListener, KeyboardEvent, removeKeyListener } from "@api/Keyboard";
 import { definePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
-const BASE_URL = "https://raw.githubusercontent.com/Equicord/Equibored/main/sounds/keyboardSounds";
+const BASE_URL = "https://raw.githubusercontent.com/KM-Cord/Equibored/main/sounds/keyboardSounds";
 
 type PackName = "operagx" | "osu";
 type SoundCategory = "others" | "backspaces" | "enters" | "caps" | "arrows";
@@ -41,7 +41,7 @@ const ignoredKeys = [
 
 interface Sound {
     playing: boolean;
-    player: Equicord.AudioPlayer;
+    player: KMCord.AudioPlayer;
 }
 
 const allSounds: Record<SoundCategory, Sound[]> = {
@@ -153,7 +153,7 @@ definePlugin({
     name: "KeyboardSounds",
     description: "Adds OperaGX or osu! sound effects when typing on your keyboard.",
     tags: ["Fun"],
-    authors: [Devs.HypedDomi, EquicordDevs.Etorix],
+    authors: [Devs.HypedDomi, KMCordDevs.Etorix],
     settings,
 
     start() {

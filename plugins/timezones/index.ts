@@ -390,7 +390,7 @@ const settings = definePluginSettings({
     databaseUrlPermission: {
         type: OptionType.COMPONENT,
         description: "Timezone database notice",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "notice",
                 color: "info",
@@ -401,7 +401,7 @@ const settings = definePluginSettings({
     setDatabaseTimezone: {
         description: "Set your timezone on the database",
         type: OptionType.COMPONENT,
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const meId = UserStore.getCurrentUser()?.id || "self";
             const current = localZones[meId] || databaseZones[meId]?.timezone || "not set";
             return {
@@ -460,7 +460,7 @@ const settings = definePluginSettings({
     resetDatabaseTimezone: {
         description: "Reset your timezone on the database",
         type: OptionType.COMPONENT,
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "button",
                 id: "reset-tz",

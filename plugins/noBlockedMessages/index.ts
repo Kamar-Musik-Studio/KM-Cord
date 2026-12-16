@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import { MessageStore, RelationshipStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -195,7 +195,7 @@ function shouldHideMessage(msg: Record<string, any>, isNewMessage: boolean): boo
 definePlugin({
     name: "NoBlockedMessages",
     description: "Hide all blocked/ignored messages from chat completely.",
-    authors: [Devs.rushii, Devs.Samu, Devs.jamesbt365, Devs.Elvyra, EquicordDevs.Etorix],
+    authors: [Devs.rushii, Devs.Samu, Devs.jamesbt365, Devs.Elvyra, KMCordDevs.Etorix],
     isVencord: true,
     isModified: true,
     tags: ["Accessibility", "Chat"],

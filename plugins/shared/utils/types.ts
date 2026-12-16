@@ -1,2 +1,2 @@
-export const { OptionType } = equicord;
-export default equicord.definePlugin;
+export const { OptionType } = kmcord;
+export default kmcord.definePlugin;

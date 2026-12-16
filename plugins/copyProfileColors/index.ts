@@ -2,7 +2,7 @@ import { addContextMenuItem } from "@api/ContextMenu";
 import { RestAPI } from "@api/RestAPI";
 import { ChannelStore } from "@api/Stores";
 import { copyToClipboard } from "@utils/clipboard";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin from "@utils/types";
 
@@ -48,7 +48,7 @@ definePlugin({
     name: "CopyProfileColors",
     description: "A plugin to copy people's profile gradient colors to clipboard.",
     tags: ["Appearance", "Customisation"],
-    authors: [EquicordDevs.Crxa, EquicordDevs.Cortex, EquicordDevs.Gir0fa],
+    authors: [KMCordDevs.Crxa, KMCordDevs.Cortex, KMCordDevs.Gir0fa],
 
     start() {
         for (const navId of ["user-context", "user-profile-actions"]) {

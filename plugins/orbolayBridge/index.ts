@@ -3,7 +3,7 @@ import { sendGatewayPayload } from "@api/Gateway";
 import { connectWs } from "@api/LocalSocket";
 import { definePluginSettings, Settings } from "@api/Settings";
 import { ChannelStore, GuildStore, MessageStore, RelationshipStore, UserStore, VoiceStateStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { openChannel, showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -106,7 +106,7 @@ const settings = definePluginSettings({
     },
     openConfig: {
         type: OptionType.COMPONENT,
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "button",
                 id: "orbolay-cfg",
@@ -282,7 +282,7 @@ definePlugin({
     name: "OrbolayBridge",
     description: "Bridge plugin to connect Orbolay to Discord",
     tags: ["Utility", "Voice"],
-    authors: [EquicordDevs.SpikeHD],
+    authors: [KMCordDevs.SpikeHD],
     settings,
 
     start() {
@@ -432,7 +432,7 @@ definePlugin({
                 });
             }
         },
-        "equicord:notification"({ channelId, messageId }: Equicord.MessageNotification) {
+        "kmcord:notification"({ channelId, messageId }: KMCord.MessageNotification) {
             const message = MessageStore.getMessage(channelId, messageId);
             if (!message?.author?.id) return;
             const guildId = message.guild_id ?? ChannelStore.getChannel(channelId)?.guild_id ?? null;

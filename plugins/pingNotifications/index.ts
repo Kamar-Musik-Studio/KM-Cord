@@ -1,7 +1,7 @@
 import { showNotification } from "@api/Notifications";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, PresenceStore, RelationshipStore, SelectedChannelStore, UserStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { openChannel } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -140,7 +140,7 @@ function isMuted(ch: ChannelInfo | undefined, guildId: string | undefined, chann
 definePlugin({
     name: "PingNotifications",
     description: "Customizable notifications with improved mention formatting",
-    authors: [EquicordDevs.smuki],
+    authors: [KMCordDevs.smuki],
     tags: ["Chat", "Friends", "Notifications", "Servers"],
     settings,
 

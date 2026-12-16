@@ -22,7 +22,7 @@ const DefaultEngines: Record<string, string> = {
 let removeMenu: (() => void) | null = null;
 let running = false;
 
-async function search(event: Equicord.UiClickEvent, engine: string) {
+async function search(event: KMCord.UiClickEvent, engine: string) {
     const msg = await getContextMessage(event);
     const src = typeof msg?.content === "string" ? msg.content.trim() : "";
     if (!src) return;
@@ -63,7 +63,7 @@ function mountMenu() {
         children: Object.keys(Engines).map(engine => ({
             id: `vc-search-content-${engine}`,
             label: engine,
-            onClick: (event: Equicord.UiClickEvent) => void search(event, Engines[engine]),
+            onClick: (event: KMCord.UiClickEvent) => void search(event, Engines[engine]),
         })),
     });
 }

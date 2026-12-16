@@ -1,6 +1,6 @@
 import { ApplicationCommandOptionType, findOption } from "@api/Commands";
 import { definePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const searchEngines: Record<string, string> = {
@@ -68,7 +68,7 @@ function formatSearchLink(input: string): string {
 definePlugin({
     name: "GoogleThat",
     description: "Adds a command to send a internet search link",
-    authors: [Devs.Samwich, EquicordDevs.KrystalSkull],
+    authors: [Devs.Samwich, KMCordDevs.KrystalSkull],
     tags: ["Commands", "Utility"],
     settings,
 

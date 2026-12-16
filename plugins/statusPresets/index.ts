@@ -62,7 +62,7 @@ function loadPresets(): Record<string, StatusPreset> {
 }
 
 function savePresets(map: Record<string, StatusPreset>): void {
-    Storage.set(STORAGE_KEY, map as unknown as Equicord.Json);
+    Storage.set(STORAGE_KEY, map as unknown as KMCord.Json);
 }
 
 function computeExpiresAt(clearAfter?: StatusPreset["clearAfter"]): string | undefined {
@@ -90,7 +90,7 @@ function applyPreset(name: string, preset: StatusPreset): void {
 
     const expiresAt = computeExpiresAt(preset.clearAfter);
     const hasCustom = Boolean(preset.text || preset.emojiName || preset.emojiId);
-    const customStatus: Record<string, Equicord.Json> | null = hasCustom
+    const customStatus: Record<string, KMCord.Json> | null = hasCustom
         ? {
             text: preset.text || "",
             ...(preset.emojiName ? { emoji_name: preset.emojiName } : {}),
@@ -99,7 +99,7 @@ function applyPreset(name: string, preset: StatusPreset): void {
         }
         : null;
 
-    const body: Record<string, Equicord.Json> = {
+    const body: Record<string, KMCord.Json> = {
         status: preset.status || "online",
         custom_status: customStatus,
     };
@@ -112,10 +112,10 @@ const settings = definePluginSettings({
     StatusPresets: {
         type: OptionType.COMPONENT,
         description: "Status Presets",
-        render: (): Equicord.UiNode => {
+        render: (): KMCord.UiNode => {
             const map = loadPresets();
             const entries = Object.entries(map);
-            const children: Equicord.UiNode[] = [
+            const children: KMCord.UiNode[] = [
                 { type: "heading", title: "Saved Status Presets", description: "Save custom statuses and apply them here." },
                 {
                     type: "row",

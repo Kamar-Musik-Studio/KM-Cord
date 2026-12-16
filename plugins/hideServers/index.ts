@@ -4,7 +4,7 @@ import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
 import { ChannelStore, GuildStore } from "@api/Stores";
 import { getUserSetting } from "@api/UserSettings";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { confirmAction } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -154,9 +154,9 @@ const settings = definePluginSettings({
     guildsList: {
         type: OptionType.COMPONENT,
         description: "Remove hidden servers",
-        render: (): Equicord.UiNode => {
+        render: (): KMCord.UiNode => {
             const hidden = hiddenGuildOnlyIds(loadHidden());
-            const children: Equicord.UiNode[] = [
+            const children: KMCord.UiNode[] = [
                 {
                     type: "row",
                     gap: 8,
@@ -245,7 +245,7 @@ const settings = definePluginSettings({
     resetHidden: {
         type: OptionType.COMPONENT,
         description: "Remove all hidden guilds from the list",
-        render: (): Equicord.UiNode => ({
+        render: (): KMCord.UiNode => ({
             type: "row",
             gap: 8,
             children: [
@@ -264,7 +264,7 @@ const settings = definePluginSettings({
 definePlugin({
     name: "HideServers",
     description: "Allows you to hide servers from the guild list and quick switcher by right clicking them",
-    authors: [EquicordDevs.bep, EquicordDevs.Panniku],
+    authors: [KMCordDevs.bep, KMCordDevs.Panniku],
     tags: ["Servers", "Utility"],
     settings,
 
@@ -275,7 +275,7 @@ definePlugin({
                 knownGuildNames.set(g.id, g.name);
             }
         }
-        const onGuildMenu = (event: Equicord.UiClickEvent) => {
+        const onGuildMenu = (event: KMCord.UiClickEvent) => {
             const guildId = event.guildId || (event.channelId ? ChannelStore.getChannel(event.channelId)?.guild_id : undefined) || "";
             if (!guildId) {
                 showToast?.("No server in context.", "warning");

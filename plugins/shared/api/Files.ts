@@ -1,2 +1,2 @@
-export const pickJson = equicord.files.pickJson.bind(equicord.files);
-export const saveJson = equicord.files.saveJson.bind(equicord.files);
+export const pickJson = kmcord.files.pickJson.bind(kmcord.files);
+export const saveJson = kmcord.files.saveJson.bind(kmcord.files);

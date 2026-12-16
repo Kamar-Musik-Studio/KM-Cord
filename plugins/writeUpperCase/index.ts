@@ -1,5 +1,5 @@
 import { definePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -13,7 +13,7 @@ const settings = definePluginSettings({
 definePlugin({
     name: "WriteUpperCase",
     description: "Changes the first Letter of each Sentence in Message Inputs to Uppercase",
-    authors: [Devs.Samwich, EquicordDevs.KrystalSkull],
+    authors: [Devs.Samwich, KMCordDevs.KrystalSkull],
     tags: ["Appearance", "Customisation", "Chat"],
     settings,
 

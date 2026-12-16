@@ -1,6 +1,6 @@
 import * as Storage from "@api/Storage";
 import { ChannelStore, GuildStore, UserStore, VoiceStateStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
 const STORAGE_KEY = "totals";
@@ -26,7 +26,7 @@ function loadTotals(): void {
 function persistTotals(): void {
     const out: Record<string, number> = {};
     for (const [uid, secs] of totals) out[uid] = secs;
-    Storage.set(STORAGE_KEY, out as unknown as Equicord.Json);
+    Storage.set(STORAGE_KEY, out as unknown as KMCord.Json);
 }
 
 function flushActive(): void {
@@ -91,7 +91,7 @@ function updateOccupant(userId: string, newChannel: string | null): void {
 definePlugin({
     name: "VoiceStats",
     description: "Shows how long you've spent in voice with each user in their profile",
-    authors: [EquicordDevs.Moowi],
+    authors: [KMCordDevs.Moowi],
     tags: ["Voice", "Friends"],
 
     start() {

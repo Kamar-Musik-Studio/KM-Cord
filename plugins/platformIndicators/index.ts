@@ -4,7 +4,7 @@ import { addProfileSection, updateProfileSection } from "@api/ProfileSections";
 import { definePluginSettings } from "@api/Settings";
 import { PresenceStore, UserStore } from "@api/Stores";
 import { registerStyle } from "@api/Styles";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const STYLE_ID = "platform-indicators";
@@ -238,7 +238,7 @@ const settings = definePluginSettings({
         restartNeeded: true,
         onChange: () => syncSlots(),
         options: [
-            { label: "Equicord", value: "equicord", default: true },
+            { label: "KM-Cord", value: "kmcord", default: true },
             { label: "Suncord", value: "suncord" },
             { label: "Vencord", value: "vencord" },
         ],
@@ -312,7 +312,7 @@ function recordMergedPresences(merged?: { friends?: any[]; guilds?: any[][] }): 
 definePlugin({
     name: "PlatformIndicators",
     description: "Adds platform indicators (Desktop, Mobile, Web...) to users",
-    authors: [Devs.kemo, Devs.TheSun, Devs.Nuckyz, Devs.Ven, EquicordDevs.neoarz],
+    authors: [Devs.kemo, Devs.TheSun, Devs.Nuckyz, Devs.Ven, KMCordDevs.neoarz],
     isVencord: true,
     isModified: true,
     tags: ["Appearance"],

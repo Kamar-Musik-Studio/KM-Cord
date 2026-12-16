@@ -2,7 +2,7 @@ import { addContextMenuItem } from "@api/ContextMenu";
 import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, GuildStore, RelationshipStore, UserStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { openModal, showAlert } from "@utils/modal";
 import definePlugin, { OptionType } from "@utils/types";
 import { timestampFromSnowflake } from "../shared/snowflake";
@@ -137,7 +137,7 @@ async function openGuildInfoModal(guildId: string): Promise<void> {
     type TabId = "info" | "friends" | "mutual" | "blocked" | "ignored";
     let currentTab: TabId = "info";
 
-    const statField = (label: string, value: string): Equicord.UiNode => ({
+    const statField = (label: string, value: string): KMCord.UiNode => ({
         type: "stack",
         gap: 2,
         flexGrow: 1,
@@ -147,7 +147,7 @@ async function openGuildInfoModal(guildId: string): Promise<void> {
         ],
     });
 
-    const renderUserList = (users: Record<string, any>[], emptyText: string, extra?: (u: Record<string, any>) => string): Equicord.UiNode => {
+    const renderUserList = (users: Record<string, any>[], emptyText: string, extra?: (u: Record<string, any>) => string): KMCord.UiNode => {
         if (!users.length) {
             return {
                 type: "stack",
@@ -191,8 +191,8 @@ async function openGuildInfoModal(guildId: string): Promise<void> {
         };
     };
 
-    const buildBody = (): Equicord.UiNode => {
-        const tabContent: Equicord.UiNode = currentTab === "info"
+    const buildBody = (): KMCord.UiNode => {
+        const tabContent: KMCord.UiNode = currentTab === "info"
             ? {
                 type: "scroll",
                 id: "si-info-scroll",
@@ -201,7 +201,7 @@ async function openGuildInfoModal(guildId: string): Promise<void> {
                 paddingY: 6,
                 children: [
                     ...(guild.description
-                        ? [{ type: "text", text: String(guild.description), size: 13, color: "muted" } as Equicord.UiNode]
+                        ? [{ type: "text", text: String(guild.description), size: 13, color: "muted" } as KMCord.UiNode]
                         : []),
                     {
                         type: "row",
@@ -311,13 +311,13 @@ definePlugin({
     name: "ServerInfo",
     description: "Allows you to view info about a server",
     tags: ["Servers", "Utility"],
-    authors: [Devs.Ven, Devs.Nuckyz, EquicordDevs.Z1xus],
+    authors: [Devs.Ven, Devs.Nuckyz, KMCordDevs.Z1xus],
     isVencord: true,
     isModified: true,
     settings,
 
     start() {
-        const openForEvent = async (event: Equicord.UiClickEvent) => {
+        const openForEvent = async (event: KMCord.UiClickEvent) => {
             const guildId = event.guildId
                 || (event.channelId && ChannelStore.getChannel(event.channelId)?.guild_id)
                 || "";

@@ -29,7 +29,7 @@ interface StoredAudioFile {
 const makeEmptyOverride = (): Override => ({ enabled: false, selectedSound: "default", volume: 100, useFile: false, selectedFileId: undefined });
 let audioFiles: Record<string, StoredAudioFile> = {};
 let searchQuery = "";
-let previewPlayer: Equicord.AudioPlayer | undefined;
+let previewPlayer: KMCord.AudioPlayer | undefined;
 
 const capitalizeWords = (str: string): string =>
     str.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
@@ -210,13 +210,13 @@ const settings = definePluginSettings({
     overrides: {
         type: OptionType.COMPONENT,
         description: "",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const q = searchQuery.toLowerCase();
-            const cards: Equicord.UiNode[] = soundTypes
+            const cards: KMCord.UiNode[] = soundTypes
                 .filter(type => type.name.toLowerCase().includes(q) || type.id.toLowerCase().includes(q))
                 .map(type => {
                     const override = getOverride(type.id);
-                    const children: Equicord.UiNode[] = [
+                    const children: KMCord.UiNode[] = [
                         { type: "switch", id: `enabled:${type.id}`, label: type.name, value: override.enabled || false, action: `enabled:${type.id}` },
                     ];
                     if (override.enabled) {

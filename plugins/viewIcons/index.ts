@@ -65,11 +65,11 @@ function showAsset(title: string, url?: string) {
     });
 }
 
-function getGuildId(event: Equicord.UiClickEvent): string | undefined {
+function getGuildId(event: KMCord.UiClickEvent): string | undefined {
     return event.guildId || (event.channelId && ChannelStore.getChannel(event.channelId)?.guild_id);
 }
 
-async function fetchUserAsset(event: Equicord.UiClickEvent, kind: "avatar" | "banner" | "decoration" | "member") {
+async function fetchUserAsset(event: KMCord.UiClickEvent, kind: "avatar" | "banner" | "decoration" | "member") {
     const id = event.userId;
     if (!id) {
         showToast?.("No user selected.", "info");
@@ -128,7 +128,7 @@ async function fetchUserAsset(event: Equicord.UiClickEvent, kind: "avatar" | "ba
     }
 }
 
-async function showGroupIcon(event: Equicord.UiClickEvent) {
+async function showGroupIcon(event: KMCord.UiClickEvent) {
     if (!event.channelId) return;
     let channel = ChannelStore.getChannel(event.channelId);
     if (channel && Number(channel.type) !== 3) {

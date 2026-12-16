@@ -2,7 +2,7 @@ import * as DataStore from "@api/DataStore";
 import { pickJson, saveJson } from "@api/Files";
 import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { confirmAction } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -463,7 +463,7 @@ const settings = definePluginSettings({
     forgetFraming: {
         type: OptionType.COMPONENT,
         description: "Drop every remembered crop and open each picture the way Discord would.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "button",
                 id: "bie-forget",
@@ -504,7 +504,7 @@ const settings = definePluginSettings({
     transfer: {
         type: OptionType.COMPONENT,
         description: "Carry your pictures, and how each one is framed, to another device.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const shelfEntries = cachedIndex
                 .filter(entry => entry.kind === activeKind && entry.group === activeGroup)
                 .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || (b.used ?? b.added) - (a.used ?? a.added));
@@ -627,7 +627,7 @@ const settings = definePluginSettings({
                                             : "Pictures you crop land here",
                                     color: "muted" as const,
                                 }]
-                                : shown.slice(0, 12).map((entry): Equicord.UiNode => ({
+                                : shown.slice(0, 12).map((entry): KMCord.UiNode => ({
                                     type: "row",
                                     gap: 6,
                                     justify: "between",
@@ -738,7 +738,7 @@ const settings = definePluginSettings({
     clearLibrary: {
         type: OptionType.COMPONENT,
         description: "Throw away every picture you have saved.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "button",
                 id: "bie-clear",
@@ -773,7 +773,7 @@ const GUILD_PATCH_RE = /^\/guilds\/\d+(?:\?|$)/;
 definePlugin({
     name: "BetterImageEditor",
     description: "Keeps a shelf of your pictures in the avatar and banner editor, and remembers how you cropped each one.",
-    authors: [EquicordDevs.heart_menace],
+    authors: [KMCordDevs.heart_menace],
     settings,
 
     async start() {

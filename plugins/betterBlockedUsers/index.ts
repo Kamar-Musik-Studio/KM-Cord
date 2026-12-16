@@ -3,7 +3,7 @@ import { definePluginSettings } from "@api/Settings";
 import { RelationshipStore, UserStore } from "@api/Stores";
 import { registerStyle } from "@api/Styles";
 import { copyToClipboard } from "@utils/clipboard";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { confirmAction, showAlert } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -46,7 +46,7 @@ const settings = definePluginSettings({
     blockedUsers: {
         type: OptionType.COMPONENT,
         description: "Search blocked accounts by display name, username, or ID.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const all = findBlocked(query);
             page = Math.min(page, Math.max(0, Math.ceil(all.length / pageSize) - 1));
             const first = page * pageSize;
@@ -55,7 +55,7 @@ const settings = definePluginSettings({
                 gap: 6,
                 children: [
                     { type: "input", id: "blocked-users-search", value: query, placeholder: "Search users...", action: "search" },
-                    ...all.slice(first, first + pageSize).map(({ id, name }): Equicord.UiNode => ({
+                    ...all.slice(first, first + pageSize).map(({ id, name }): KMCord.UiNode => ({
                         type: "row",
                         gap: 6,
                         justify: "between",
@@ -200,7 +200,7 @@ definePlugin({
     name: "BetterBlockedUsers",
     description: "Allows you to search in blocked users list, make names selectable in settings, skips blocked profile prompt, and groups blocked / ignored messages.",
     tags: ["Appearance", "Shortcuts"],
-    authors: [EquicordDevs.TheArmagan],
+    authors: [KMCordDevs.TheArmagan],
 
     settings,
 

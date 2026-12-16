@@ -2,7 +2,7 @@
 
 A plugin is a folder under `plugins/` with an `index.ts` that calls `definePlugin`. It is bundled at build time and embedded in the loader, so adding one means a pull request here.
 
-Phoenix is a native client. There are no webpack modules, no React components and no Flux stores to reach into, so a plugin from Equicord for the normal Discord app cannot be copied over. A plugin here can do what the loader has hooks for, and nothing else. When the hook you need does not exist yet, it has to be built in Rust first.
+Phoenix is a native client. There are no webpack modules, no React components and no Flux stores to reach into, so a plugin from KM-Cord for the normal Discord app cannot be copied over. A plugin here can do what the loader has hooks for, and nothing else. When the hook you need does not exist yet, it has to be built in Rust first.
 
 ## Rules
 
@@ -51,19 +51,19 @@ definePlugin({
 - An author's `id` is their Discord user id. Put your own.
 - The description is shown to users: capital first, period at the end.
 - A plugin is off until the user turns it on, unless it sets `enabledByDefault`.
-- A port of an upstream Vencord plugin sets `isVencord: true`, and `isModified: true` as well if Equicord changed it significantly.
+- A port of an upstream Vencord plugin sets `isVencord: true`, and `isModified: true` as well if KM-Cord changed it significantly.
 
 ## What a plugin can use
 
-[`crates/equicord-loader/equicord.d.ts`](../crates/equicord-loader/equicord.d.ts) is the reference. It types everything below, with the limits of each call in its comments.
+[`crates/kmcord-loader/kmcord.d.ts`](../crates/kmcord-loader/kmcord.d.ts) is the reference. It types everything below, with the limits of each call in its comments.
 
-Import the API like Equicord does. The `@api/*` and `@utils/*` modules are in `plugins/shared` and wrap the `equicord` global, which still has everything they don't export.
+Import the API like KM-Cord does. The `@api/*` and `@utils/*` modules are in `plugins/shared` and wrap the `kmcord` global, which still has everything they don't export.
 
 | You want to | Use | A plugin that does it |
 | --- | --- | --- |
 | React to a gateway event after Discord handled it | `gateway` in the manifest, or `addGatewayListener` from `@api/Gateway` | `plugins/messageNotifier` |
-| Know when Phoenix notifies about a message, and open its channel | the `equicord:notification` event, `openChannel` from `@utils/native` | `plugins/autoJumpToMessage` |
-| Change or drop a gateway event before Discord sees it | `gatewayBefore`, or `addGatewayInterceptor` | `plugins/silentTyping` |
+| Know when Phoenix notifies about a message, and open its channel | the `kmcord:notification` event, `openChannel` from `@utils/native` | `plugins/autoJumpToMessage` |
+| Change or drop a gateway event before Discord sees it | `gatewayBefore`, or `addGatewayInterceptor` | `plugins/noTypingIndicators` |
 | Watch, change or send outgoing gateway frames | `gatewaySend` and `gatewaySendBefore`, or `addGatewaySendListener`, `addGatewaySendInterceptor` and `sendGatewayPayload` | `plugins/gameActivityToggle` |
 | Rewrite or stop a message before it is sent or edited | `onBeforeMessageSend` and `onBeforeMessageEdit`, or `addMessagePreSendListener` and `addMessagePreEditListener` from `@api/MessageEvents` | `plugins/writeUpperCase` |
 | Rewrite or cancel a REST request before it is sent | `onBeforeRestRequest`, or `RestAPI.onBeforeRequest` | `plugins/anonymiseFileNames` |
@@ -101,7 +101,7 @@ Import the API like Equicord does. The `@api/*` and `@utils/*` modules are in `p
 | Read or change Discord's user settings | `getUserSetting` and `updateUserSettings` from `@api/UserSettings` | `plugins/clientTheme` |
 | Let the user pick or save a JSON file | `pickJson` and `saveJson` from `@api/Files` | `plugins/gifCollections` |
 | Talk to a desktop app on localhost | `connectWs` and `sendUdp` from `@api/LocalSocket` | `plugins/musicControls` |
-| Add quick actions to Equicord Toolbox | `toolboxActions` in the manifest | `plugins/globalBadges` |
+| Add quick actions to KM-Cord Toolbox | `toolboxActions` in the manifest | `plugins/globalBadges` |
 | Call into Rust | `@utils/native` | `plugins/silentTyping` |
 | Patch Phoenix's code | `patches` in the manifest | `plugins/noAccountGate` |
 
@@ -115,7 +115,7 @@ Three things to keep in mind:
 
 ## Client state
 
-There are no Flux stores to read, so the loader keeps its own copy of the client state from the gateway events Phoenix gets, from READY on, with the guilds Phoenix had cached filled in from its cache database. The stores in `@api/Stores` read it synchronously and answer in Discord's raw payload shape (`global_name`, `guild_id`, `permission_overwrites`), or `undefined` when it does not know. They only have the methods this copy can answer, not all of Equicord's.
+There are no Flux stores to read, so the loader keeps its own copy of the client state from the gateway events Phoenix gets, from READY on, with the guilds Phoenix had cached filled in from its cache database. The stores in `@api/Stores` read it synchronously and answer in Discord's raw payload shape (`global_name`, `guild_id`, `permission_overwrites`), or `undefined` when it does not know. They only have the methods this copy can answer, not all of KM-Cord's.
 
 - It only knows the members the gateway sent or Phoenix cached, not every member of a guild, and the last 50 messages per channel it saw, not the history Phoenix loads.
 - `PermissionStore.can` and `PermissionStore.computePermissions` apply Discord's rules from that copy: roles, the channel's overwrites (a thread uses its parent's), administrator and owner.
@@ -125,11 +125,11 @@ There are no Flux stores to read, so the loader keeps its own copy of the client
 
 ## Settings
 
-`definePluginSettings` takes Equicord's definitions, with the same keys and defaults, so a plugin's stored settings carry over from Equicord and back through import and export. `displayName`, `placeholder`, `restartNeeded`, `onChange`, `isValid`, `min`, `max` and `stickToMarkers` work as there. `hidden` and `disabled` can be functions, asked again each time the settings are drawn. `isValid` is asked before a value the user entered is saved, and a string it returns is shown under the setting.
+`definePluginSettings` takes KM-Cord's definitions, with the same keys and defaults, so a plugin's stored settings carry over from KM-Cord and back through import and export. `displayName`, `placeholder`, `restartNeeded`, `onChange`, `isValid`, `min`, `max` and `stickToMarkers` work as there. `hidden` and `disabled` can be functions, asked again each time the settings are drawn. `isValid` is asked before a value the user entered is saved, and a string it returns is shown under the setting.
 
 | `type` | Value | Shown as |
 | --- | --- | --- |
-| `STRING`, `NUMBER`, `BOOLEAN`, `SELECT`, `SLIDER` | as in Equicord | a text input, a switch, buttons or a slider |
+| `STRING`, `NUMBER`, `BOOLEAN`, `SELECT`, `SLIDER` | as in KM-Cord | a text input, a switch, buttons or a slider |
 | `BIGINT` | a bigint, stored as a decimal string | a text input |
 | `CUSTOM` | any JSON | nothing |
 | `COMPONENT` | none | what its `render` returns, with clicks and input going to `onAction` |
@@ -138,7 +138,7 @@ A text input is one line, also with `multiline`. Changes inside a stored object 
 
 Phoenix has no React, so a `COMPONENT` returns a tree of parts from `render()` instead of a React component. A `slider` part sends the picked number to `onAction` as text, a `color` part is a swatch with a text input for the hex value.
 
-`Settings` and the `migratePlugin...` functions come from `@api/Settings` as in Equicord, and `PlainSettings` and `SettingsStore` are on the `equicord` global. A key that is not in the definitions is stored too, as with `withPrivateSettings`. `equicord.settingsSync` is `@api/SettingsSync`: backups as text or files, and the cloud.
+`Settings` and the `migratePlugin...` functions come from `@api/Settings` as in KM-Cord, and `PlainSettings` and `SettingsStore` are on the `kmcord` global. A key that is not in the definitions is stored too, as with `withPrivateSettings`. `kmcord.settingsSync` is `@api/SettingsSync`: backups as text or files, and the cloud.
 
 ## Modals
 
@@ -148,13 +148,13 @@ Phoenix has no React, so a `COMPONENT` returns a tree of parts from `render()` i
 
 ## Profile badges
 
-The API is Equicord's: `userProfileBadges: [badge]` in the manifest, or `addProfileBadge(badge)` and `removeProfileBadge(badge)` from `@api/Badges` with the same object. A badge has an `id`, `iconSrc` and `description` (the tooltip), and may have a `link` to open on click, `onClick(badge, { userId, guildId })`, `onContextMenu` for a right click, and `position` (`BadgePosition.START` or `END`).
+The API is KM-Cord's: `userProfileBadges: [badge]` in the manifest, or `addProfileBadge(badge)` and `removeProfileBadge(badge)` from `@api/Badges` with the same object. A badge has an `id`, `iconSrc` and `description` (the tooltip), and may have a `link` to open on click, `onClick(badge, { userId, guildId })`, `onContextMenu` for a right click, and `position` (`BadgePosition.START` or `END`).
 
 `shouldShow({ userId, guildId })` and `getBadges({ userId, guildId })` are asked on the JS thread when a profile shows, at most once a second for each profile, and their answer shows from the next frame on. Answer at once, a promise is ignored. The row shows donor badges first, then GlobalBadges, the `START` badges with the last added first and the contributor badges, then Phoenix's own and the `END` badges after them. On Phoenix 2.0.101558 and newer they are all in Phoenix's badge grid, with Phoenix's badge tooltip showing `largeIconSrc` (or `iconSrc`), `description` and `infoLabel`. Older builds show ours in a row above Phoenix's. `component` and `props` have no meaning here. `name`, `detail`, `obtainedAt` and `rarity` are kept but not shown.
 
 ## Member list decorators
 
-The API is Equicord's: `renderMemberListDecorator(props)` in the manifest, or `addMemberListDecorator(identifier, render, onlyIn)` and `removeMemberListDecorator(identifier)` from `@api/MemberListDecorators`. `onlyIn` is `"guilds"` or `"dms"`. `props` has the `type` of the list (`"guild"` or `"dm"`), the `user`, the `channel` in the DM list and `isOwner` in a member list, as raw payloads, and `guildId`.
+The API is KM-Cord's: `renderMemberListDecorator(props)` in the manifest, or `addMemberListDecorator(identifier, render, onlyIn)` and `removeMemberListDecorator(identifier)` from `@api/MemberListDecorators`. `onlyIn` is `"guilds"` or `"dms"`. `props` has the `type` of the list (`"guild"` or `"dm"`), the `user`, the `channel` in the DM list and `isOwner` in a member list, as raw payloads, and `guildId`.
 
 There is no JSX here. `render` returns a decoration, an array of them or nothing. A decoration is `{ icon, text, color, background, size, tooltip, onClick }` with at least an `icon` (one of Phoenix's icon paths or an https URL) or a `text`.
 
@@ -164,9 +164,9 @@ There is no JSX here. `render` returns a decoration, an array of them or nothing
 
 `addContextMenuItem(navId, row)` from `@api/ContextMenu` returns a function that removes the row, and `updateContextMenuItem(navId, id, patch)`, `removeContextMenuItem(navId, id)` and `listContextMenuItems(navId)` work on it later. `navId` names the menu: `message`, `user-context`, `channel-context` (threads too), `channel-category-context`, `gdm-context`, `guild-context`, `image-context` and the others `classify_menu` returns in `plugin_api/context_menu.rs`.
 
-A row is `{ id, label, onClick(event) }`, and `event` has the `messageId`, `channelId`, `guildId` and `userId` the menu was opened on, where known, and the modifier keys held on the click. A boolean `checked` makes it a checkbox, with `radio: true` a radio row. A click does not change `checked`, call `updateContextMenuItem` for that. `danger` draws the row red, `icon` is one of Phoenix's icon paths, `after` and `before` place it next to the row with that label, and `requires` (`"guild"`, `"message"` and so on, see `equicord.d.ts`) hides it where that is missing.
+A row is `{ id, label, onClick(event) }`, and `event` has the `messageId`, `channelId`, `guildId` and `userId` the menu was opened on, where known, and the modifier keys held on the click. A boolean `checked` makes it a checkbox, with `radio: true` a radio row. A click does not change `checked`, call `updateContextMenuItem` for that. `danger` draws the row red, `icon` is one of Phoenix's icon paths, `after` and `before` place it next to the row with that label, and `requires` (`"guild"`, `"message"` and so on, see `kmcord.d.ts`) hides it where that is missing.
 
-`render(context)` decides per opening, like the patch callbacks of Equicord. `context` has the `navId` and the ids the menu was opened on. It is asked on the JS thread once each time the menu opens, while Phoenix waits up to 100 ms, and returns what to change for this opening (`label`, `checked`, `danger`, `icon`, `children`, `onClick`), `{}` to show the row as it is, or null to hide it. A row whose plugin does not answer in time is hidden.
+`render(context)` decides per opening, like the patch callbacks of KM-Cord. `context` has the `navId` and the ids the menu was opened on. It is asked on the JS thread once each time the menu opens, while Phoenix waits up to 100 ms, and returns what to change for this opening (`label`, `checked`, `danger`, `icon`, `children`, `onClick`), `{}` to show the row as it is, or null to hide it. A row whose plugin does not answer in time is hidden.
 
 `children` makes a submenu, with `{ type: "separator" }` for a line, and children can have children of their own. Radio rows show the same check mark as checkboxes. The server menu may show a row with `children` as a plain row.
 
@@ -178,7 +178,7 @@ A command with a `usage` string reads its own text instead: `execute(ctx)` gets 
 
 ## Audio
 
-`@api/AudioPlayer` is Equicord's AudioPlayer API. `audio` is a name from `defaultAudioNames()` such as `"message1"`, an https or localhost URL, or a base64 data URI. Files on disk and blob URLs are not played. Volume goes from 0 to 100 and speed from 0.0625 to 16. Each plugin can hold 64 players, and they all stop with the plugin.
+`@api/AudioPlayer` is KM-Cord's AudioPlayer API. `audio` is a name from `defaultAudioNames()` such as `"message1"`, an https or localhost URL, or a base64 data URI. Files on disk and blob URLs are not played. Volume goes from 0 to 100 and speed from 0.0625 to 16. Each plugin can hold 64 players, and they all stop with the plugin.
 
 A processor gets `{ audio, type, volume, speed }` and changes it in place. The processors of all plugins run in turn for each sound a plugin loads and for each sound Phoenix plays. For Phoenix's sounds they have the same 100 ms as other handlers that run before Phoenix goes on, and Phoenix's volume already includes the user's sound volume. A Discord sound name at speed 1 plays through Phoenix, anything else through the player of the operating system.
 
@@ -190,7 +190,7 @@ When a plugin needs something only Rust can do, the Rust side registers a functi
 
 1. Write the hook or patch in the loader, with its locator test. See [architecture.md](architecture.md#hooks-and-patches).
 2. Register the function with `plugins::natives::register` once the hook is in place, the way `patches/typing.rs` registers `setSilentTyping`.
-3. Add it to `Equicord.Natives` in `equicord.d.ts` as an optional member, and export it from `plugins/shared/utils/native.ts`.
+3. Add it to `KM-Cord.Natives` in `kmcord.d.ts` as an optional member, and export it from `plugins/shared/utils/native.ts`.
 4. In the plugin, check that it is there before calling it. It is missing on a build where the hook could not be installed.
 
 ## Declared patches
@@ -210,15 +210,15 @@ pnpm --dir plugins run bundle
 cargo build --release
 ```
 
-Then start Phoenix as the [README](../README.md#running) says and turn the plugin on in Settings, Equicord, Plugins. What the plugin logs and every error it throws is in `equicord.log`.
+Then start Phoenix as the [README](../README.md#running) says and turn the plugin on in Settings, KM-Cord, Plugins. What the plugin logs and every error it throws is in `kmcord.log`.
 
-A loader built with the `dev` feature also reads `.js` files from the `plugins` folder of the Equicord folder and reloads one when it changes, which saves the rebuild while you work on the TypeScript:
+A loader built with the `dev` feature also reads `.js` files from the `plugins` folder of the KM-Cord folder and reloads one when it changes, which saves the rebuild while you work on the TypeScript:
 
 ```sh
-cargo build --release -p equicord-loader --features dev
+cargo build --release -p kmcord-loader --features dev
 ```
 
-Copy your bundle from `dist/plugins` into that folder. A file there replaces the built-in plugin of the same name. [architecture.md](architecture.md#files-on-disk) says where the Equicord folder is.
+Copy your bundle from `dist/plugins` into that folder. A file there replaces the built-in plugin of the same name. [architecture.md](architecture.md#files-on-disk) says where the KM-Cord folder is.
 
 ## Before the pull request
 

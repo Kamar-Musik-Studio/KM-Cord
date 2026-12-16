@@ -1,1 +1,1 @@
-export const getCachedUser = equicord.users.get.bind(equicord.users);
+export const getCachedUser = kmcord.users.get.bind(kmcord.users);

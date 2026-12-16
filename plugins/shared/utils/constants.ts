@@ -2,264 +2,264 @@ export interface Dev {
     name: string;
     id: string;
     badge?: boolean;
-    equicord?: boolean;
+    kmcord?: boolean;
 }
 
 export const Devs = Object.freeze({
     Ven: {
         name: "V",
         id: "343383572805058560",
-        equicord: true,
+        kmcord: true,
     },
     thororen: {
         name: "thororen",
         id: "848339671629299742",
-        equicord: true,
+        kmcord: true,
     },
     Cyn: {
         name: "Cynosphere",
         id: "150745989836308480",
-        equicord: true,
+        kmcord: true,
     },
     Megu: {
         name: "Megumin",
         id: "545581357812678656",
-        equicord: true,
+        kmcord: true,
     },
     Samu: {
         name: "Samu",
         id: "702973430449832038",
-        equicord: true,
+        kmcord: true,
     },
     Nyako: {
         name: "nyako",
         id: "118437263754395652",
-        equicord: true,
+        kmcord: true,
     },
     MaiKokain: {
         name: "Mai",
         id: "722647978577363026",
-        equicord: true,
+        kmcord: true,
     },
     amy: {
         name: "Amy",
         id: "603229858612510720",
-        equicord: true,
+        kmcord: true,
     },
     Nuckyz: {
         name: "Nuckyz",
         id: "235834946571337729",
-        equicord: true,
+        kmcord: true,
     },
     D3SOX: {
         name: "D3SOX",
         id: "201052085641281538",
-        equicord: true,
+        kmcord: true,
     },
     Nickyux: {
         name: "Nickyux",
         id: "427146305651998721",
-        equicord: true,
+        kmcord: true,
     },
     JacobTm: {
         name: "Jacob.Tm",
         id: "302872992097107991",
-        equicord: true,
+        kmcord: true,
     },
     afn: {
         name: "afn",
         id: "420043923822608384",
-        equicord: true,
+        kmcord: true,
     },
     KraXen72: {
         name: "KraXen72",
         id: "379304073515499530",
-        equicord: true,
+        kmcord: true,
     },
     TheSun: {
         name: "sunnie",
         id: "406028027768733696",
-        equicord: true,
+        kmcord: true,
     },
     SammCheese: {
         name: "Samm-Cheese",
         id: "372148345894076416",
-        equicord: true,
+        kmcord: true,
     },
     Aria: {
         name: "Syncxv",
         id: "549244932213309442",
-        equicord: true,
+        kmcord: true,
     },
     TheKodeToad: {
         name: "TheKodeToad",
         id: "706152404072267788",
-        equicord: true,
+        kmcord: true,
     },
     LordElias: {
         name: "LordElias",
         id: "319460781567639554",
-        equicord: true,
+        kmcord: true,
     },
     AutumnVN: {
         name: "AutumnVN",
         id: "393694671383166998",
-        equicord: true,
+        kmcord: true,
     },
     RyanCaoDev: {
         name: "RyanCaoDev",
         id: "952235800110694471",
-        equicord: true,
+        kmcord: true,
     },
     UwUDev: {
         name: "UwU",
         id: "691413039156690994",
-        equicord: true,
+        kmcord: true,
     },
     ImLvna: {
         name: "lillith <3",
         id: "799319081723232267",
-        equicord: true,
+        kmcord: true,
     },
     HypedDomi: {
         name: "HypedDomi",
         id: "354191516979429376",
-        equicord: true,
+        kmcord: true,
     },
     castdrian: {
         name: "castdrian",
         id: "224617799434108928",
-        equicord: true,
+        kmcord: true,
     },
     bb010g: {
         name: "bb010g",
         id: "72791153467990016",
-        equicord: true,
+        kmcord: true,
     },
     ant0n: {
         name: "ant0n",
         id: "145224646868860928",
-        equicord: true,
+        kmcord: true,
     },
     Korbo: {
         name: "Korbo",
         id: "455856406420258827",
-        equicord: true,
+        kmcord: true,
     },
     Samwich: {
         name: "Samwich",
         id: "976176454511509554",
-        equicord: true,
+        kmcord: true,
     },
     Av32000: {
         name: "Av32000",
         id: "593436735380127770",
-        equicord: true,
+        kmcord: true,
     },
     Kyuuhachi: {
         name: "Kyuuhachi",
         id: "236588665420251137",
-        equicord: true,
+        kmcord: true,
     },
     nin0dev: {
         name: "nin0dev",
         id: "1395533040914141235",
-        equicord: true,
+        kmcord: true,
     },
     Inbestigator: {
         name: "Inbestigator",
         id: "761777382041714690",
-        equicord: true,
+        kmcord: true,
     },
     newwares: {
         name: "newwares",
         id: "421405303951851520",
-        equicord: true,
+        kmcord: true,
     },
     Sqaaakoi: {
         name: "Sqaaakoi",
         id: "259558259491340288",
-        equicord: true,
+        kmcord: true,
     },
     iamme: {
         name: "i am me",
         id: "984392761929256980",
-        equicord: true,
+        kmcord: true,
     },
     HAHALOSAH: {
         name: "HAHALOSAH",
         id: "903418691268513883",
-        equicord: true,
+        kmcord: true,
     },
     ImBanana: {
         name: "Im_Banana",
         id: "635250116688871425",
-        equicord: true,
+        kmcord: true,
     },
     ScattrdBlade: {
         name: "ScattrdBlade",
         id: "678007540608532491",
-        equicord: true,
+        kmcord: true,
     },
     Moxxie: {
         name: "Moxxie",
         id: "712653921692155965",
-        equicord: true,
+        kmcord: true,
     },
     Ethan: {
         name: "Ethan",
         id: "721717126523781240",
-        equicord: true,
+        kmcord: true,
     },
     nyx: {
         name: "verticalsync.",
         id: "1280505961546649633",
-        equicord: true,
+        kmcord: true,
     },
     Joona: {
         name: "Joona",
         id: "297410829589020673",
-        equicord: true,
+        kmcord: true,
     },
     sadan: {
         name: "sadan",
         id: "521819891141967883",
-        equicord: true,
+        kmcord: true,
     },
     Obsidian: {
         name: "Obsidian",
         id: "683171006717755446",
-        equicord: true,
+        kmcord: true,
     },
     SerStars: {
         name: "SerStars",
         id: "861631850681729045",
-        equicord: true,
+        kmcord: true,
     },
     niko: {
         name: "niko",
         id: "341377368075796483",
-        equicord: true,
+        kmcord: true,
     },
     SomeAspy: {
         name: "SomeAspy",
         id: "516750892372852754",
-        equicord: true,
+        kmcord: true,
     },
     prism: {
         name: "prism",
         id: "390884143749136386",
-        equicord: true,
+        kmcord: true,
     },
     creations: {
         name: "creations",
         id: "209830981060788225",
-        equicord: true,
+        kmcord: true,
     },
     Davri: {
         name: "Davri",
         id: "457579346282938368",
-        equicord: true,
+        kmcord: true,
     },
     Apexo: {
         name: "Apexo",
@@ -730,7 +730,7 @@ export const Devs = Object.freeze({
     },
 } satisfies Record<string, Dev>);
 
-export const EquicordDevs = Object.freeze({
+export const KMCordDevs = Object.freeze({
     lethied: {
         name: "lethied",
         id: "892246841016590386",

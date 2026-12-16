@@ -100,9 +100,9 @@ const settings = definePluginSettings({
     tagConfiguration: {
         type: OptionType.COMPONENT,
         description: "The tag configuration component",
-        render(): Equicord.UiNode {
-            const cards: Equicord.UiNode[] = Object.entries(tagsMap).map(([tag, ids]) => {
-                const userButtons: Equicord.UiNode[] = ids.map(uid => {
+        render(): KMCord.UiNode {
+            const cards: KMCord.UiNode[] = Object.entries(tagsMap).map(([tag, ids]) => {
+                const userButtons: KMCord.UiNode[] = ids.map(uid => {
                     const u = UserStore.getUser(uid);
                     const label = u?.global_name || u?.username || uid;
                     return {

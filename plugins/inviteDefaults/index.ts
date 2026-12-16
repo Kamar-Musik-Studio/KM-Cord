@@ -1,5 +1,5 @@
 import { definePluginSettings } from "@api/Settings";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -39,7 +39,7 @@ const settings = definePluginSettings({
 definePlugin({
     name: "InviteDefaults",
     description: "Allows you to edit the default values when creating server invites.",
-    authors: [EquicordDevs.VillainsRule],
+    authors: [KMCordDevs.VillainsRule],
     tags: ["Servers"],
     settings,
 

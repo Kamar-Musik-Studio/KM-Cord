@@ -1,7 +1,7 @@
 import * as DataStore from "@api/DataStore";
 import { definePluginSettings } from "@api/Settings";
 import { registerStyle } from "@api/Styles";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const WORDS_KEY = "ContentWarning_words";
@@ -33,8 +33,8 @@ const settings = definePluginSettings({
     flagged: {
         type: OptionType.COMPONENT,
         description: "Configure trigger words to blur/spoiler automatically",
-        render(): Equicord.UiNode {
-            const rows: Equicord.UiNode[] = flaggedWords.map((word, idx) => ({
+        render(): KMCord.UiNode {
+            const rows: KMCord.UiNode[] = flaggedWords.map((word, idx) => ({
                 type: "row",
                 gap: 6,
                 justify: "between",
@@ -134,7 +134,7 @@ definePlugin({
     name: "ContentWarning",
     description: "Allows you to specify certain trigger words that will be blurred by default. Hovering/Clicking on the blurred content will reveal it.",
     tags: ["Appearance", "Utility"],
-    authors: [EquicordDevs.camila314],
+    authors: [KMCordDevs.camila314],
     settings,
 
     async start() {

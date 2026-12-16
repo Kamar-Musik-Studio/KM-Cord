@@ -1,6 +1,6 @@
-export const addGatewayListener = equicord.gateway.on.bind(equicord.gateway);
-export const addGatewayInterceptor = equicord.gateway.before.bind(equicord.gateway);
-export const addGatewaySendInterceptor = equicord.gateway.beforeSend.bind(equicord.gateway);
-export const addGatewaySendListener = equicord.gateway.onSend.bind(equicord.gateway);
-export const sendGatewayPayload = equicord.gateway.send.bind(equicord.gateway);
-export const dispatchGatewayEvent = equicord.gateway.dispatch.bind(equicord.gateway);
+export const addGatewayListener = kmcord.gateway.on.bind(kmcord.gateway);
+export const addGatewayInterceptor = kmcord.gateway.before.bind(kmcord.gateway);
+export const addGatewaySendInterceptor = kmcord.gateway.beforeSend.bind(kmcord.gateway);
+export const addGatewaySendListener = kmcord.gateway.onSend.bind(kmcord.gateway);
+export const sendGatewayPayload = kmcord.gateway.send.bind(kmcord.gateway);
+export const dispatchGatewayEvent = kmcord.gateway.dispatch.bind(kmcord.gateway);

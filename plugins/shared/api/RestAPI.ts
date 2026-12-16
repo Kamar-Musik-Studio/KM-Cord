@@ -1,1 +1,1 @@
-export const { RestAPI } = equicord;
+export const { RestAPI } = kmcord;

@@ -124,7 +124,7 @@ const ACTIVITY_TYPE_OPTIONS = [
 
 const STREAM_URL_RE = /https?:\/\/(www\.)?(twitch\.tv|youtube\.com)\/\w+/;
 
-function renderRunningActivities(): Equicord.UiNode {
+function renderRunningActivities(): KMCord.UiNode {
     const acts = (PresenceStore.getStatus()?.activities ?? []).filter((a: any) => {
         if (!a?.application_id) return false;
         const flags = Number(a.flags ?? 0);
@@ -142,10 +142,10 @@ const settings = definePluginSettings({
     replacedAppIds: {
         type: OptionType.COMPONENT,
         description: "Configure RPC application ID overrides (variables: :name:, :details:, :state:, :large_image:, :large_text:, :small_image:, :small_text:; set to 'null' to hide)",
-        render(): Equicord.UiNode {
-            const cards: Equicord.UiNode[] = rules.map((rule, idx) => {
+        render(): KMCord.UiNode {
+            const cards: KMCord.UiNode[] = rules.map((rule, idx) => {
                 const valid = isValidSnowflake(rule.appId);
-                const children: Equicord.UiNode[] = [
+                const children: KMCord.UiNode[] = [
                     {
                         type: "row",
                         gap: 8,

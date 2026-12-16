@@ -1,5 +1,5 @@
 import { definePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { getDebugInfo } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -11,7 +11,7 @@ function isDecorEnabled(): boolean {
     }
 }
 
-function sectionHeader(title: string): Equicord.UiNode {
+function sectionHeader(title: string): KMCord.UiNode {
     return {
         type: "stack",
         gap: 4,
@@ -26,7 +26,7 @@ const settings = definePluginSettings({
     userProfileHeader: {
         type: OptionType.COMPONENT,
         description: "User Profile",
-        render(): Equicord.UiNode { return sectionHeader("User Profile"); },
+        render(): KMCord.UiNode { return sectionHeader("User Profile"); },
     },
     removeAvatarDecoration: {
         type: OptionType.BOOLEAN,
@@ -77,7 +77,7 @@ const settings = definePluginSettings({
     accessibilityNotice: {
         type: OptionType.COMPONENT,
         description: "Accessibility notice",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "notice",
                 icon: "icons/CircleInformation.svg",
@@ -89,7 +89,7 @@ const settings = definePluginSettings({
     friendsListHeader: {
         type: OptionType.COMPONENT,
         description: "Above Friends/DMs List",
-        render(): Equicord.UiNode { return sectionHeader("Above Friends/DMs List"); },
+        render(): KMCord.UiNode { return sectionHeader("Above Friends/DMs List"); },
     },
     removeShopAboveDms: {
         type: OptionType.BOOLEAN,
@@ -118,7 +118,7 @@ const settings = definePluginSettings({
     miscHeader: {
         type: OptionType.COMPONENT,
         description: "Misc",
-        render(): Equicord.UiNode { return sectionHeader("Misc"); },
+        render(): KMCord.UiNode { return sectionHeader("Misc"); },
     },
     removeServerBoostInfo: {
         type: OptionType.BOOLEAN,
@@ -337,7 +337,7 @@ definePlugin({
     name: "Declutter",
     description: "Cleans up Discord by removing non-essential UI elements like profile effects, shop tabs, boosts, and more.",
     tags: ["Appearance", "Customisation"],
-    authors: [EquicordDevs.Leon135, Devs.prism, Devs.Kyuuhachi, Devs.SomeAspy],
+    authors: [KMCordDevs.Leon135, Devs.prism, Devs.Kyuuhachi, Devs.SomeAspy],
     settings,
 
     start() {

@@ -1,5 +1,5 @@
 import { registerStyle } from "@api/Styles";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
 const STYLE_CSS = `
@@ -31,7 +31,7 @@ definePlugin({
     name: "BetterMutualServers",
     description: "Shows roles and join dates in the Mutual Servers list.",
     tags: ["Roles", "Servers"],
-    authors: [EquicordDevs.Z1xus],
+    authors: [KMCordDevs.Z1xus],
 
     start() {
         cleanups.push(

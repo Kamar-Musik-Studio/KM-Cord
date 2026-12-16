@@ -1,6 +1,6 @@
 import { ChannelStore, UserStore, VoiceStateStore } from "@api/Stores";
 import { registerStyle, unregisterStyle } from "@api/Styles";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
 const STYLE_ID = "full-vc-pfp";
@@ -58,7 +58,7 @@ definePlugin({
     name: "FullVCPFP",
     description: "Makes avatars take up the entire vc tile",
     tags: ["Appearance", "Voice"],
-    authors: [EquicordDevs.mochienya],
+    authors: [KMCordDevs.mochienya],
 
     start() {
         started = true;

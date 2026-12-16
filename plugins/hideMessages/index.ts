@@ -3,7 +3,7 @@ import { addMessagePopoverButton } from "@api/MessagePopover";
 import { updateMessage } from "@api/MessageUpdater";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 import { getContextMessage } from "../viewRaw/messageContext";
@@ -23,7 +23,7 @@ async function hideMessage(event: { channelId?: string; messageId?: string; }): 
     if (hiddenMessages.has(messageId)) return "This message is already hidden.";
     hiddenMessages.set(messageId, { channelId, original });
     updateMessage(channelId, messageId, {
-        __equicordHidden: true,
+        __kmcordHidden: true,
         content: "[Hidden Message]",
         attachments: [],
         embeds: [],
@@ -34,7 +34,7 @@ async function hideMessage(event: { channelId?: string; messageId?: string; }): 
     return "Temporarily hid message until restart.";
 }
 
-function handleHideClick(event: Equicord.UiClickEvent) {
+function handleHideClick(event: KMCord.UiClickEvent) {
     void hideMessage(event).then(result => {
         if (active) showToast?.(result, "info");
     });
@@ -87,7 +87,7 @@ const settings = definePluginSettings({
 
 function clearHiddenMessages() {
     for (const [messageId, { channelId, original }] of hiddenMessages) {
-        updateMessage(channelId, messageId, { ...original, __equicordHidden: false });
+        updateMessage(channelId, messageId, { ...original, __kmcordHidden: false });
     }
     hiddenMessages.clear();
     hiddenChannels.clear();
@@ -97,7 +97,7 @@ definePlugin({
     name: "HideMessages",
     description: "Temporarily hide messages and DMs until you restart.",
     tags: ["Chat", "Utility"],
-    authors: [EquicordDevs.yash],
+    authors: [KMCordDevs.yash],
     settings,
 
     start() {

@@ -6,7 +6,7 @@ import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, MessageStore, UserStore } from "@api/Stores";
 import { setUiExtensionHidden } from "@api/UI";
 import { copyToClipboard } from "@utils/clipboard";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { confirmAction } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -300,7 +300,7 @@ definePlugin({
     name: "Ghosted",
     description: "A cute ghost will appear if you don't answer their DMs",
     tags: ["Chat", "Utility"],
-    authors: [EquicordDevs.vei, Devs.sadan, EquicordDevs.justjxke, Devs.iamme],
+    authors: [KMCordDevs.vei, Devs.sadan, KMCordDevs.justjxke, Devs.iamme],
     settings,
 
     async start() {
@@ -310,7 +310,7 @@ definePlugin({
         if (saved && typeof saved === "object") ghostedDms = { ...saved };
         scanCachedDms();
 
-        const unghostHandler = (event: Equicord.UiClickEvent) => {
+        const unghostHandler = (event: KMCord.UiClickEvent) => {
             const channelId = event.channelId || (event.userId ? findDmChannelForUser(event.userId) : undefined);
             if (!channelId) {
                 showToast?.("Ghosted: no DM channel in context", "info");
@@ -349,7 +349,7 @@ definePlugin({
         clearedChannels.clear();
     },
 
-    onBeforeMessageSend(channelId: string, message: Equicord.OutgoingMessage) {
+    onBeforeMessageSend(channelId: string, message: KMCord.OutgoingMessage) {
         if (!channelId) return;
         clearedChannels.delete(channelId);
         if (ghostedDms[channelId]) {

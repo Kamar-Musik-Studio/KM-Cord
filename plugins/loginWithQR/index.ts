@@ -1,7 +1,7 @@
 import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { readClipboard } from "@utils/clipboard";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -102,7 +102,7 @@ const settings = definePluginSettings({
     scanQr: {
         type: OptionType.COMPONENT,
         description: "Scan a QR code",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             if (!active) {
                 return {
                     type: "text",
@@ -226,7 +226,7 @@ definePlugin({
     name: "LoginWithQR",
     description: "Allows you to login to another device by scanning a login QR code, just like on mobile!",
     tags: ["Utility"],
-    authors: [EquicordDevs.nexpid],
+    authors: [KMCordDevs.nexpid],
     settings,
     start() {
         active = true;

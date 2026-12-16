@@ -2,7 +2,7 @@ import { sendGatewayPayload } from "@api/Gateway";
 import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
 import { ChannelStore, GuildStore, UserStore, VoiceStateStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const STORAGE_KEY = "lastVoiceSession";
@@ -106,7 +106,7 @@ function shouldSkipEmpty(session: SavedSession): boolean {
 definePlugin({
     name: "VoiceRejoin",
     description: "Rejoins DM/Server call automatically when restarting Discord.",
-    authors: [EquicordDevs.omaw, EquicordDevs.keircn],
+    authors: [KMCordDevs.omaw, KMCordDevs.keircn],
     tags: ["Servers", "Utility", "Voice"],
     settings,
 
@@ -127,7 +127,7 @@ definePlugin({
                         selfMute: Boolean(vs.self_mute),
                         selfDeaf: Boolean(vs.self_deaf),
                     };
-                    Storage.set(STORAGE_KEY, session as unknown as Equicord.Json);
+                    Storage.set(STORAGE_KEY, session as unknown as KMCord.Json);
                 }
             }
         }
@@ -235,7 +235,7 @@ definePlugin({
                             selfMute: Boolean(vs.self_mute),
                             selfDeaf: Boolean(vs.self_deaf),
                         };
-                        Storage.set(STORAGE_KEY, session as unknown as Equicord.Json);
+                        Storage.set(STORAGE_KEY, session as unknown as KMCord.Json);
                     }
                 } else {
                     Storage.delete(STORAGE_KEY);

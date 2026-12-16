@@ -1,5 +1,5 @@
-export const showNotification = equicord.notifications.show.bind(equicord.notifications);
-export const openNotificationLog = equicord.notifications.openLog.bind(equicord.notifications);
-export const getNotificationLog = equicord.notifications.getLog.bind(equicord.notifications);
-export const deleteNotification = equicord.notifications.delete.bind(equicord.notifications);
-export const clearNotificationLog = equicord.notifications.clear.bind(equicord.notifications);
+export const showNotification = kmcord.notifications.show.bind(kmcord.notifications);
+export const openNotificationLog = kmcord.notifications.openLog.bind(kmcord.notifications);
+export const getNotificationLog = kmcord.notifications.getLog.bind(kmcord.notifications);
+export const deleteNotification = kmcord.notifications.delete.bind(kmcord.notifications);
+export const clearNotificationLog = kmcord.notifications.clear.bind(kmcord.notifications);

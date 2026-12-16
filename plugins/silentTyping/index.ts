@@ -3,7 +3,7 @@ import { sendBotMessage } from "@api/Commands";
 import { addContextMenuItem, updateContextMenuItem } from "@api/ContextMenu";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, MessageStore, UserStore, VoiceStateStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { setSilentTyping, showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -267,7 +267,7 @@ function performAction(action: string, channelId?: string, guildId?: string) {
             break;
         }
         case "settings":
-            showToast?.("Open Equicord Settings > SilentTyping to edit plugin options.", "info");
+            showToast?.("Open KM-Cord Settings > SilentTyping to edit plugin options.", "info");
             break;
     }
 }
@@ -316,7 +316,7 @@ function parseBoolArg(val: string | undefined): boolean | undefined {
 definePlugin({
     name: "SilentTyping",
     description: "Hide that you are typing",
-    authors: [Devs.Ven, Devs.Rini, Devs.ImBanana, EquicordDevs.Etorix],
+    authors: [Devs.Ven, Devs.Rini, Devs.ImBanana, KMCordDevs.Etorix],
     isVencord: true,
     isModified: true,
     tags: ["Chat", "Privacy"],
@@ -439,7 +439,7 @@ definePlugin({
         if (channelId && blockTyping(channelId)) return { cancel: true };
     },
     gatewayBefore: {
-        "equicord:typing-before"(data) {
+        "kmcord:typing-before"(data) {
             if (typeof data?.channel_id !== "string" || blockTyping(data.channel_id)) return false;
             return { allow: true };
         },

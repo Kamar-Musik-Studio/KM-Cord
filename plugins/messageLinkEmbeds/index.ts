@@ -203,7 +203,7 @@ const settings = definePluginSettings({
     clearMessageCache: {
         type: OptionType.COMPONENT,
         description: "Clear the linked message cache",
-        render: (): Equicord.UiNode => ({
+        render: (): KMCord.UiNode => ({
             type: "row",
             gap: 8,
             children: [

@@ -19,7 +19,7 @@ const settings = definePluginSettings({
     hotkey: {
         description: "The hotkey to open the command palette.",
         type: OptionType.COMPONENT,
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "stack",
                 gap: 6,

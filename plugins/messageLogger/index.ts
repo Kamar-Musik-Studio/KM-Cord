@@ -3,7 +3,7 @@ import { updateMessage } from "@api/MessageUpdater";
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, GuildStore, MessageStore, UserStore } from "@api/Stores";
 import { registerStyle } from "@api/Styles";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { openModal } from "@utils/modal";
 import { getDebugInfo, showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -19,6 +19,10 @@ const MAX_CACHE = 2000;
 
 const TEXT_DELETE_CSS = `.messagelogger-deleted, .messagelogger-deleted * { color: var(--status-danger, #f04747) !important; }`;
 const OVERLAY_DELETE_CSS = `.messagelogger-deleted { background-color: rgba(242, 63, 66, 0.15) !important; }`;
+
+// ---------------------------------------------------------------------------
+// Port of Original KM-Cord `src/plugins/messageLogger/diffUtils.ts` (1:1)
+// ---------------------------------------------------------------------------
 
 interface DiffPart {
     type: "added" | "removed" | "unchanged";
@@ -729,7 +733,7 @@ function buildStructuredEditLines(entry: CachedMessage): StructuredEditLine[] {
     const diffActive = settings.store.showEditDiffs && !disabledDiffMessages.has(entry.id);
 
     if (diffActive && settings.store.separatedDiffs) {
-        // Exact port of Original Equicord's aggregated separatedDiffs view:
+        // Exact port of Original KM-Cord's aggregated separatedDiffs view:
         // Original content with removed words highlighted in red, then updated content with added words in green.
         const aggregated = createMessageDiff(entry.history[0].content, entry.content);
         const origSegs = buildViewSegments(aggregated, "original");
@@ -763,12 +767,12 @@ function syncRowVisuals(entry: CachedMessage): void {
     const hasHistory = doesHaveHistory(entry);
     if (!hasHistory) {
         updateMessage(entry.channelId, entry.id, {
-            __equicordClearMessageLogger: true,
+            __kmcordClearMessageLogger: true,
         });
         return;
     }
     updateMessage(entry.channelId, entry.id, {
-        __equicordMessageLogger: {
+        __kmcordMessageLogger: {
             deleted: entry.deleted,
             deleteStyle: settings.store.deleteStyle,
             highlightHidden: entry.highlightHidden,
@@ -793,17 +797,21 @@ function clearMessageHistory(entry: CachedMessage): void {
     if (wasDeleted) {
         // Completely remove the deleted message from Phoenix's UI (matching Stable's mlDeleted dispatch).
         updateMessage(entry.channelId, entry.id, {
-            __equicordHidden: true,
-            __equicordClearMessageLogger: true,
+            __kmcordHidden: true,
+            __kmcordClearMessageLogger: true,
         });
         cache.delete(entry.id);
     } else {
         updateMessage(entry.channelId, entry.id, {
-            __equicordClearMessageLogger: true,
+            __kmcordClearMessageLogger: true,
             attachments: entry.attachments,
         });
     }
 }
+
+// ---------------------------------------------------------------------------
+// Port of Original KM-Cord `HistoryModal.tsx` (native GPUI View Modal)
+// ---------------------------------------------------------------------------
 
 function formatShortTime(ms: number): string {
     const d = new Date(ms);
@@ -835,7 +843,7 @@ function openHistoryModal(entry: CachedMessage): void {
             ? createMessageDiff(currentContent, compareTo)
             : [{ type: "unchanged", text: currentContent || "(empty)" }];
 
-        const contentRowChildren: Equicord.UiNode[] = parts.map(part => ({
+        const contentRowChildren: KMCord.UiNode[] = parts.map(part => ({
             type: "text",
             text: part.text,
             size: 15,
@@ -847,7 +855,7 @@ function openHistoryModal(entry: CachedMessage): void {
             label: idx === contents.length - 1 ? `${formatShortTime(ts)} (Current)` : formatShortTime(ts),
         }));
 
-        const body: Equicord.UiNode = {
+        const body: KMCord.UiNode = {
             type: "stack",
             gap: 14,
             children: [
@@ -939,7 +947,7 @@ function handleMessageDelete(channelId: string, messageId: string, guildId?: str
 definePlugin({
     name: "MessageLogger",
     description: "Temporarily logs deleted and edited messages.",
-    authors: [Devs.rushii, Devs.Ven, Devs.AutumnVN, Devs.Nickyux, Devs.Kyuuhachi, Devs.sadan, EquicordDevs.justjxke, Devs.f3tch],
+    authors: [Devs.rushii, Devs.Ven, Devs.AutumnVN, Devs.Nickyux, Devs.Kyuuhachi, Devs.sadan, KMCordDevs.justjxke, Devs.f3tch],
     isVencord: true,
     isModified: true,
     tags: ["Chat", "Utility"],
@@ -956,7 +964,7 @@ definePlugin({
         for (const g of GuildStore.getGuilds()) recordGuildSelfRoles(g, selfId);
         applyDeleteStyle();
 
-        const onClearChannel = (event: Equicord.UiClickEvent, forceUserContext = false) => {
+        const onClearChannel = (event: KMCord.UiClickEvent, forceUserContext = false) => {
             const isUserContext = forceUserContext || event.target === "user-context";
             if (isUserContext) {
                 if (!event.userId) return;
@@ -1001,7 +1009,7 @@ definePlugin({
             );
         };
 
-        const renderClearChannel = ({ channelId }: Equicord.ContextMenuContext) =>
+        const renderClearChannel = ({ channelId }: KMCord.ContextMenuContext) =>
             [...cache.values()].some(entry => entry.channelId === channelId && doesHaveHistory(entry)) ? {} : null;
 
         const removeLabel = isMleEnabled() ? "Remove Message (Temporary)" : "Clear Message History";
@@ -1110,7 +1118,7 @@ definePlugin({
         while (cleanups.length) cleanups.pop()?.();
         for (const entry of cache.values()) {
             if (doesHaveHistory(entry)) {
-                updateMessage(entry.channelId, entry.id, { __equicordClearMessageLogger: true });
+                updateMessage(entry.channelId, entry.id, { __kmcordClearMessageLogger: true });
             }
         }
         cache.clear();
@@ -1159,7 +1167,7 @@ definePlugin({
         CHANNEL_CREATE(ch: Record<string, any>) {
             recordChannel(ch);
         },
-        "equicord:extension-click"(payload: { slot?: string; messageId?: string }) {
+        "kmcord:extension-click"(payload: { slot?: string; messageId?: string }) {
             if (payload?.slot !== "message_edit_history" || !payload.messageId) return;
             const entry = cache.get(payload.messageId);
             if (entry) openHistoryModal(entry);
@@ -1260,7 +1268,7 @@ definePlugin({
             }
         },
 
-        "equicord:local-message-delete"(data: { id?: string; channelId?: string }) {
+        "kmcord:local-message-delete"(data: { id?: string; channelId?: string }) {
             if (!data || typeof data.id !== "string" || typeof data.channelId !== "string") return;
             const prev = getOrHydrateCached(data.channelId, data.id);
             if (!prev.authorId) {

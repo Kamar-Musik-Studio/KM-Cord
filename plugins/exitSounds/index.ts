@@ -57,7 +57,7 @@ const settings = definePluginSettings({
     soundGuildId: {
         type: OptionType.COMPONENT,
         description: "Select the server containing the sound.",
-        render: (): Equicord.UiNode => {
+        render: (): KMCord.UiNode => {
             const currentGuildId = Storage.get<string>(GUILD_KEY, "");
             const guilds = GuildStore.getGuilds();
             const options = [
@@ -115,7 +115,7 @@ const settings = definePluginSettings({
     soundId: {
         type: OptionType.COMPONENT,
         description: "Enter the ID of the sound you want to play.",
-        render: (): Equicord.UiNode => {
+        render: (): KMCord.UiNode => {
             const currentSoundId = Storage.get<string>(SOUND_KEY, "");
             return {
                 type: "row",
@@ -157,7 +157,7 @@ function openExitSoundModal(initialGuildId: string): void {
     let draftGuildId = initialGuildId || Storage.get<string>(GUILD_KEY, "").trim();
     let draftSoundId = Storage.get<string>(SOUND_KEY, "").trim();
 
-    const buildBody = (): Equicord.UiNode => {
+    const buildBody = (): KMCord.UiNode => {
         const guilds = GuildStore.getGuilds();
         const options = [
             { label: "Default / None", value: "" },

@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import { registerStyle, unregisterStyle } from "@api/Styles";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -84,9 +84,9 @@ const settings = definePluginSettings({
     fontSearch: {
         type: OptionType.COMPONENT,
         description: "Search and select Google Fonts",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const current = settings.store.selectedFont;
-            const children: Equicord.UiNode[] = [
+            const children: KMCord.UiNode[] = [
                 { type: "heading", title: "Search Google Fonts", description: "Enter a Google Font family or search the Google Fonts catalog." },
             ];
             if (current) {
@@ -157,7 +157,7 @@ const settings = definePluginSettings({
             if (searchResults.length > 0) {
                 children.push({ type: "divider" });
                 for (const font of searchResults) {
-                    const cardChildren: Equicord.UiNode[] = [
+                    const cardChildren: KMCord.UiNode[] = [
                         {
                             type: "row",
                             gap: 8,
@@ -249,7 +249,7 @@ definePlugin({
     name: "FontLoader",
     description: "Loads any font from Google Fonts",
     tags: ["Appearance", "Customisation"],
-    authors: [EquicordDevs.vmohammad],
+    authors: [KMCordDevs.vmohammad],
     settings,
 
     start() {

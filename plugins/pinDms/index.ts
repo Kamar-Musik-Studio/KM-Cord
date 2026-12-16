@@ -211,7 +211,7 @@ function resolveUserDmTarget(event: { channelId?: string; userId?: string; }): s
         || (event.userId ? findDmChannelForUser(event.userId) : undefined);
 }
 
-function handleGroupDmPin(event: Equicord.UiClickEvent) {
+function handleGroupDmPin(event: KMCord.UiClickEvent) {
     const targetId = event.channelId;
     if (!targetId || Number(ChannelStore.getChannel(targetId)?.type) !== 3) {
         showToast?.("PinDMs: select a group DM channel.", "warning");

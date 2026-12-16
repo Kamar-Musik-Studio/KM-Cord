@@ -1,7 +1,7 @@
 import { RestAPI } from "@api/RestAPI";
 import { definePluginSettings } from "@api/Settings";
 import { MessageStore, UserStore } from "@api/Stores";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { log } from "@utils/Logger";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -74,7 +74,7 @@ function rememberOwnMessage(id: string) {
 definePlugin({
     name: "ReplyPingControl",
     description: "Control whether to always or never get pinged on message replies, with whitelist and blacklist features",
-    authors: [Devs.ant0n, EquicordDevs.MrDiamond, EquicordDevs.keircn],
+    authors: [Devs.ant0n, KMCordDevs.MrDiamond, KMCordDevs.keircn],
     tags: ["Chat", "Notifications"],
     settings,
 

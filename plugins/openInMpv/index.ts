@@ -1,6 +1,6 @@
 import { addContextMenuItem } from "@api/ContextMenu";
 import { definePluginSettings } from "@api/Settings";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { openExternal, showToast, spawnMpv } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 import { getContextMessage } from "../viewRaw/messageContext";
@@ -78,7 +78,7 @@ function launchInMpv(url: string): boolean {
     return true;
 }
 
-async function openMediaInMpv(event: Equicord.UiClickEvent) {
+async function openMediaInMpv(event: KMCord.UiClickEvent) {
     const message = await getContextMessage(event);
     const direct = isMediaUrl(event.value) ? discordMediaUrl(event.value) : undefined;
     const url = direct ?? extractMediaFromMessage(message);
@@ -93,7 +93,7 @@ definePlugin({
     name: "OpenInMpv",
     description: "Opens video attachments and embeds in mpv.",
     tags: ["Media"],
-    authors: [EquicordDevs.greyxp1],
+    authors: [KMCordDevs.greyxp1],
     settings,
 
     start() {

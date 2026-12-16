@@ -131,7 +131,7 @@ function extractReactionEmoji(message: Record<string, any> | undefined): string 
     return undefined;
 }
 
-function copySelectedEmoji(event: Equicord.UiClickEvent) {
+function copySelectedEmoji(event: KMCord.UiClickEvent) {
     const message = event.channelId && event.messageId
         ? MessageStore.getMessage(event.channelId, event.messageId)
         : undefined;

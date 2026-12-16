@@ -2,7 +2,7 @@ import { addContextMenuItem } from "@api/ContextMenu";
 import { addProfileSection } from "@api/ProfileSections";
 import { RestAPI } from "@api/RestAPI";
 import { RelationshipStore, UserStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin from "@utils/types";
 
@@ -76,7 +76,7 @@ function updateRelationship(r: { id?: string; type?: number; user?: { username?:
 definePlugin({
     name: "CancelFriendRequest",
     description: "Adds a way to cancel outgoing friend requests from profiles.",
-    authors: [EquicordDevs.omaw],
+    authors: [KMCordDevs.omaw],
     tags: ["Utility"],
 
     start() {

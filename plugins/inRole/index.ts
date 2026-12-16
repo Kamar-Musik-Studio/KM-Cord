@@ -119,7 +119,7 @@ function showRoleMembers(guildId: string, roleId: string, useModal: boolean): vo
     const found = getMembersInRole(guildId, roleId);
 
     if (useModal) {
-        const listChildren: Equicord.UiNode[] = found.length > 0
+        const listChildren: KMCord.UiNode[] = found.length > 0
             ? found.map(m => ({
                 type: "row",
                 align: "center",
@@ -188,7 +188,7 @@ function openRolePickerModal(guildId: string): void {
         showToast?.("InRole: no cached roles found for this server.", "warning");
         return;
     }
-    const roleRows: Equicord.UiNode[] = roles.map(([roleId, roleName]) => ({
+    const roleRows: KMCord.UiNode[] = roles.map(([roleId, roleName]) => ({
         type: "row",
         align: "center",
         justify: "between",

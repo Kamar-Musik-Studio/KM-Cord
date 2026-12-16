@@ -141,11 +141,11 @@ function openCreateTagModal(initialValue: Tag = { name: "", message: "" }): void
         const detected = parseTagArguments(message);
         return Boolean(normalizedName()) && !validateCommandName(normalizedName()) && Boolean(message) && !detected.some(arg => arg.name === "ephemeral");
     };
-    const buildFooter = (): Equicord.CustomModalFooterButton[] => [
+    const buildFooter = (): KMCord.CustomModalFooterButton[] => [
         { id: "cc-cancel", label: "Cancel", variant: "secondary", action: "cancel" },
         { id: "cc-save", label: isEdit ? "Save" : "Create", variant: "primary", disabled: !canSave(), action: "save" },
     ];
-    const buildBody = (): Equicord.UiNode => {
+    const buildBody = (): KMCord.UiNode => {
         const detectedArguments = parseTagArguments(message);
         const nameError = normalizedName() ? validateCommandName(normalizedName()) : null;
         const notice = nameError
@@ -155,7 +155,7 @@ function openCreateTagModal(initialValue: Tag = { name: "", message: "" }): void
                     ? `A tag with the name "${normalizedName()}" already exists and will be overwritten.`
                     : null);
 
-        const children: Equicord.UiNode[] = [
+        const children: KMCord.UiNode[] = [
             { type: "text", text: isEdit ? "Edit your custom command." : "Create a new tag which will be registered as a slash command.", color: "muted" },
         ];
         if (notice) children.push({ type: "notice", color: "danger", text: notice });
@@ -197,7 +197,7 @@ function openCreateTagModal(initialValue: Tag = { name: "", message: "" }): void
     });
 }
 
-function renderTagManager(): Equicord.UiNode {
+function renderTagManager(): KMCord.UiNode {
     const map = getTagsMap();
     const tags = Object.values(map);
     const normalizedName = draftName.trim().toLowerCase().replace(/^\/+/, "");
@@ -206,7 +206,7 @@ function renderTagManager(): Equicord.UiNode {
     const hasReservedEphemeral = detectedArgs.some(arg => arg.name === "ephemeral");
     const nameExists = Boolean(normalizedName && !nameError && normalizedName !== editingOriginalName && map[normalizedName]);
 
-    const children: Equicord.UiNode[] = [
+    const children: KMCord.UiNode[] = [
         {
             type: "heading",
             title: editingOriginalName ? `Edit Tag /${editingOriginalName}` : "Create Custom Command / Tag",
@@ -271,7 +271,7 @@ function renderTagManager(): Equicord.UiNode {
         });
     }
 
-    const actionButtons: Equicord.UiNode[] = [
+    const actionButtons: KMCord.UiNode[] = [
         {
             type: "button",
             id: "cc-add",

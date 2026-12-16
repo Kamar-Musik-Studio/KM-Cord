@@ -216,7 +216,7 @@ async function refreshExpiredUrls(): Promise<number> {
     return updated;
 }
 
-async function extractGifFromEvent(event: Equicord.UiClickEvent): Promise<GifEntry | null> {
+async function extractGifFromEvent(event: KMCord.UiClickEvent): Promise<GifEntry | null> {
     const msg = event.channelId && event.messageId
         ? (MessageStore.getMessage(event.channelId, event.messageId) ?? await RestAPI.get<Record<string, any>[]>({
             url: `/channels/${event.channelId}/messages`,
@@ -335,7 +335,7 @@ function syncContextMenus(): void {
     while (menuCleanups.length) menuCleanups.pop()?.();
     if (!started) return;
 
-    const addDefaultHandler = async (event: Equicord.UiClickEvent) => {
+    const addDefaultHandler = async (event: KMCord.UiClickEvent) => {
         const gif = await extractGifFromEvent(event);
         if (!gif) {
             showToast?.("GifCollections: no GIF or image found on this message", "info");
@@ -361,7 +361,7 @@ function syncContextMenus(): void {
         if (createdNew) syncContextMenus();
     };
 
-    const copyLinkHandler = async (event: Equicord.UiClickEvent) => {
+    const copyLinkHandler = async (event: KMCord.UiClickEvent) => {
         const gif = await extractGifFromEvent(event);
         if (!gif) {
             showToast?.("GifCollections: no image link on this message", "info");
@@ -414,7 +414,7 @@ function syncContextMenus(): void {
     for (const col of sortedCollections().slice(0, 12)) {
         const displayName = stripPrefix(col.name);
         const colName = col.name;
-        const addSpecificHandler = async (event: Equicord.UiClickEvent) => {
+        const addSpecificHandler = async (event: KMCord.UiClickEvent) => {
             const gif = await extractGifFromEvent(event);
             if (!gif) {
                 showToast?.("GifCollections: no GIF or image found", "info");
@@ -502,7 +502,7 @@ const settings = definePluginSettings({
     collectionsSort: {
         type: OptionType.COMPONENT,
         description: "Decide how to sort collections.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "card",
                 gap: 8,
@@ -555,7 +555,7 @@ const settings = definePluginSettings({
     importGifs: {
         type: OptionType.COMPONENT,
         description: "Import collections.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "button",
                 id: "import-gifs",
@@ -582,7 +582,7 @@ const settings = definePluginSettings({
     exportGifs: {
         type: OptionType.COMPONENT,
         description: "Export collections.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "button",
                 id: "export-gifs",
@@ -601,7 +601,7 @@ const settings = definePluginSettings({
     resetCollections: {
         type: OptionType.COMPONENT,
         description: "Reset collections.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "button",
                 id: "reset-gifs",

@@ -117,7 +117,7 @@ async function toggleMedia(channelId: string, messageId: string): Promise<string
             if (!active) return "HideMedia is disabled.";
             updateMessage(channelId, messageId, {
                 ...(original ? mediaFields(original) : {}),
-                __equicordHideMedia: false,
+                __kmcordHideMedia: false,
             });
             hiddenIds.delete(messageId);
             snapshots.delete(messageId);
@@ -134,7 +134,7 @@ async function toggleMedia(channelId: string, messageId: string): Promise<string
         hiddenIds.add(messageId);
         updateMessage(channelId, messageId, {
             ...stripMediaFrom(message),
-            __equicordHideMedia: true,
+            __kmcordHideMedia: true,
         });
         attachHiddenAccessory(channelId, messageId);
         await persist();
@@ -166,16 +166,16 @@ function applyHiddenToCachedMessages() {
             seen.add(mid);
             if (hasAnyMedia(msg)) {
                 rememberMedia(cid, mid, msg);
-                updateMessage(cid, mid, { ...stripMediaFrom(msg), __equicordHideMedia: true });
+                updateMessage(cid, mid, { ...stripMediaFrom(msg), __kmcordHideMedia: true });
             } else {
-                updateMessage(cid, mid, { __equicordHideMedia: true });
+                updateMessage(cid, mid, { __kmcordHideMedia: true });
             }
             attachHiddenAccessory(cid, mid);
         }
     }
     for (const mid of hiddenIds) {
         if (!seen.has(mid)) {
-            updateMessage("0", mid, { __equicordHideMedia: true });
+            updateMessage("0", mid, { __kmcordHideMedia: true });
         }
     }
 }
@@ -223,11 +223,11 @@ definePlugin({
         for (const remove of accessoryRemovers.values()) remove();
         accessoryRemovers.clear();
         for (const [messageId, { channelId, media }] of snapshots) {
-            updateMessage(channelId, messageId, { ...media, __equicordHideMedia: false });
+            updateMessage(channelId, messageId, { ...media, __kmcordHideMedia: false });
         }
         for (const messageId of hiddenIds) {
             if (!snapshots.has(messageId)) {
-                updateMessage("0", messageId, { __equicordHideMedia: false });
+                updateMessage("0", messageId, { __kmcordHideMedia: false });
             }
         }
         snapshots.clear();

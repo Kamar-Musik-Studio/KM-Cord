@@ -165,7 +165,7 @@ function extractEntries(rawMsg: Record<string, any> | undefined): FavoriteEntry[
     return found;
 }
 
-async function toggleMessageFavorites(event: Equicord.UiClickEvent): Promise<void> {
+async function toggleMessageFavorites(event: KMCord.UiClickEvent): Promise<void> {
     const msg = await getContextMessage(event);
     const items = extractEntries(msg);
     if (items.length > 0) {
@@ -232,7 +232,7 @@ function publishFavorites(): void {
     });
 }
 
-async function onPickerAction(event: Equicord.UiClickEvent): Promise<void> {
+async function onPickerAction(event: KMCord.UiClickEvent): Promise<void> {
     const action = event.action ?? "";
     if (action === "open") {
         const pending = favorites.flatMap(entry => [entry.url, entry.preview].filter((url): url is string => Boolean(url)));

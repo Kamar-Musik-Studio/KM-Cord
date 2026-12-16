@@ -1,6 +1,6 @@
 import { addChatBarButton, updateChatBarButton } from "@api/ChatButtons";
 import { definePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const SUPPRESS_NOTIFICATIONS = 1 << 12; // 4096
@@ -72,7 +72,7 @@ function consumeSilentFlag(channelId: string): number {
 definePlugin({
     name: "SilentMessageToggle",
     description: "Adds a button to the chat bar to toggle sending a silent message.",
-    authors: [Devs.Nuckyz, Devs.CatNoir, EquicordDevs.Z1xus],
+    authors: [Devs.Nuckyz, Devs.CatNoir, KMCordDevs.Z1xus],
     isVencord: true,
     isModified: true,
     tags: ["Chat", "Utility"],

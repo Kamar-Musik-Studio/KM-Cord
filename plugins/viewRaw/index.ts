@@ -128,7 +128,7 @@ function findRoleInGuild(guildId?: string, roleId?: string): any {
 }
 
 function handleViewRaw(kind: "message" | "guild" | "channel" | "role" | "user" | "profile", popoverButton?: "left" | "right") {
-    return async (event: Equicord.UiClickEvent) => {
+    return async (event: KMCord.UiClickEvent) => {
         let data: any;
         if (kind === "message") {
             data = await getContextMessage(event);
@@ -185,7 +185,7 @@ function handleViewRaw(kind: "message" | "guild" | "channel" | "role" | "user" |
             color: "text",
         }));
 
-        const children: Equicord.UiNode[] = [];
+        const children: KMCord.UiNode[] = [];
         if (typeof rawContent === "string" && rawContent) {
             children.push(
                 { type: "text", text: "Message Content", size: 12, weight: 600, color: "muted" },
@@ -207,7 +207,7 @@ function handleViewRaw(kind: "message" | "guild" | "channel" | "role" | "user" |
             children: jsonLines,
         });
 
-        const footer: Equicord.CustomModalFooterButton[] = [{
+        const footer: KMCord.CustomModalFooterButton[] = [{
             id: "viewraw-copy-json",
             label: `Copy ${typeLabel} Data`,
             variant: "secondary",

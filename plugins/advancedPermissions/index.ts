@@ -1,5 +1,5 @@
 import { definePluginSettings } from "@api/Settings";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -23,7 +23,7 @@ const settings = definePluginSettings({
 definePlugin({
     name: "AdvancedPermissions",
     description: "Show advanced permissions card by default.",
-    authors: [EquicordDevs.bastih18],
+    authors: [KMCordDevs.bastih18],
     tags: ["Utility"],
     settings,
 });

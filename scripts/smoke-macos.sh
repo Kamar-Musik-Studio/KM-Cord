@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Automated live macOS smoke test for Equicord Phoenix.
-# Launches ~/Applications/Equicord Phoenix.app with DYLD_INSERT_LIBRARIES into an isolated
-# temp EQUICORD_HOME with all bundled plugins enabled, verifies all hooks & plugins load
+# Automated live macOS smoke test for KM-Cord Phoenix.
+# Launches ~/Applications/KM-Cord Phoenix.app with DYLD_INSERT_LIBRARIES into an isolated
+# temp KMCORD_HOME with all bundled plugins enabled, verifies all hooks & plugins load
 # with zero errors and no crash over a soak window, then kills ONLY the spawned PID.
 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-DYLIB="${EQUICORD_SMOKE_DYLIB:-$ROOT/target/release/libequicord.dylib}"
-APP_BIN="${EQUICORD_SMOKE_APP:-$HOME/Applications/Equicord Phoenix.app/Contents/MacOS/Discord Development}"
-SOAK="${EQUICORD_SMOKE_SOAK:-8}"
-LOAD_TIMEOUT="${EQUICORD_SMOKE_TIMEOUT:-25}"
+DYLIB="${KMCORD_SMOKE_DYLIB:-$ROOT/target/release/libkmcord.dylib}"
+APP_BIN="${KMCORD_SMOKE_APP:-$HOME/Applications/KM-Cord Phoenix.app/Contents/MacOS/Discord Development}"
+SOAK="${KMCORD_SMOKE_SOAK:-8}"
+LOAD_TIMEOUT="${KMCORD_SMOKE_TIMEOUT:-25}"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -23,11 +23,11 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ ! -f "$DYLIB" ]]; then
-    echo "FAIL: dylib not found at $DYLIB (run cargo build --release -p equicord-loader)" >&2
+    echo "FAIL: dylib not found at $DYLIB (run cargo build --release -p kmcord-loader)" >&2
     exit 1
 fi
 if [[ ! -x "$APP_BIN" ]]; then
-    echo "FAIL: Equicord Phoenix binary not found at $APP_BIN" >&2
+    echo "FAIL: KM-Cord Phoenix binary not found at $APP_BIN" >&2
     exit 1
 fi
 
@@ -71,22 +71,22 @@ console.log(count);
 ' "$ROOT" "$TMPHOME")"
 
 # Copy existing locate cache if available so smoke startup is fast
-if [[ -d "$HOME/.local/share/equicord/cache" ]]; then
-    cp -R "$HOME/.local/share/equicord/cache" "$TMPHOME/cache" 2>/dev/null || true
+if [[ -d "$HOME/.local/share/kmcord/cache" ]]; then
+    cp -R "$HOME/.local/share/kmcord/cache" "$TMPHOME/cache" 2>/dev/null || true
 fi
 
 echo "Launching smoke test: $EXPECTED_PLUGINS bundled JS plugins enabled, soak=${SOAK}s"
 echo "  dylib: $DYLIB"
 echo "  home:  $TMPHOME"
 
-EQUICORD_HOME="$TMPHOME" \
+KMCORD_HOME="$TMPHOME" \
 LIBDISCORD_DATA_DIR="$TMPHOME/libdiscord" \
 DYLD_INSERT_LIBRARIES="$DYLIB" \
 DISCORD_DESKTOP_MALLOC_REEXEC=1 \
     "$APP_BIN" --multi-instance --start-minimized --no-tray >"$TMPHOME/stdout.log" 2>"$TMPHOME/stderr.log" &
 PID=$!
 
-LOG="$TMPHOME/equicord.log"
+LOG="$TMPHOME/kmcord.log"
 LOADED=0
 for ((i=0; i<LOAD_TIMEOUT*2; i++)); do
     if ! kill -0 "$PID" 2>/dev/null; then
@@ -119,7 +119,7 @@ for ((i=0; i<SOAK*2; i++)); do
     sleep 0.5
 done
 
-echo "--- equicord.log ---"
+echo "--- kmcord.log ---"
 cat "$LOG"
 echo "--------------------"
 
@@ -140,13 +140,13 @@ check_present "messages: hooked"
 check_present "notrack: event gate hooked"
 check_present "build expiry: disabled"
 check_present "hook: self-test ok"
-check_present "settings: Equicord section installed"
+check_present "settings: KM-Cord section installed"
 check_present "plugins: .* loaded"
 
 # Verify no plugin load/start/runtime errors or unavailable subsystems
 BAD_LINES="$(grep -Ei "failed to load|took too long|stopped until the next restart|unavailable|panic|error:" "$LOG" | grep -v "could not fetch current user" || true)"
 if [[ -n "$BAD_LINES" ]]; then
-    echo "FAIL: unexpected error lines in equicord.log:" >&2
+    echo "FAIL: unexpected error lines in kmcord.log:" >&2
     echo "$BAD_LINES" >&2
     FAIL=1
 fi

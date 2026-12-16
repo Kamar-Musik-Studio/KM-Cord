@@ -1,7 +1,7 @@
 import { addMessagePopoverButton, updateMessagePopoverButton } from "@api/MessagePopover";
 import { definePluginSettings } from "@api/Settings";
 import { copyToClipboard } from "@utils/clipboard";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { confirmAction } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -55,7 +55,7 @@ function decodeBase64Matches(text: string): string[] {
 
 let removePopover: (() => void) | null = null;
 
-async function runDecodeAction(event: Equicord.UiClickEvent, mode: "modal" | "copy"): Promise<void> {
+async function runDecodeAction(event: KMCord.UiClickEvent, mode: "modal" | "copy"): Promise<void> {
     const msg = await getContextMessage(event);
     const content = msg?.message_snapshots?.[0]?.message?.content ?? msg?.content;
     const decoded = typeof content === "string" ? decodeBase64Matches(content) : [];
@@ -85,7 +85,7 @@ definePlugin({
     name: "DecodeBase64",
     description: "Decode base64 content of any message and copy the decoded content.",
     tags: ["Appearance", "Customisation", "Chat"],
-    authors: [EquicordDevs.ThePirateStoner],
+    authors: [KMCordDevs.ThePirateStoner],
     settings,
 
     start() {

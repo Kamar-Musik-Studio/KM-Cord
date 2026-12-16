@@ -3,7 +3,7 @@ import { addMessagePopoverButton } from "@api/MessagePopover";
 import { definePluginSettings } from "@api/Settings";
 import * as Storage from "@api/Storage";
 import { copyToClipboard } from "@utils/clipboard";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import { confirmAction, showAlert } from "@utils/modal";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
@@ -144,7 +144,7 @@ const settings = definePluginSettings({
     deleteModalFiles: {
         type: OptionType.COMPONENT,
         description: "Delete cached files from storage.",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             const cache = getCache();
             const count = Object.keys(cache).length;
             const sizeLabel = formatSize(getCacheByteSize(cache));
@@ -182,7 +182,7 @@ const settings = definePluginSettings({
     },
 });
 
-async function handleTranscribeClick(event: Equicord.UiClickEvent): Promise<void> {
+async function handleTranscribeClick(event: KMCord.UiClickEvent): Promise<void> {
     const msg = await getContextMessage(event);
     if (!running) return;
     const att = findVoiceAttachment(msg);
@@ -225,7 +225,7 @@ definePlugin({
     name: "VoiceMessageTranscriber",
     description: "On-device transcriptions for voice messages powered by Whisper",
     tags: ["Chat", "Media", "Utility", "Voice"],
-    authors: [Devs.TheSun, EquicordDevs.tt],
+    authors: [Devs.TheSun, KMCordDevs.tt],
     settings,
 
     start() {

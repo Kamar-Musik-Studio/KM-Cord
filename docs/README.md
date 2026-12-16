@@ -2,7 +2,7 @@
 
 | Read this | When |
 | --- | --- |
-| [../README.md](../README.md) | You want to build and run Equicord |
+| [../README.md](../README.md) | You want to build and run KM-Cord |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) | You want to change something: setup, checks, commits, pull requests |
 | [architecture.md](architecture.md) | You want to know how the loader gets into Phoenix and what its parts do |
 | [style.md](style.md) | You are writing Rust or TypeScript here |
@@ -15,7 +15,7 @@ Tools and platform notes:
 
 | Read this | When |
 | --- | --- |
-| [../tools/equicord-images/README.md](../tools/equicord-images/README.md) | You need the newest Phoenix images for the locator tests |
-| [../tools/equicord-devkit/README.md](../tools/equicord-devkit/README.md) | You are looking for an anchor in a Phoenix binary |
+| [../tools/kmcord-images/README.md](../tools/kmcord-images/README.md) | You need the newest Phoenix images for the locator tests |
+| [../tools/kmcord-devkit/README.md](../tools/kmcord-devkit/README.md) | You are looking for an anchor in a Phoenix binary |
 | [../scripts/linux-crash-backtrace.md](../scripts/linux-crash-backtrace.md) | Phoenix crashes on Linux and you need a backtrace |
 | [../scripts/macos-README.md](../scripts/macos-README.md) | You were sent a macOS test build |

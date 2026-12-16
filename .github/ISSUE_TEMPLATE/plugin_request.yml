@@ -1,14 +1,14 @@
 name: Plugin request
-description: A plugin you would like to see in Equicord for Discord Phoenix.
+description: A plugin you would like to see in KM-Cord for Discord Phoenix.
 labels: [enhancement]
 
 body:
     - type: markdown
       attributes:
           value: |
-              Read the [plugin rules](https://github.com/Equicord/Equicord-2/blob/dev/docs/plugins.md#rules) first. A request that breaks them is closed.
+              Read the [plugin rules](https://github.com/KM-Cord/KM-Cord/blob/dev/docs/plugins.md#rules) first. A request that breaks them is closed.
 
-              Phoenix is a native client, so a plugin from Equicord for the normal Discord app cannot be copied over. Each one is written again on top of what the loader can hook so far.
+              Phoenix is a native client, so a plugin from KM-Cord for the normal Discord app cannot be copied over. Each one is written again on top of what the loader can hook so far.
 
     - type: input
       id: name

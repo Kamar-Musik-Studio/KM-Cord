@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import { registerStyle } from "@api/Styles";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import { showToast } from "@utils/native";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -61,14 +61,14 @@ function setPresets(isResolution: boolean, next: Preset[]): void {
     else settings.store.fpss = sorted;
 }
 
-function renderPresetEditor(isResolution: boolean): Equicord.UiNode {
+function renderPresetEditor(isResolution: boolean): KMCord.UiNode {
     const list = getPresets(isResolution);
     const prefix = isResolution ? "res" : "fps";
     const pending = isResolution ? pendingResInput : pendingFpsInput;
     const min = isResolution ? MIN_RESOLUTION : MIN_FPS;
     const suffix = isResolution ? "p" : "fps";
 
-    const rows: Equicord.UiNode[] = list.map((preset, index) => ({
+    const rows: KMCord.UiNode[] = list.map((preset, index) => ({
         type: "row",
         gap: 6,
         children: [
@@ -214,7 +214,7 @@ definePlugin({
     name: "LimitlessScreenshare",
     description: "Adds a slider for screenshare resolution and fps.",
     tags: ["Utility", "Voice"],
-    authors: [EquicordDevs.KawaiianPizza],
+    authors: [KMCordDevs.KawaiianPizza],
     settings,
     start() {
         removeStyle = registerStyle(STYLE_ID, STYLE_CSS);

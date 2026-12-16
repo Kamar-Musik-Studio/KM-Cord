@@ -65,7 +65,7 @@ const SAMPLE_TYPES = ["join", "leave", "move", "mute", "unmute", "deafen", "unde
 const settings = definePluginSettings({
     voice: {
         type: OptionType.COMPONENT,
-        render: (): Equicord.UiNode => ({
+        render: (): KMCord.UiNode => ({
             type: "stack",
             gap: 8,
             children: [
@@ -76,7 +76,7 @@ const settings = definePluginSettings({
                     type: "row",
                     gap: 6,
                     wrap: true,
-                    children: SAMPLE_TYPES.map((t): Equicord.UiNode => ({
+                    children: SAMPLE_TYPES.map((t): KMCord.UiNode => ({
                         type: "button",
                         id: `vcn-sample-${t}`,
                         label: t.charAt(0).toUpperCase() + t.slice(1),
@@ -95,7 +95,7 @@ const settings = definePluginSettings({
                 const tmpl = settings.store[key];
                 if (typeof tmpl === "string") {
                     const me = UserStore.getCurrentUser();
-                    const uname = me?.username || "Equicord";
+                    const uname = me?.username || "KM-Cord";
                     narrate(formatTemplate(tmpl, uname, "general", me?.global_name || uname, uname));
                 }
             }

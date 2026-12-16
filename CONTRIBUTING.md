@@ -1,6 +1,6 @@
 # Contributing
 
-Equicord for Discord Phoenix is a native library that runs inside Discord's process. A mistake here does not throw in a console, it crashes someone's Discord. Most of the rules below come from that.
+KM-Cord for Discord Phoenix is a native library that runs inside Discord's process. A mistake here does not throw in a console, it crashes someone's Discord. Most of the rules below come from that.
 
 - [docs/architecture.md](docs/architecture.md): how the loader is put together.
 - [docs/style.md](docs/style.md): the rules for Rust and TypeScript code.
@@ -12,7 +12,7 @@ Equicord for Discord Phoenix is a native library that runs inside Discord's proc
 - New to Git or GitHub? Read [this guide](https://opensource.com/article/19/7/create-pull-request-github) first.
 - A bug fix or a small improvement needs no ceremony. Open the pull request.
 - For anything bigger, open a feature request first and say you want to build it.
-- Questions go to the [Discord server](https://equicord.org/discord), not to an issue.
+- Questions go to the [Discord server](https://discord.gg/CVN2e4H54A), not to an issue.
 - Security problems go through [SECURITY.md](SECURITY.md), never an issue or a pull request.
 
 ## Plugins
@@ -52,8 +52,8 @@ You need:
 - [Node.js](https://nodejs.org) 22.18 or newer and [pnpm](https://pnpm.io).
 
 ```sh
-git clone https://github.com/Equicord/Equicord-2
-cd Equicord-2
+git clone https://github.com/KM-Cord/KM-Cord
+cd KM-Cord
 git switch dev
 just setup
 just build
@@ -80,11 +80,11 @@ That runs the format check, the plugin type-check, clippy and the tests. CI runs
 
 Addresses move with every Phoenix build, so the loader finds what it touches at run time from strings and other anchors. The locator tests run those searches against real Phoenix binaries.
 
-- They read the binaries in `EQUICORD_TEST_PE`, `EQUICORD_TEST_ELF` and `EQUICORD_TEST_MACHO`. A test whose variable is unset passes without testing anything.
-- [AGENTS.md](AGENTS.md#offline-locator-tests) has the command and where each binary comes from. [tools/equicord-images](tools/equicord-images/README.md) fetches the newest image for all three platforms and runs the tests in one go.
+- They read the binaries in `KMCORD_TEST_PE`, `KMCORD_TEST_ELF` and `KMCORD_TEST_MACHO`. A test whose variable is unset passes without testing anything.
+- [AGENTS.md](AGENTS.md#offline-locator-tests) has the command and where each binary comes from. [tools/kmcord-images](tools/kmcord-images/README.md) fetches the newest image for all three platforms and runs the tests in one go.
 - Once the `Newest images` workflow is on the default branch, it runs that tool on `dev` every day. When it fails, a new Phoenix build most likely moved something a locator reads.
-- Results are pinned per build in `crates/equicord-loader/tests/pins/`. After a Discord update, run the tests with `EQUICORD_UPDATE_PINS=1`, review the pin diff and its `review` lines, and commit it with the fix.
-- `EQUICORD_SURVEY_PINS=1` runs a build that has no pin file without writing one: it prints what each locator found, and only broken locators and tests that need a `# by hand` value fail.
+- Results are pinned per build in `crates/kmcord-loader/tests/pins/`. After a Discord update, run the tests with `KMCORD_UPDATE_PINS=1`, review the pin diff and its `review` lines, and commit it with the fix.
+- `KMCORD_SURVEY_PINS=1` runs a build that has no pin file without writing one: it prints what each locator found, and only broken locators and tests that need a `# by hand` value fail.
 - A change that locates Phoenix code comes with a locator test in the same module.
 - A pull request that touches a locator, hook, layout or image query is tested with all three variables set in one run.
 - Leave another platform's pins alone unless you have its image.
@@ -92,7 +92,7 @@ Addresses move with every Phoenix build, so the loader finds what it touches at 
 
 ## Platforms
 
-Equicord has to work on Windows, Linux and macOS. The [README](README.md#platforms) says how far each one is.
+KM-Cord has to work on Windows, Linux and macOS. The [README](README.md#platforms) says how far each one is.
 
 - Think a change through on all three: the `cfg` it builds under, the ABI and registers it reads, the image format (PE, ELF, Mach-O), and whether its anchor exists in each build.
 - Shared locators, hooks, layouts and queries change for every platform at once. Never tune one to the image you happen to have.
@@ -135,11 +135,11 @@ The title becomes the commit on `dev` and takes the form `type(area): summary`, 
 | `api` | What plugins call (`api/`: gateway, rest, users, the settings model) |
 | `engine` | The QuickJS bridge that runs the TypeScript plugins (`bridge/`) |
 | `ui` | The settings UI (`components/`) |
-| `plugins` | The plugins, TypeScript under `plugins/` and native under `crates/equicord-loader/src/plugins/` |
-| `inject` | The launcher and installer (`crates/equicord-inject`) |
-| `devkit` | `tools/equicord-devkit` |
+| `plugins` | The plugins, TypeScript under `plugins/` and native under `crates/kmcord-loader/src/plugins/` |
+| `inject` | The launcher and installer (`crates/kmcord-inject`) |
+| `devkit` | `tools/kmcord-devkit` |
 | `windows`, `linux`, `macos` | Work about one platform |
-| `build` | The justfile, the bundler, `build.rs`, toolchain files, `tools/equicord-images` |
+| `build` | The justfile, the bundler, `build.rs`, toolchain files, `tools/kmcord-images` |
 | `ci` | GitHub workflows |
 
 Apart from the template's checklist, the description is empty by default. Add one only when a reviewer needs something the diff cannot show, like a pull request that has to land first, a setup step or where it was run.
@@ -159,10 +159,10 @@ Every rule here applies to AI output too. [AGENTS.md](AGENTS.md) has what a codi
 
 ## Helping the community
 
-Answering questions in the support channel of the [Discord server](https://equicord.org/discord) always helps.
+Answering questions in the support channel of the [Discord server](https://discord.gg/CVN2e4H54A) always helps.
 
 ## Conduct and license
 
 Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
-Equicord is free software under GPL-3.0-or-later, see [LICENSE](LICENSE). What you contribute is released under the same license.
+KM-Cord is free software under GPL-3.0-or-later, see [LICENSE](LICENSE). What you contribute is released under the same license.

@@ -1,10 +1,10 @@
 import { playAudio } from "@api/AudioPlayer";
 import { definePluginSettings } from "@api/Settings";
 import { SelectedChannelStore, UserStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
-const BASE_URL = "https://raw.githubusercontent.com/Equicord/Equibored/main/sounds/animalese";
+const BASE_URL = "https://raw.githubusercontent.com/KM-Cord/Equibored/main/sounds/animalese";
 const URL_PATTERN = /https?:\/\/[^\s]+/;
 
 const settings = definePluginSettings({
@@ -90,7 +90,7 @@ definePlugin({
     name: "Animalese",
     description: "Plays animal crossing animalese for every message sent (they yap a lot)",
     tags: ["Customisation", "Fun"],
-    authors: [EquicordDevs.ryanamay, EquicordDevs.Mocha],
+    authors: [KMCordDevs.ryanamay, KMCordDevs.Mocha],
     settings,
 
     start() {

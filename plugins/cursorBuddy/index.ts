@@ -1,5 +1,5 @@
 import { definePluginSettings, migratePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 function normalizeHex(raw: string, fallback: string): string {
@@ -33,7 +33,7 @@ const settings = definePluginSettings({
     onekoSection: {
         type: OptionType.COMPONENT,
         description: "Oneko settings section",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "stack",
                 gap: 6,
@@ -47,7 +47,7 @@ const settings = definePluginSettings({
     onekoColorSettings: {
         type: OptionType.COMPONENT,
         description: "Oneko fur and outline colors",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "stack",
                 gap: 8,
@@ -109,7 +109,7 @@ const settings = definePluginSettings({
     fathorseSection: {
         type: OptionType.COMPONENT,
         description: "Fatass Horse settings section",
-        render(): Equicord.UiNode {
+        render(): KMCord.UiNode {
             return {
                 type: "stack",
                 gap: 6,
@@ -153,6 +153,6 @@ definePlugin({
     name: "CursorBuddy",
     description: "Adds a sprite that follows your cursor.",
     tags: ["Appearance", "Customisation", "Fun"],
-    authors: [Devs.Ven, Devs.adryd, EquicordDevs.nexpid, EquicordDevs.ZcraftElite],
+    authors: [Devs.Ven, Devs.adryd, KMCordDevs.nexpid, KMCordDevs.ZcraftElite],
     settings,
 });

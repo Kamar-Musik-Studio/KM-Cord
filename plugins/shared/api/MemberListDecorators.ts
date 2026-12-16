@@ -1,3 +1,3 @@
-export const addMemberListDecorator = equicord.memberListDecorators.addMemberListDecorator.bind(equicord.memberListDecorators);
-export const removeMemberListDecorator = equicord.memberListDecorators.removeMemberListDecorator.bind(equicord.memberListDecorators);
-export const refreshMemberListDecorators = equicord.memberListDecorators.refresh.bind(equicord.memberListDecorators);
+export const addMemberListDecorator = kmcord.memberListDecorators.addMemberListDecorator.bind(kmcord.memberListDecorators);
+export const removeMemberListDecorator = kmcord.memberListDecorators.removeMemberListDecorator.bind(kmcord.memberListDecorators);
+export const refreshMemberListDecorators = kmcord.memberListDecorators.refresh.bind(kmcord.memberListDecorators);

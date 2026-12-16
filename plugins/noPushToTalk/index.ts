@@ -1,4 +1,4 @@
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
 
 const USE_VAD = 1n << 25n;
@@ -54,7 +54,7 @@ function patchGuild(g: Record<string, any> | undefined): boolean {
 definePlugin({
     name: "NoPushToTalk",
     description: "Bypasses the push-to-talk requirement for voice activity in channels that enforce it.",
-    authors: [EquicordDevs.omaw],
+    authors: [KMCordDevs.omaw],
     tags: ["Servers", "Voice"],
 
     gatewayBefore: {

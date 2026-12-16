@@ -87,7 +87,7 @@ const settings = definePluginSettings({
     whiteListedEmojis: {
         type: OptionType.COMPONENT,
         description: "Whitelisted Emojis",
-        render: (): Equicord.UiNode => {
+        render: (): KMCord.UiNode => {
             const list = loadWhitelist();
             return {
                 type: "card",
@@ -105,7 +105,7 @@ const settings = definePluginSettings({
                     },
                     ...(list.length === 0
                         ? [{ type: "text" as const, text: "No emojis in the whitelist.", size: 12, color: "muted" as const }]
-                        : list.map((e): Equicord.UiNode => ({
+                        : list.map((e): KMCord.UiNode => ({
                               type: "row",
                               gap: 8,
                               justify: "between",
@@ -139,7 +139,7 @@ const settings = definePluginSettings({
     exportEmojis: {
         type: OptionType.COMPONENT,
         description: "Export Emojis",
-        render: (): Equicord.UiNode => ({
+        render: (): KMCord.UiNode => ({
             type: "row",
             gap: 8,
             children: [{ type: "button", id: "we-export", label: "Export Emojis", icon: "icons/Download.svg", variant: "secondary", size: "small", action: "export" }],
@@ -157,7 +157,7 @@ const settings = definePluginSettings({
     importEmojis: {
         type: OptionType.COMPONENT,
         description: "Import Emojis",
-        render: (): Equicord.UiNode => ({
+        render: (): KMCord.UiNode => ({
             type: "row",
             gap: 8,
             children: [{ type: "button", id: "we-import", label: "Import Emojis", icon: "icons/Upload.svg", variant: "secondary", size: "small", action: "import" }],
@@ -184,7 +184,7 @@ const settings = definePluginSettings({
     resetEmojis: {
         type: OptionType.COMPONENT,
         description: "Reset Emojis",
-        render: (): Equicord.UiNode => ({
+        render: (): KMCord.UiNode => ({
             type: "row",
             gap: 8,
             children: [{ type: "button", id: "we-reset", label: "Reset Emojis", icon: "icons/Trash.svg", variant: "danger", size: "small", action: "reset" }],

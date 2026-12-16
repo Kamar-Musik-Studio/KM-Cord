@@ -51,7 +51,7 @@ function formatGroupDMLines(gdms: Record<string, any>[]): string[] {
     });
 }
 
-function showMutualGroups(event: Equicord.UiClickEvent): void {
+function showMutualGroups(event: KMCord.UiClickEvent): void {
     const userId = event.userId
         || (event.channelId && event.messageId
             ? String(MessageStore.getMessage(event.channelId, event.messageId)?.author?.id ?? "")

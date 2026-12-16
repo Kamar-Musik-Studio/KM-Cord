@@ -1,6 +1,6 @@
 import { definePluginSettings } from "@api/Settings";
 import { ChannelStore, GuildStore, RelationshipStore, UserStore } from "@api/Stores";
-import { EquicordDevs } from "@utils/constants";
+import { KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -112,7 +112,7 @@ function rewriteSegment(segment: string, currentGuildMap?: Map<string, string>):
 definePlugin({
     name: "UniversalMention",
     description: "Mention any user, regardless of channel access.",
-    authors: [EquicordDevs.justjxke],
+    authors: [KMCordDevs.justjxke],
     tags: ["Chat", "Servers", "Utility"],
     settings,
 

@@ -1,5 +1,5 @@
 import { definePluginSettings } from "@api/Settings";
-import { Devs, EquicordDevs } from "@utils/constants";
+import { Devs, KMCordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
@@ -100,7 +100,7 @@ function matchCase(text: string, like: string) {
 definePlugin({
     name: "PolishWording",
     description: "Tweaks your messages to make them look nicer and have better grammar. See settings",
-    authors: [Devs.Samwich, EquicordDevs.WKoA],
+    authors: [Devs.Samwich, KMCordDevs.WKoA],
     tags: ["Chat"],
     settings,
     onBeforeMessageSend(_, message) {
