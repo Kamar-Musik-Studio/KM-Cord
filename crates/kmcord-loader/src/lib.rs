@@ -1,3 +1,10 @@
+// Windows is the primary target. Other platforms are not fully ported yet, so
+// their builds should not fail on unused-code lints.
+#![cfg_attr(
+    not(target_os = "windows"),
+    allow(dead_code, unused_imports, unused_variables, unused_mut)
+)]
+
 mod api;
 mod bridge;
 mod components;
