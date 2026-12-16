@@ -424,8 +424,8 @@ fn show_item_in_folder(args: &Value) -> Result<Value, String> {
         .or_else(|| std::env::var_os("USERPROFILE").map(std::path::PathBuf::from))
         .and_then(|h| std::fs::canonicalize(h).ok());
     let kmcord_home = std::fs::canonicalize(crate::home()).ok();
-    let allowed = home.as_ref().is_some_and(|h| path.starts_with(h))
-        || kmcord_home.as_ref().is_some_and(|h| path.starts_with(h));
+    let allowed =
+        home.as_ref().is_some_and(|h| path.starts_with(h)) || kmcord_home.as_ref().is_some_and(|h| path.starts_with(h));
     if !allowed {
         return Err("showItemInFolder only allows paths inside your home directory".to_owned());
     }

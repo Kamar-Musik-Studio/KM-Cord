@@ -1008,8 +1008,7 @@ fn reload_replaces_a_plugin_and_unload_removes_it() {
         "kmcord.definePlugin({ gatewayBefore: { TEST: () => false } })",
     );
     assert!(matches!(rig.before("TEST", "{}"), Some(Verdict::Drop)));
-    let code =
-        "// @name TestReload\n// @enabled true\nkmcord.definePlugin({ gatewayBefore: { OTHER: () => false } })";
+    let code = "// @name TestReload\n// @enabled true\nkmcord.definePlugin({ gatewayBefore: { OTHER: () => false } })";
     rig.engine.handle(Task::Reload {
         name: "TestReload".to_owned(),
         source: Some(parse(code, true).unwrap()),
@@ -1037,15 +1036,9 @@ fn message_handlers_rewrite_and_cancel() {
     let send = |content: &str| json!({ "channelId": "1", "content": content, "nonce": "3" }).to_string();
     let edit = |content: &str| json!({ "channelId": "1", "messageId": "2", "content": content }).to_string();
     assert!(matches!(rig.before("kmcord:send", &send("hi")), Some(Verdict::Replace(json)) if json == send("hi1")));
-    assert!(matches!(
-        rig.before("kmcord:send", &send("stop")),
-        Some(Verdict::Drop)
-    ));
+    assert!(matches!(rig.before("kmcord:send", &send("stop")), Some(Verdict::Drop)));
     assert!(matches!(rig.before("kmcord:edit", &edit("hi")), Some(Verdict::Replace(json)) if json == edit("hi2")));
-    assert!(matches!(
-        rig.before("kmcord:edit", &edit("stop")),
-        Some(Verdict::Drop)
-    ));
+    assert!(matches!(rig.before("kmcord:edit", &edit("stop")), Some(Verdict::Drop)));
 }
 
 #[test]
@@ -2029,10 +2022,7 @@ fn split_large_messages_splits_on_boundaries_and_respects_slowmode() {
     // Slowmode channel cancels when splitInSlowmode is false
     let slow_payload =
         json!({ "channelId": "slow", "content": "x".repeat(2500), "nonce": "9", "flags": 0 }).to_string();
-    assert!(matches!(
-        rig.before("kmcord:send", &slow_payload),
-        Some(Verdict::Drop)
-    ));
+    assert!(matches!(rig.before("kmcord:send", &slow_payload), Some(Verdict::Drop)));
 
     plugins::unregister("SplitLargeMessages");
 }
@@ -2874,10 +2864,7 @@ fn command_plugins_google_that_friend_invites_custom_commands_more_commands_and_
     assert_eq!(rig.send("/lenny"), "( ͡° ͜ʖ ͡°)");
     assert!(rig.send("/slap Bob").contains("slaps Bob around"));
     let echo_payload = json!({ "channelId": "1", "content": "/echo hi there", "nonce": "1" }).to_string();
-    assert!(matches!(
-        rig.before("kmcord:send", &echo_payload),
-        Some(Verdict::Drop)
-    ));
+    assert!(matches!(rig.before("kmcord:send", &echo_payload), Some(Verdict::Drop)));
     let wc_payload = json!({ "channelId": "1", "content": "/wordcount one two three", "nonce": "1" }).to_string();
     assert!(matches!(rig.before("kmcord:send", &wc_payload), Some(Verdict::Drop)));
     settings_model::set("plugins.MoreCommands.uwuEveryMessage", true);
@@ -5155,11 +5142,7 @@ fn incoming_message_updates_replace_the_matching_local_visual_fields() {
     assert!(rendered.embed_url.is_none());
     assert!(rendered.hide_media);
 
-    assert!(patch_message(
-        CHANNEL,
-        MESSAGE,
-        &json!({ "__kmcordHideMedia": false })
-    ));
+    assert!(patch_message(CHANNEL, MESSAGE, &json!({ "__kmcordHideMedia": false })));
     assert!(patch_message(
         CHANNEL,
         MESSAGE,
@@ -6186,10 +6169,7 @@ fn batch6_badges_timezones_voice_and_profile_plugins() {
 
     // GlobalBadges and FriendshipRanks answer for user 200 once asked.
     crate::plugin_api::badges::get_for_user("200", "");
-    rig.after(
-        "kmcord:badges",
-        &json!({ "userId": "200", "guildId": "" }).to_string(),
-    );
+    rig.after("kmcord:badges", &json!({ "userId": "200", "guildId": "" }).to_string());
     let badges = crate::plugin_api::badges::get_for_user("200", "");
     let ids: Vec<&str> = badges
         .as_array()
@@ -7884,10 +7864,7 @@ fn a_profile_badge_shows_when_its_plugin_answers_and_gets_its_clicks() {
     assert!(shown("848339671629299742", "55").is_empty());
     assert!(shown("1", "55").is_empty());
     for user in ["848339671629299742", "1"] {
-        rig.after(
-            "kmcord:badges",
-            &json!({ "userId": user, "guildId": "55" }).to_string(),
-        );
+        rig.after("kmcord:badges", &json!({ "userId": user, "guildId": "55" }).to_string());
     }
     assert_eq!(shown("848339671629299742", "55"), ["answered"]);
     assert!(shown("1", "55").is_empty());

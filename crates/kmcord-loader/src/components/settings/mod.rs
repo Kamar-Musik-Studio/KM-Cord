@@ -122,11 +122,7 @@ const PAGE_LABELS: [(&str, &str, &str); 8] = [
     ("Updater", "DESKTOP_KMCORD_UPDATER", "icons/Download.svg"),
     ("Changelog", "DESKTOP_KMCORD_CHANGELOG", "icons/Paper.svg"),
     ("Cloud", "DESKTOP_KMCORD_CLOUD", "icons/Cloud.svg"),
-    (
-        "Backup & Restore",
-        "DESKTOP_KMCORD_BACKUP_RESTORE",
-        "icons/Refresh.svg",
-    ),
+    ("Backup & Restore", "DESKTOP_KMCORD_BACKUP_RESTORE", "icons/Refresh.svg"),
     ("Startup Timings", "DESKTOP_KMCORD_STARTUP_TIMINGS", "icons/Clock.svg"),
 ];
 const END_PAGE: u8 = FIRST_PAGE + PAGE_LABELS.len() as u8;

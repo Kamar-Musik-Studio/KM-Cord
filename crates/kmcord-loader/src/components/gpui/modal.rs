@@ -657,10 +657,7 @@ unsafe extern "C-unwind" fn on_plugin_confirmed(action: *const [usize; 3], _wind
             std::str::from_utf8_unchecked(std::slice::from_raw_parts(ptr as *const u8, len)),
         )
     };
-    crate::bridge::dispatch_event(
-        "kmcord:modal-confirm",
-        serde_json::json!({ "id": id, "owner": owner }),
-    );
+    crate::bridge::dispatch_event("kmcord:modal-confirm", serde_json::json!({ "id": id, "owner": owner }));
 }
 
 pub fn open_plugin_info(title: String, message: String) -> bool {
@@ -1401,12 +1398,7 @@ unsafe extern "C-unwind" fn on_open_view(
         view[5] = WORKSPACE_TYPE.as_ptr() as usize;
         view[6] = WORKSPACE_TYPE.len();
         let open: extern "C" fn(*mut c_void, *const SharedString, *const usize, *mut c_void) = transmute(open);
-        open(
-            workspace,
-            &SharedString::new("kmcord-plugin-modal"),
-            view.as_ptr(),
-            app,
-        );
+        open(workspace, &SharedString::new("kmcord-plugin-modal"), view.as_ptr(), app);
     }
     MODAL_OPEN.store(true, Ordering::Relaxed);
 }

@@ -264,10 +264,7 @@ pub(crate) fn unregister_accessory_factory(id: &str) -> bool {
 }
 
 fn retire_accessory_factory(owner: String, id: String) {
-    crate::bridge::dispatch_event(
-        "kmcord:message-accessory-retired",
-        json!({ "owner": owner, "id": id }),
-    );
+    crate::bridge::dispatch_event("kmcord:message-accessory-retired", json!({ "owner": owner, "id": id }));
 }
 
 pub fn unregister(owner: &str, slot: &str, target: &str, id: &str) -> bool {

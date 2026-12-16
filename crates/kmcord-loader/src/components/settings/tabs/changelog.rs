@@ -14,10 +14,7 @@ use crate::{home, log, plugins};
 
 const REPO: &str = "KM-Cord/KM-Cord-2";
 const HASH: &str = env!("KMCORD_GIT_HASH");
-const BUILD_URL: &str = concat!(
-    "https://github.com/KM-Cord/KM-Cord-2/commit/",
-    env!("KMCORD_GIT_HASH")
-);
+const BUILD_URL: &str = concat!("https://github.com/KM-Cord/KM-Cord-2/commit/", env!("KMCORD_GIT_HASH"));
 const SURFACE: [f32; 4] = [0.65, 0.08, 0.52, 0.05];
 const TEXT: [f32; 4] = [0.0, 0.0, 1.0, 1.0];
 const MUTED: [f32; 4] = [0.0, 0.0, 0.86, 1.0];

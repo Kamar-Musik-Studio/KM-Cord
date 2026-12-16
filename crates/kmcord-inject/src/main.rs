@@ -601,9 +601,7 @@ fn launch_and_inject() {
     drop(process);
     println!("kmcord-inject: loaded into Discord Phoenix (pid {})", info.process_id);
     if app.join("version.dll").is_file() {
-        println!(
-            "kmcord-inject: version.dll is installed there, so that copy attached first and this one stays idle"
-        );
+        println!("kmcord-inject: version.dll is installed there, so that copy attached first and this one stays idle");
     }
 }
 

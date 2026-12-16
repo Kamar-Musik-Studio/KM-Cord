@@ -173,10 +173,7 @@ fn pick(save: Option<&str>) -> Option<PathBuf> {
         let mut time = [0u16; 8];
         // SAFETY: SYSTEMTIME is eight u16 fields.
         unsafe { GetLocalTime(&mut time) };
-        let name = format!(
-            "kmcord-{kind}-backup-{:04}-{:02}-{:02}.json",
-            time[0], time[1], time[3]
-        );
+        let name = format!("kmcord-{kind}-backup-{:04}-{:02}-{:02}.json", time[0], time[1], time[3]);
         for (slot, unit) in file.iter_mut().zip(name.encode_utf16()) {
             *slot = unit;
         }
