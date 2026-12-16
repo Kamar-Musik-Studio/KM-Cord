@@ -56,6 +56,17 @@ fn main() {
         .map(|output| String::from_utf8_lossy(&output.stdout).trim().to_owned())
         .unwrap_or_default();
     println!("cargo:rustc-env=KMCORD_GIT_HASH={hash}");
+    // Nearest version tag (v*) so the updater can compare release tags
+    // instead of relying solely on the commit hash.
+    let tag = std::process::Command::new("git")
+        .args(["describe", "--tags", "--abbrev=0", "--match", "v*"])
+        .current_dir(&root)
+        .output()
+        .ok()
+        .filter(|output| output.status.success())
+        .map(|output| String::from_utf8_lossy(&output.stdout).trim().to_owned())
+        .unwrap_or_default();
+    println!("cargo:rustc-env=KMCORD_GIT_TAG={tag}");
     println!(
         "cargo:rustc-env=KMCORD_SOURCE_DIR={}",
         Path::new(&root).ancestors().nth(2).unwrap().display()

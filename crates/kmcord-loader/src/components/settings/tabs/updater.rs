@@ -21,6 +21,7 @@ use crate::plugin_api::notifications;
 
 const REPO: &str = "Kamar-Musik-Studio/KM-Cord";
 const HASH: &str = env!("KMCORD_GIT_HASH");
+const TAG: &str = env!("KMCORD_GIT_TAG");
 const BUILD_URL: &str = concat!("https://github.com/Kamar-Musik-Studio/KM-Cord/commit/", env!("KMCORD_GIT_HASH"));
 const SOURCE: &str = env!("KMCORD_SOURCE_DIR");
 #[cfg(windows)]
@@ -96,9 +97,23 @@ fn set(state: State) {
         State::Updated | State::Failed(_) => AUTO.swap(false, Ordering::Relaxed) && matches!(state, State::Updated),
         _ => false,
     };
+    log(&format!("updater: state -> {:?}", state_label(&state)));
     *STATE.lock().unwrap_or_else(|err| err.into_inner()) = state;
     if notify && settings_model::get("autoUpdateNotification") {
         notifications::show("KM-Cord has been updated!");
+    }
+}
+
+fn state_label(state: &State) -> &'static str {
+    match state {
+        State::Idle => "Idle",
+        State::Checking => "Checking",
+        State::UpToDate => "UpToDate",
+        State::Newer(_) => "Newer",
+        State::Outdated(..) => "Outdated",
+        State::Updating(_) => "Updating",
+        State::Updated => "Updated",
+        State::Failed(_) => "Failed",
     }
 }
 
@@ -332,10 +347,12 @@ fn check() {
                 "User-Agent": "KM-Cord/2.0",
             },
         });
+        log(&format!("updater: checking, running hash={} tag={}", HASH, TAG));
         rest::external(&request, move |result| {
             finish(match result {
                 Ok(response) if response.status == 200 => match serde_json::from_str::<Value>(&response.text) {
                     Ok(json) => {
+                        log(&format!("updater: compare result ahead_by={:?} behind_by={:?} status={:?}", json["ahead_by"], json["behind_by"], json["status"]));
                         let commits = json["commits"].as_array().into_iter().flatten().rev().map(|commit| {
                             let message = commit["commit"]["message"].as_str().unwrap_or_default();
                             let sha = commit["sha"].as_str().unwrap_or_default();
@@ -414,10 +431,17 @@ fn download_update(url: String, size: usize, redirects_left: u8) {
                 let installed = module().map_err(Cow::from).and_then(|live| {
                     replace(&live, &response.bytes).map_err(|err| format!("Could not install the update: {err}").into())
                 });
-                set(match installed {
-                    Ok(()) => State::Updated,
-                    Err(err) => State::Failed(err),
-                });
+                match installed {
+                    Ok(()) => {
+                        set(State::Updated);
+                        // Auto-restart Discord after a short delay so the new
+                        // build is loaded (matches Equicord/Vencord behaviour).
+                        std::thread::sleep(Duration::from_secs(2));
+                        log(&format!("updater: auto-restarting Discord to apply update"));
+                        crate::patches::relaunch::request();
+                    }
+                    Err(err) => set(State::Failed(err)),
+                }
             });
         }
         Ok(response) if response.status == 200 => {
